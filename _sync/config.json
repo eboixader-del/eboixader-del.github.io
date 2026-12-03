@@ -1,5 +1,6 @@
 {
   "excluir_anthropic": [
+    "artifact-emulator",
     "built-in-browser",
     "chrome-browser",
     "computer-use",
