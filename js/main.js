@@ -50,3 +50,37 @@ if (contactForm) {
     }
   });
 }
+
+// Buscador de toda la web: botón en la cabecera (la lógica está en js/buscador.js)
+(() => {
+  const header = document.querySelector(".site-header .container");
+  const me = document.currentScript;
+  if (!header || !me) return;
+  const root = new URL("../", me.src);
+  const V = "1";
+
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = new URL("css/buscador.css?v=" + V, root).href;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "search-toggle";
+  btn.hidden = true;
+  btn.setAttribute("aria-label", "Buscar en la web (Ctrl+K)");
+  btn.title = "Buscar en la web (Ctrl+K)";
+  btn.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="search-toggle-text">Buscar</span>';
+  css.onload = () => (btn.hidden = false);
+  document.head.appendChild(css);
+  header.insertBefore(btn, header.querySelector(".nav-toggle"));
+
+  const js = document.createElement("script");
+  js.src = new URL("js/buscador.js?v=" + V, root).href;
+  document.body.appendChild(js);
+
+  btn.addEventListener("click", () => {
+    if (window.abrirBuscador) window.abrirBuscador();
+    else js.addEventListener("load", () => window.abrirBuscador());
+  });
+})();

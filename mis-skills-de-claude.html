@@ -284,6 +284,7 @@ $("list").addEventListener("click", e => {
 });
 function sel(b) { const c = b.closest(".body").querySelector("code"); const r = document.createRange(); r.selectNodeContents(c); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Ctrl+C"; }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (GROUPS[h] || h === "todas") { tab = h; sub = null; render(); } });
+try { const pq = new URLSearchParams(location.search).get("q"); if (pq) { q = pq.trim(); tab = "todas"; $("q").value = q; } } catch (e) {}
 stats(); render();
 </script>
 
