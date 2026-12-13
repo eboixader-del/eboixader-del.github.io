@@ -1,0 +1,367 @@
+/* =============================================
+   Galería de apps interactivas
+   (usa también .library-search, .chips y .chip de biblioteca.css)
+   ============================================= */
+
+:root {
+  --app-fis: #1669b3;
+  --app-qui: #6a3d9a;
+  --app-bio: #0a7a30;
+  --app-geo: #8a5a2b;
+  --app-len: #c0392b;
+  --app-doc: #2f3b45;
+}
+
+.apps-stats {
+  margin: 36px 0 0;
+  max-width: 640px;
+  text-align: center;
+}
+
+/* ---------- Buscador y filtros ---------- */
+.apps-gallery {
+  padding: 56px 0 88px;
+  background: var(--bg-soft);
+}
+
+.apps-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding: 22px 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.apps-tools .library-search {
+  flex: none;
+}
+
+.apps-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.apps-filter-label {
+  min-width: 70px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.apps-tools .chip small {
+  margin-left: 2px;
+  font-size: 0.78em;
+}
+
+.apps-tools .library-status {
+  margin-top: 2px;
+}
+
+/* ---------- Rejilla de fichas ---------- */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-card:hover,
+.app-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.app-card[hidden] {
+  display: none;
+}
+
+/* Pantallita de la app: ventana con barra y un icono grande */
+.app-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 132px;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.28), transparent 45%),
+    linear-gradient(135deg, var(--app), color-mix(in srgb, var(--app) 55%, #000));
+}
+
+.app-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.app-bar b {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.app-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.app-emoji {
+  margin-top: 14px;
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+  transition: transform 0.25s ease;
+}
+
+.app-card:hover .app-emoji {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.app-ribbon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 18px;
+}
+
+.app-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.app-subject {
+  color: var(--app);
+}
+
+.app-level {
+  color: var(--ink-soft);
+}
+
+.app-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.app-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.app-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.app-desc {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.app-meta {
+  margin: auto 0 14px;
+  padding-top: 4px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.app-meta a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-open,
+.app-qr {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.app-open {
+  background: var(--dark);
+  border: 1px solid var(--dark);
+  color: #fff;
+}
+
+.app-open:hover {
+  background: var(--app);
+  border-color: var(--app);
+}
+
+.app-qr {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.app-qr:hover {
+  border-color: var(--ink);
+}
+
+.apps-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.apps-note {
+  max-width: 720px;
+  margin: 40px auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.apps-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Ventana del QR (para proyectar) ---------- */
+.qr-dialog {
+  width: min(560px, 94vw);
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+}
+
+.qr-dialog::backdrop {
+  background: rgba(13, 20, 26, 0.72);
+}
+
+.qr-box {
+  position: relative;
+  padding: 32px 28px 28px;
+  text-align: center;
+}
+
+.qr-box .eyebrow {
+  margin: 0 0 6px;
+}
+
+.qr-box h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.qr-code svg {
+  width: min(380px, 78vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.qr-url {
+  margin: 14px 0 20px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  word-break: break-all;
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.qr-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  font-size: 28px;
+  line-height: 1;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .apps-tools {
+    padding: 16px;
+  }
+  .apps-filter .chip {
+    padding: 7px 12px;
+  }
+  .app-screen {
+    height: 110px;
+  }
+  .apps-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card,
+  .app-emoji {
+    transition: none;
+  }
+  .app-card:hover,
+  .app-card:focus-within {
+    transform: none;
+  }
+  .app-card:hover .app-emoji {
+    transform: none;
+  }
+}
