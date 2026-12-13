@@ -30,9 +30,9 @@ if (yearEl) {
 }
 
 // Formulario de contacto: envía el mensaje con Web3Forms (servicio gratuito para
-// webs estáticas) y lo entrega en ernesto@fundacionflors.es sin salir de la página.
+// webs estáticas) y lo entrega en el correo con el que se creó la clave, sin salir de la página.
 // Si falta la clave o el envío falla, ofrece abrir el programa de correo (mailto).
-const WEB3FORMS_KEY = ""; // ← pegar aquí la «Access Key» de Web3Forms
+const WEB3FORMS_KEY = "fe6b3fd6-5812-476f-9e88-1a942300bd90"; // «Access Key» de Web3Forms (es pública por diseño)
 const CONTACT_EMAIL = "ernesto@fundacionflors.es";
 const contactForm = document.getElementById("contact-form");
 if (contactForm) {
