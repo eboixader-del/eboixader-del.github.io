@@ -623,6 +623,42 @@ section {
   min-height: 20px;
 }
 
+.form-status--ok {
+  background: #e8f7ed;
+  border: 1px solid #bfe6cc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+
+.form-status--error {
+  color: #a1281e;
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.form-status--error a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.contact-form button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Trampa antispam: fuera de la vista y del lector de pantalla */
+.field-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
