@@ -4,26 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Apps interactivas | Eboixader</title>
-<meta name="description" content="Una colección de apps interactivas propias y de otros docentes creadores, para trabajar distintas materias y competencias con IA en el aula." />
+<meta name="description" content="Galería de 64 apps educativas: 50 propias para Física, Química, Biología y Geología (ESO y Bachillerato) y 14 de otros docentes. Filtra por materia y curso y proyecta su QR en clase." />
 <link rel="canonical" href="https://eboixader-del.github.io/apps-interactivas.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:site_name" content="Eboixader" />
 <meta property="og:title" content="Apps interactivas | Eboixader" />
-<meta property="og:description" content="Una colección de apps interactivas propias y de otros docentes creadores, para trabajar distintas materias y competencias con IA en el aula." />
+<meta property="og:description" content="Galería de 64 apps educativas: 50 propias para Física, Química, Biología y Geología (ESO y Bachillerato) y 14 de otros docentes. Filtra por materia y curso y proyecta su QR en clase." />
 <meta property="og:url" content="https://eboixader-del.github.io/apps-interactivas.html" />
 <meta property="og:image" content="https://eboixader-del.github.io/images/og-eboixader.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Apps interactivas | Eboixader" />
-<meta name="twitter:description" content="Una colección de apps interactivas propias y de otros docentes creadores, para trabajar distintas materias y competencias con IA en el aula." />
+<meta name="twitter:description" content="Galería de 64 apps educativas: 50 propias para Física, Química, Biología y Geología (ESO y Bachillerato) y 14 de otros docentes. Filtra por materia y curso y proyecta su QR en clase." />
 <meta name="twitter:image" content="https://eboixader-del.github.io/images/og-eboixader.jpg" />
 <link rel="icon" href="images/ai-logo-A3QJe5Ql97SkgjeE-b0385dc0.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css?v=3" />
+<link rel="stylesheet" href="css/biblioteca.css?v=2" />
+<link rel="stylesheet" href="css/apps.css?v=1" />
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -93,130 +95,911 @@
     <div class="container">
       <span class="eyebrow eyebrow--on-dark">IAg en el aula · Apps</span>
       <h1>Apps interactivas</h1>
-      <p class="hero-lead">Una colección de aplicaciones propias y de otros docentes creadores, para trabajar distintas materias y competencias con IA.</p>
+      <p class="hero-lead">Juegos, laboratorios y casos CSI para practicar Física, Química, Biología y Geología, y herramientas de otros docentes creadores. Filtra por materia y curso, ábrelas en clase o proyecta su QR para que tu alumnado entre desde el móvil.</p>
+      <ul class="hero-stats apps-stats" aria-label="La galería en cifras">
+        <li><strong>50</strong><span>apps propias</span></li>
+        <li><strong>14</strong><span>de otros docentes</span></li>
+        <li><strong>4</strong><span>materias de ciencias</span></li>
+        <li><strong>ESO</strong><span>y Bachillerato</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- SUBNAV MATERIAS -->
-  <nav class="subnav" aria-label="Apps por materia">
+  <!-- GALERÍA -->
+  <section class="apps-gallery" id="galeria">
     <div class="container">
-      <a href="recursos-de-fisica-y-quimica.html#apps">Apps de Física</a>
-      <a href="recursos-de-fisica-y-quimica.html#apps">Apps de Química</a>
-      <a href="recursos-de-biologia-y-geologia.html#apps">Apps de Biología</a>
-      <a href="recursos-de-biologia-y-geologia.html#apps">Apps de Geología</a>
+      <div class="apps-tools">
+        <label class="library-search">
+          <span class="visually-hidden">Buscar una app</span>
+          <input type="search" id="apps-search" placeholder="Buscar: mol, célula, tiro parabólico, prompts…" autocomplete="off" />
+        </label>
+        <div class="apps-filter">
+          <span class="apps-filter-label" id="f-m">Materia</span>
+          <div class="chips" role="group" aria-labelledby="f-m">
+          <button type="button" class="chip" data-m="" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-m="fis" aria-pressed="false">Física <small>15</small></button>
+          <button type="button" class="chip" data-m="qui" aria-pressed="false">Química <small>18</small></button>
+          <button type="button" class="chip" data-m="bio" aria-pressed="false">Biología <small>11</small></button>
+          <button type="button" class="chip" data-m="geo" aria-pressed="false">Geología <small>3</small></button>
+          <button type="button" class="chip" data-m="len" aria-pressed="false">Lenguas <small>3</small></button>
+          <button type="button" class="chip" data-m="doc" aria-pressed="false">Para docentes <small>14</small></button>
+          </div>
+        </div>
+        <div class="apps-filter">
+          <span class="apps-filter-label" id="f-c">Curso</span>
+          <div class="chips" role="group" aria-labelledby="f-c">
+          <button type="button" class="chip" data-c="" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-c="12" aria-pressed="false">1º–2º ESO</button>
+          <button type="button" class="chip" data-c="34" aria-pressed="false">3º–4º ESO</button>
+          <button type="button" class="chip" data-c="bach" aria-pressed="false">Bachillerato</button>
+          </div>
+        </div>
+        <div class="apps-filter">
+          <span class="apps-filter-label" id="f-own">Autoría</span>
+          <div class="chips" role="group" aria-labelledby="f-own">
+          <button type="button" class="chip" data-own="" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-own="1" aria-pressed="false">Mías <small>50</small></button>
+          <button type="button" class="chip" data-own="0" aria-pressed="false">De otros docentes <small>14</small></button>
+          </div>
+        </div>
+        <p class="library-status" id="apps-status" role="status"></p>
+      </div>
+
+      <div class="apps-grid" id="apps-grid">
+        <article class="app-card" data-m="fis" data-c="12 34" data-own="1" data-search="¿quieres ser millonario? demuestra tus conocimientos sobre las magnitudes y sus unidades. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">💰</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/magnitunid/" target="_blank" rel="noopener">¿Quieres ser millonario?</a></h3>
+            <p class="app-desc">Demuestra tus conocimientos sobre las magnitudes y sus unidades.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/magnitunid/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/magnitunid/" data-title="¿Quieres ser millonario?" aria-label="Mostrar el código QR de ¿Quieres ser millonario?">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34" data-own="1" data-search="cronos una aventura en la que deberás usar la notación científica para salvar a la humanidad. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">⏳</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/notacioncientifica/" target="_blank" rel="noopener">Cronos</a></h3>
+            <p class="app-desc">Una aventura en la que deberás usar la notación científica para salvar a la Humanidad.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/notacioncientifica/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/notacioncientifica/" data-title="Cronos" aria-label="Mostrar el código QR de Cronos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12 34" data-own="1" data-search="factores de conversión pon a prueba tus factores de conversión con dificultad creciente e identificación de errores. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🔁</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/factoresconv/" target="_blank" rel="noopener">Factores de conversión</a></h3>
+            <p class="app-desc">Pon a prueba tus factores de conversión con dificultad creciente e identificación de errores.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/factoresconv/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/factoresconv/" data-title="Factores de conversión" aria-label="Mostrar el código QR de Factores de conversión">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12" data-own="1" data-search="csi flors: mide con probetas mide los volúmenes de diferentes sólidos irregulares utilizando correctamente distintas probetas. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧪</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/probeta/" target="_blank" rel="noopener">CSI Flors: mide con probetas</a></h3>
+            <p class="app-desc">Mide los volúmenes de diferentes sólidos irregulares utilizando correctamente distintas probetas.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/probeta/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/probeta/" data-title="CSI Flors: mide con probetas" aria-label="Mostrar el código QR de CSI Flors: mide con probetas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12" data-own="1" data-search="atrapa la unidad se te propone una magnitud y deberás marcar, entre las que van cayendo, solo las unidades que le corresponden. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🎯</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/atrapaunidad/" target="_blank" rel="noopener">Atrapa la unidad</a></h3>
+            <p class="app-desc">Se te propone una magnitud y deberás marcar, entre las que van cayendo, solo las unidades que le corresponden.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/atrapaunidad/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/atrapaunidad/" data-title="Atrapa la unidad" aria-label="Mostrar el código QR de Atrapa la unidad">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12" data-own="1" data-search="magnitudes y unidades relaciona correctamente cada magnitud con su unidad. física magnitudes, unidades y laboratorio ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Websim">Websim</b></span><span class="app-emoji">🚀</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://websim.com/@goldenpuff52114832/space-units-f-sica/9" target="_blank" rel="noopener">Magnitudes y unidades</a></h3>
+            <p class="app-desc">Relaciona correctamente cada magnitud con su unidad.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-magnitudes">Magnitudes, unidades y laboratorio</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://websim.com/@goldenpuff52114832/space-units-f-sica/9" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://websim.com/@goldenpuff52114832/space-units-f-sica/9" data-title="Magnitudes y unidades" aria-label="Mostrar el código QR de Magnitudes y unidades">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="bach" data-own="1" data-search="hunde al barco pon a prueba tus conocimientos sobre el tiro horizontal. física cinemática ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🚢</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/tihor/" target="_blank" rel="noopener">Hunde al barco</a></h3>
+            <p class="app-desc">Pon a prueba tus conocimientos sobre el tiro horizontal.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-cinematica">Cinemática</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/tihor/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/tihor/" data-title="Hunde al barco" aria-label="Mostrar el código QR de Hunde al barco">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34" data-own="1" data-search="resuelve el caso — mrua elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso. física cinemática ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🎧</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/mrua/" target="_blank" rel="noopener">Resuelve el caso — MRUA</a></h3>
+            <p class="app-desc">Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-cinematica">Cinemática</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/mrua/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/mrua/" data-title="Resuelve el caso — MRUA" aria-label="Mostrar el código QR de Resuelve el caso — MRUA">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12 34" data-own="1" data-search="csi flors: casos de mru resuelve varios casos aplicando el mru y descarga tu informe en pdf. física cinemática ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🗺️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/mapaMRU/" target="_blank" rel="noopener">CSI Flors: casos de MRU</a></h3>
+            <p class="app-desc">Resuelve varios casos aplicando el MRU y descarga tu informe en PDF.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-cinematica">Cinemática</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/mapaMRU/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/mapaMRU/" data-title="CSI Flors: casos de MRU" aria-label="Mostrar el código QR de CSI Flors: casos de MRU">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="bach" data-own="1" data-search="desafío del tiro parabólico ayuda al vila-real club de basket a elegir el mejor ángulo y velocidad de lanzamiento. envía tu informe tras cada entrenamiento. física cinemática ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🏀</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/tiroparabolico/" target="_blank" rel="noopener">Desafío del tiro parabólico</a></h3>
+            <p class="app-desc">Ayuda al Vila-real Club de Basket a elegir el mejor ángulo y velocidad de lanzamiento. Envía tu informe tras cada entrenamiento.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-cinematica">Cinemática</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/tiroparabolico/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/tiroparabolico/" data-title="Desafío del tiro parabólico" aria-label="Mostrar el código QR de Desafío del tiro parabólico">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34 bach" data-own="1" data-search="csi flors: accidentes de tráfico (mrua) investiga velocidades, aceleraciones y frenadas en distintos posibles accidentes de tráfico. física cinemática ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🚗</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://g.co/gemini/share/fbdf9e839091" target="_blank" rel="noopener">CSI Flors: accidentes de tráfico (MRUA)</a></h3>
+            <p class="app-desc">Investiga velocidades, aceleraciones y frenadas en distintos posibles accidentes de tráfico.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-cinematica">Cinemática</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://g.co/gemini/share/fbdf9e839091" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://g.co/gemini/share/fbdf9e839091" data-title="CSI Flors: accidentes de tráfico (MRUA)" aria-label="Mostrar el código QR de CSI Flors: accidentes de tráfico (MRUA)">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="12 34" data-own="1" data-search="ley de hooke en el sistema solar aplica la ley de hooke en diferentes astros del sistema solar. física dinámica y gravitación ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🪐</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/hooke/" target="_blank" rel="noopener">Ley de Hooke en el Sistema Solar</a></h3>
+            <p class="app-desc">Aplica la Ley de Hooke en diferentes astros del Sistema Solar.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-dinamica">Dinámica y gravitación</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/hooke/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/hooke/" data-title="Ley de Hooke en el Sistema Solar" aria-label="Mostrar el código QR de Ley de Hooke en el Sistema Solar">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34" data-own="1" data-search="resuelve el caso — leyes de newton elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso. física dinámica y gravitación ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🍎</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/newton/" target="_blank" rel="noopener">Resuelve el caso — Leyes de Newton</a></h3>
+            <p class="app-desc">Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-dinamica">Dinámica y gravitación</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/newton/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/newton/" data-title="Resuelve el caso — Leyes de Newton" aria-label="Mostrar el código QR de Resuelve el caso — Leyes de Newton">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34 bach" data-own="1" data-search="identifica las fuerzas laboratorio para investigar e identificar las fuerzas que actúan en distintas situaciones. física dinámica y gravitación ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">📐</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/planoinclinado/" target="_blank" rel="noopener">Identifica las fuerzas</a></h3>
+            <p class="app-desc">Laboratorio para investigar e identificar las fuerzas que actúan en distintas situaciones.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-dinamica">Dinámica y gravitación</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/planoinclinado/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/planoinclinado/" data-title="Identifica las fuerzas" aria-label="Mostrar el código QR de Identifica las fuerzas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="fis" data-c="34" data-own="1" data-search="csi flors: ley de ohm aplica la ley de ohm para superar la prueba y envía tu informe al inspector jefe. física electricidad y radiactividad ernesto boixader" style="--app:var(--app-fis)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">💡</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Física</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/leyohm/" target="_blank" rel="noopener">CSI Flors: Ley de Ohm</a></h3>
+            <p class="app-desc">Aplica la ley de Ohm para superar la prueba y envía tu informe al inspector jefe.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-electricidad">Electricidad y radiactividad</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/leyohm/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/leyohm/" data-title="CSI Flors: Ley de Ohm" aria-label="Mostrar el código QR de CSI Flors: Ley de Ohm">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="12 34" data-own="1" data-search="csi flors: informe de densidad identifica objetos de la escena de un robo aplicando el cálculo de la densidad y envía tu informe al inspector jefe. química la materia ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🕵️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/4da5208145c7" target="_blank" rel="noopener">CSI Flors: informe de densidad</a></h3>
+            <p class="app-desc">Identifica objetos de la escena de un robo aplicando el cálculo de la densidad y envía tu informe al inspector jefe.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-materia">La materia</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/4da5208145c7" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/4da5208145c7" data-title="CSI Flors: informe de densidad" aria-label="Mostrar el código QR de CSI Flors: informe de densidad">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="12 34" data-own="1" data-search="solutos, disolventes y disoluciones identifica cada sustancia; ten en cuenta que el objetivo va cambiando. química la materia ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🥤</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/quimica-espacial/" target="_blank" rel="noopener">Solutos, disolventes y disoluciones</a></h3>
+            <p class="app-desc">Identifica cada sustancia; ten en cuenta que el objetivo va cambiando.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-materia">La materia</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/quimica-espacial/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/quimica-espacial/" data-title="Solutos, disolventes y disoluciones" aria-label="Mostrar el código QR de Solutos, disolventes y disoluciones">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="12 34" data-own="1" data-search="elementos, compuestos y mezclas clasifica distintas sustancias en elementos, compuestos, mezclas homogéneas y heterogéneas. química la materia ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧩</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/sutpurasymezclas/" target="_blank" rel="noopener">Elementos, compuestos y mezclas</a></h3>
+            <p class="app-desc">Clasifica distintas sustancias en elementos, compuestos, mezclas homogéneas y heterogéneas.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-materia">La materia</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/sutpurasymezclas/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/sutpurasymezclas/" data-title="Elementos, compuestos y mezclas" aria-label="Mostrar el código QR de Elementos, compuestos y mezclas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="12" data-own="1" data-search="cambios de estado entiende en qué consiste un cambio de estado, en qué se invierte la energía y cómo son las curvas de calentamiento. química la materia ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧊</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/cambiosestado/" target="_blank" rel="noopener">Cambios de estado</a></h3>
+            <p class="app-desc">Entiende en qué consiste un cambio de estado, en qué se invierte la energía y cómo son las curvas de calentamiento.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-materia">La materia</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/cambiosestado/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/cambiosestado/" data-title="Cambios de estado" aria-label="Mostrar el código QR de Cambios de estado">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="aprende la tabla periódica distintos niveles de dificultad para aprender los elementos de la tabla periódica. química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🔠</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/tabla-periodica/" target="_blank" rel="noopener">Aprende la Tabla Periódica</a></h3>
+            <p class="app-desc">Distintos niveles de dificultad para aprender los elementos de la Tabla Periódica.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/tabla-periodica/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/tabla-periodica/" data-title="Aprende la Tabla Periódica" aria-label="Mostrar el código QR de Aprende la Tabla Periódica">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="modelos atómicos por equipos juego gamificado por equipos con preguntas sobre los modelos atómicos, con dificultad al azar. química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">⚛️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/modatom/" target="_blank" rel="noopener">Modelos atómicos por equipos</a></h3>
+            <p class="app-desc">Juego gamificado por equipos con preguntas sobre los modelos atómicos, con dificultad al azar.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/modatom/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/modatom/" data-title="Modelos atómicos por equipos" aria-label="Mostrar el código QR de Modelos atómicos por equipos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="configuración electrónica escribe el nombre del elemento y obtén directamente su configuración electrónica. química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🌀</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/configelect/" target="_blank" rel="noopener">Configuración electrónica</a></h3>
+            <p class="app-desc">Escribe el nombre del elemento y obtén directamente su configuración electrónica.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/configelect/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/configelect/" data-title="Configuración electrónica" aria-label="Mostrar el código QR de Configuración electrónica">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="configuración electrónica en la tabla periódica sitúa cada elemento en su lugar según su configuración electrónica (idea original de montserrat cubias). puedes elegir idioma y enviar tu informe. química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🗂️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://gemini.google.com/share/7cf60fa7b109" target="_blank" rel="noopener">Configuración electrónica en la Tabla Periódica</a></h3>
+            <p class="app-desc">Sitúa cada elemento en su lugar según su configuración electrónica (idea original de Montserrat Cubias). Puedes elegir idioma y enviar tu informe.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/7cf60fa7b109" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/7cf60fa7b109" data-title="Configuración electrónica en la Tabla Periódica" aria-label="Mostrar el código QR de Configuración electrónica en la Tabla Periódica">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="rayos catódicos laboratorio experimental para descubrir la verdadera naturaleza de los electrones (idea original de miquel flexas). química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">⚡</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://gemini.google.com/share/8c0e9f8b2dd8" target="_blank" rel="noopener">Rayos catódicos</a></h3>
+            <p class="app-desc">Laboratorio experimental para descubrir la verdadera naturaleza de los electrones (idea original de Miquel Flexas).</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/8c0e9f8b2dd8" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/8c0e9f8b2dd8" data-title="Rayos catódicos" aria-label="Mostrar el código QR de Rayos catódicos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="rayos catódicos — laboratorio laboratorio experimental para descubrir la verdadera naturaleza de los electrones. química el átomo y la tabla periódica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🔬</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/rayoscat/" target="_blank" rel="noopener">Rayos catódicos — laboratorio</a></h3>
+            <p class="app-desc">Laboratorio experimental para descubrir la verdadera naturaleza de los electrones.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-atomo">El átomo y la tabla periódica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/rayoscat/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/rayoscat/" data-title="Rayos catódicos — laboratorio" aria-label="Mostrar el código QR de Rayos catódicos — laboratorio">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="formulación inorgánica: sube a la cima practica la formulación de compuestos binarios subiendo a la cima. química formulación inorgánica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">⛰️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Formulación inorgánica: sube a la cima</a></h3>
+            <p class="app-desc">Practica la formulación de compuestos binarios subiendo a la cima.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-formulacion">Formulación inorgánica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/frobinaria2/" data-title="Formulación inorgánica: sube a la cima" aria-label="Mostrar el código QR de Formulación inorgánica: sube a la cima">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="formulación inorgánica: el juego de los topos otra forma de practicar la formulación de compuestos binarios. química formulación inorgánica ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🔨</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Formulación inorgánica: el juego de los topos</a></h3>
+            <p class="app-desc">Otra forma de practicar la formulación de compuestos binarios.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-formulacion">Formulación inorgánica</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/frobinaria2/" data-title="Formulación inorgánica: el juego de los topos" aria-label="Mostrar el código QR de Formulación inorgánica: el juego de los topos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="ajuste de reacciones químicas practica el ajuste de reacciones con dificultad creciente. química el mol y las reacciones químicas ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">⚖️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/ajustreasheet/" target="_blank" rel="noopener">Ajuste de reacciones químicas</a></h3>
+            <p class="app-desc">Practica el ajuste de reacciones con dificultad creciente.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-mol">El mol y las reacciones químicas</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/ajustreasheet/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/ajustreasheet/" data-title="Ajuste de reacciones químicas" aria-label="Mostrar el código QR de Ajuste de reacciones químicas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="csi flors: reactivo limitante entiende las reacciones químicas y el concepto de reactivo limitante superando distintos retos. química el mol y las reacciones químicas ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🕵️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/reactlim/" target="_blank" rel="noopener">CSI Flors: reactivo limitante</a></h3>
+            <p class="app-desc">Entiende las reacciones químicas y el concepto de reactivo limitante superando distintos retos.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-mol">El mol y las reacciones químicas</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/reactlim/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/reactlim/" data-title="CSI Flors: reactivo limitante" aria-label="Mostrar el código QR de CSI Flors: reactivo limitante">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="el concepto de mol practica pasar de mol a gramos, átomos, moléculas o litros de gas. química el mol y las reacciones químicas ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧮</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/elmol/" target="_blank" rel="noopener">El concepto de mol</a></h3>
+            <p class="app-desc">Practica pasar de mol a gramos, átomos, moléculas o litros de gas.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-mol">El mol y las reacciones químicas</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/elmol/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/elmol/" data-title="El concepto de mol" aria-label="Mostrar el código QR de El concepto de mol">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="visualizador del mol visualiza el concepto de mol fijándote en las unidades de masa de átomos y moléculas. química el mol y las reacciones químicas ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">👁️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/visualizadormol/" target="_blank" rel="noopener">Visualizador del mol</a></h3>
+            <p class="app-desc">Visualiza el concepto de mol fijándote en las unidades de masa de átomos y moléculas.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-mol">El mol y las reacciones químicas</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/visualizadormol/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/visualizadormol/" data-title="Visualizador del mol" aria-label="Mostrar el código QR de Visualizador del mol">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34 bach" data-own="1" data-search="deduce las leyes de los gases deduce las leyes de boyle, charles, gay-lussac y avogadro. no es tarea fácil, pero tampoco imposible. química leyes de los gases ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🎈</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO · Bachillerato</span></p>
+            <h3><a href="https://eboixader.github.io/leyesgases/" target="_blank" rel="noopener">Deduce las leyes de los gases</a></h3>
+            <p class="app-desc">Deduce las leyes de Boyle, Charles, Gay-Lussac y Avogadro. No es tarea fácil, pero tampoco imposible.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-gases">Leyes de los gases</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/leyesgases/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/leyesgases/" data-title="Deduce las leyes de los gases" aria-label="Mostrar el código QR de Deduce las leyes de los gases">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="qui" data-c="34" data-own="1" data-search="csi flors: informe del robo en vila-real recopila pruebas sobre los autores de un robo y envía tu informe en pdf para identificar a los ladrones. química repasos de varios temas ernesto boixader" style="--app:var(--app-qui)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🕵️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Química</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/b592ad0fef54" target="_blank" rel="noopener">CSI Flors: informe del robo en Vila-real</a></h3>
+            <p class="app-desc">Recopila pruebas sobre los autores de un robo y envía tu informe en PDF para identificar a los ladrones.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-fisica-y-quimica.html#libro-repasos">Repasos de varios temas</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/b592ad0fef54" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/b592ad0fef54" data-title="CSI Flors: informe del robo en Vila-real" aria-label="Mostrar el código QR de CSI Flors: informe del robo en Vila-real">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12 34" data-own="1" data-search="jeopardy: la célula sus orgánulos, el ciclo celular y los tejidos. puedes elegir los grupos que juegan. biología la célula y el adn ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🏆</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/jeocel/" target="_blank" rel="noopener">Jeopardy: la célula</a></h3>
+            <p class="app-desc">Sus orgánulos, el ciclo celular y los tejidos. Puedes elegir los grupos que juegan.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-celula">La célula y el ADN</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/jeocel/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/jeocel/" data-title="Jeopardy: la célula" aria-label="Mostrar el código QR de Jeopardy: la célula">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12 34" data-own="1" data-search="misión célula: memory de los orgánulos empareja cada orgánulo con su función en 3 niveles de dificultad. se entra con un código de agente y al final se descarga un informe en pdf con el tiempo, los aciertos, los fallos y una clave de autenticidad. biología la célula y el adn ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🦠</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">ESO</span></p>
+            <h3><a href="mision-celula.html" target="_blank" rel="noopener">Misión Célula: memory de los orgánulos</a></h3>
+            <p class="app-desc">Empareja cada orgánulo con su función en 3 niveles de dificultad. Se entra con un código de agente y al final se descarga un informe en PDF con el tiempo, los aciertos, los fallos y una clave de autenticidad.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-celula">La célula y el ADN</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="mision-celula.html" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader-del.github.io/mision-celula.html" data-title="Misión Célula: memory de los orgánulos" aria-label="Mostrar el código QR de Misión Célula: memory de los orgánulos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12" data-own="1" data-search="memory: niveles de organización de la materia empareja cada elemento con su nivel de organización correspondiente. biología la célula y el adn ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧬</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/nivelorgmat/" target="_blank" rel="noopener">Memory: niveles de organización de la materia</a></h3>
+            <p class="app-desc">Empareja cada elemento con su nivel de organización correspondiente.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-celula">La célula y el ADN</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/nivelorgmat/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/nivelorgmat/" data-title="Memory: niveles de organización de la materia" aria-label="Mostrar el código QR de Memory: niveles de organización de la materia">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12 34" data-own="1" data-search="memory de la materia (3 niveles, con informe) empareja cada nivel de organización, de las partículas subatómicas a los ecosistemas, con un ejemplo. tiene 3 niveles de dificultad, cronómetro, puntos y estrellas, y al final genera un informe con el tiempo, los aciertos y los errores por nivel y una clave de autenticidad. biología la célula y el adn ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧬</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">ESO</span></p>
+            <h3><a href="memory-de-la-materia.html" target="_blank" rel="noopener">Memory de la Materia (3 niveles, con informe)</a></h3>
+            <p class="app-desc">Empareja cada nivel de organización, de las partículas subatómicas a los ecosistemas, con un ejemplo. Tiene 3 niveles de dificultad, cronómetro, puntos y estrellas, y al final genera un informe con el tiempo, los aciertos y los errores por nivel y una clave de autenticidad.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-celula">La célula y el ADN</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="memory-de-la-materia.html" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader-del.github.io/memory-de-la-materia.html" data-title="Memory de la Materia (3 niveles, con informe)" aria-label="Mostrar el código QR de Memory de la Materia (3 niveles, con informe)">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12 34" data-own="1" data-search="memory: orgánulos celulares empareja cada orgánulo con su función. biología la célula y el adn ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🃏</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://eboixader.github.io/organulos/" target="_blank" rel="noopener">Memory: orgánulos celulares</a></h3>
+            <p class="app-desc">Empareja cada orgánulo con su función.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-celula">La célula y el ADN</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/organulos/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/organulos/" data-title="Memory: orgánulos celulares" aria-label="Mostrar el código QR de Memory: orgánulos celulares">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="34" data-own="1" data-search="grupos sanguíneos identifica los grupos que podrán salvar la vida de distintos pacientes de un hospital. biología salud y enfermedad ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🩸</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/grupossangre/" target="_blank" rel="noopener">Grupos sanguíneos</a></h3>
+            <p class="app-desc">Identifica los grupos que podrán salvar la vida de distintos pacientes de un hospital.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-salud">Salud y enfermedad</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/grupossangre/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/grupossangre/" data-title="Grupos sanguíneos" aria-label="Mostrar el código QR de Grupos sanguíneos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="34" data-own="1" data-search="enfermedades infecciosas pulsa sobre ellas en el menor tiempo posible. biología salud y enfermedad ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🤒</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/enfinfec/" target="_blank" rel="noopener">Enfermedades infecciosas</a></h3>
+            <p class="app-desc">Pulsa sobre ellas en el menor tiempo posible.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-salud">Salud y enfermedad</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/enfinfec/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/enfinfec/" data-title="Enfermedades infecciosas" aria-label="Mostrar el código QR de Enfermedades infecciosas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="34" data-own="1" data-search="agentes infecciosos identifica virus, bacterias, hongos y protozoos en el menor tiempo posible. biología salud y enfermedad ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🦠</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/aginf/" target="_blank" rel="noopener">Agentes infecciosos</a></h3>
+            <p class="app-desc">Identifica virus, bacterias, hongos y protozoos en el menor tiempo posible.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-salud">Salud y enfermedad</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/aginf/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/aginf/" data-title="Agentes infecciosos" aria-label="Mostrar el código QR de Agentes infecciosos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12" data-own="1" data-search="¿mamífero, ave, reptil, anfibio o pez? identifica a qué grupo pertenece cada animal, jugando. biología ecosistemas y seres vivos ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🐸</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://eboixader.github.io/prueba/" target="_blank" rel="noopener">¿Mamífero, ave, reptil, anfibio o pez?</a></h3>
+            <p class="app-desc">Identifica a qué grupo pertenece cada animal, jugando.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-ecosistemas">Ecosistemas y seres vivos</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/prueba/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/prueba/" data-title="¿Mamífero, ave, reptil, anfibio o pez?" aria-label="Mostrar el código QR de ¿Mamífero, ave, reptil, anfibio o pez?">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="12" data-own="1" data-search="identifica plantas (con ia) identifica plantas y consulta su ficha técnica completa. biología ecosistemas y seres vivos ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🌿</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">1º–2º ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/7394bbea1b7e" target="_blank" rel="noopener">Identifica plantas (con IA)</a></h3>
+            <p class="app-desc">Identifica plantas y consulta su ficha técnica completa.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-ecosistemas">Ecosistemas y seres vivos</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/7394bbea1b7e" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/7394bbea1b7e" data-title="Identifica plantas (con IA)" aria-label="Mostrar el código QR de Identifica plantas (con IA)">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="bio" data-c="34" data-own="1" data-search="hospital darwin escape room evolutivo. biología evolución e historia de la tierra ernesto boixader" style="--app:var(--app-bio)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Websim">Websim</b></span><span class="app-emoji">🐒</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Biología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://websim.com/@eboixader/hospital-darwin-escape-room-evolutivo/8" target="_blank" rel="noopener">Hospital Darwin</a></h3>
+            <p class="app-desc">Escape room evolutivo.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-evolucion">Evolución e historia de la Tierra</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://websim.com/@eboixader/hospital-darwin-escape-room-evolutivo/8" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://websim.com/@eboixader/hospital-darwin-escape-room-evolutivo/8" data-title="Hospital Darwin" aria-label="Mostrar el código QR de Hospital Darwin">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="geo" data-c="34" data-own="1" data-search="simulador de datación radiométrica identifica el elemento más adecuado para datar un objeto y envía tu informe con un código qr. geología evolución e historia de la tierra ernesto boixader" style="--app:var(--app-geo)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">☢️</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Geología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/257d3ea69b65" target="_blank" rel="noopener">Simulador de datación radiométrica</a></h3>
+            <p class="app-desc">Identifica el elemento más adecuado para datar un objeto y envía tu informe con un código QR.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-evolucion">Evolución e historia de la Tierra</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/257d3ea69b65" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/257d3ea69b65" data-title="Simulador de datación radiométrica" aria-label="Mostrar el código QR de Simulador de datación radiométrica">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="geo" data-c="12 34" data-own="1" data-search="geólogo digital identifica minerales o rocas que no conoces, con ficha técnica incluida. geología geología ernesto boixader" style="--app:var(--app-geo)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🪨</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Geología</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://g.co/gemini/share/402a0032b966" target="_blank" rel="noopener">Geólogo Digital</a></h3>
+            <p class="app-desc">Identifica minerales o rocas que no conoces, con ficha técnica incluida.</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-geologia">Geología</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://g.co/gemini/share/402a0032b966" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://g.co/gemini/share/402a0032b966" data-title="Geólogo Digital" aria-label="Mostrar el código QR de Geólogo Digital">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="geo" data-c="34" data-own="1" data-search="unidad de sismología descubre cómo se identifica el epicentro de un terremoto (centrado en la comunidad valenciana, adaptable). geología geología ernesto boixader" style="--app:var(--app-geo)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🌋</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Geología</span><span class="app-level">3º–4º ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/98588467c631" target="_blank" rel="noopener">Unidad de sismología</a></h3>
+            <p class="app-desc">Descubre cómo se identifica el epicentro de un terremoto (centrado en la Comunidad Valenciana, adaptable).</p>
+            <p class="app-meta">En la biblioteca: <a href="recursos-de-biologia-y-geologia.html#libro-geologia">Geología</a></p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/98588467c631" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/98588467c631" data-title="Unidad de sismología" aria-label="Mostrar el código QR de Unidad de sismología">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="len" data-c="12 34" data-own="1" data-search="aventura lectora en diferentes idiomas crea un cuento con los personajes que elijas y te invita a leerlo en voz alta: graba tu lectura, te da feedback y te hace preguntas para comprobar que lo has entendido. lenguas  ernesto boixader" style="--app:var(--app-len)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Websim">Websim</b></span><span class="app-emoji">📖</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Lenguas</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://websim.com/@eboixader/aventura-de-lectura-interactiva/5" target="_blank" rel="noopener">Aventura lectora en diferentes idiomas</a></h3>
+            <p class="app-desc">Crea un cuento con los personajes que elijas y te invita a leerlo en voz alta: graba tu lectura, te da feedback y te hace preguntas para comprobar que lo has entendido.</p>
+            <p class="app-meta">De Ernesto Boixader</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://websim.com/@eboixader/aventura-de-lectura-interactiva/5" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://websim.com/@eboixader/aventura-de-lectura-interactiva/5" data-title="Aventura lectora en diferentes idiomas" aria-label="Mostrar el código QR de Aventura lectora en diferentes idiomas">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="len" data-c="12 34" data-own="1" data-search="generador de cuentos elige tus personajes y el tema; te irá proponiendo escenarios para que elijas el más conveniente (genera imágenes) y podrás descargar el cuento en pdf. lenguas  ernesto boixader" style="--app:var(--app-len)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🐉</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Lenguas</span><span class="app-level">ESO</span></p>
+            <h3><a href="https://gemini.google.com/share/98b1c4ec5cc1" target="_blank" rel="noopener">Generador de cuentos</a></h3>
+            <p class="app-desc">Elige tus personajes y el tema; te irá proponiendo escenarios para que elijas el más conveniente (genera imágenes) y podrás descargar el cuento en PDF.</p>
+            <p class="app-meta">De Ernesto Boixader</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/98b1c4ec5cc1" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/98b1c4ec5cc1" data-title="Generador de cuentos" aria-label="Mostrar el código QR de Generador de cuentos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="12 34 bach" data-own="1" data-search="sala de juegos para cualquier curso y dificultad, en grupos o individual: sube tus documentos y la ia prepara el ahorcado, el rosco, verdadero o falso y muchos más. para docentes  ernesto boixader" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🎲</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://eboixader.github.io/webjuegos/" target="_blank" rel="noopener">Sala de juegos</a></h3>
+            <p class="app-desc">Para cualquier curso y dificultad, en grupos o individual: sube tus documentos y la IA prepara el ahorcado, el rosco, verdadero o falso y muchos más.</p>
+            <p class="app-meta">De Ernesto Boixader</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://eboixader.github.io/webjuegos/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://eboixader.github.io/webjuegos/" data-title="Sala de juegos" aria-label="Mostrar el código QR de Sala de juegos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="len" data-c="12 34 bach" data-own="0" data-search="generador de listenings crea los listening que quieras, adecuados al curso y nivel de tu alumnado. lenguas  eduardo ruiz" style="--app:var(--app-len)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🎧</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Lenguas</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://g.co/gemini/share/c528f9127a85" target="_blank" rel="noopener">Generador de listenings</a></h3>
+            <p class="app-desc">Crea los listening que quieras, adecuados al curso y nivel de tu alumnado.</p>
+            <p class="app-meta">De Eduardo Ruiz</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://g.co/gemini/share/c528f9127a85" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://g.co/gemini/share/c528f9127a85" data-title="Generador de listenings" aria-label="Mostrar el código QR de Generador de listenings">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="12 34 bach" data-own="0" data-search="asistente de estudio inteligente introduce la información que quieres repasar o aprender y este asistente te ayudará a conseguir tu objetivo. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🎓</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://gemini.google.com/share/b61767f00f15?hl=es" target="_blank" rel="noopener">Asistente de estudio inteligente</a></h3>
+            <p class="app-desc">Introduce la información que quieres repasar o aprender y este asistente te ayudará a conseguir tu objetivo.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/b61767f00f15?hl=es" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/b61767f00f15?hl=es" data-title="Asistente de estudio inteligente" aria-label="Mostrar el código QR de Asistente de estudio inteligente">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="12 34 bach" data-own="0" data-search="escritorio digital un escritorio virtual personalizable con 25 widgets interactivos (cronómetros, generadores de grupos…) para organizar y dinamizar el aula, sin instalaciones. para docentes  pablo g. guízar" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🖥️</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://escritorio-digital.github.io/" target="_blank" rel="noopener">Escritorio Digital</a></h3>
+            <p class="app-desc">Un escritorio virtual personalizable con 25 widgets interactivos (cronómetros, generadores de grupos…) para organizar y dinamizar el aula, sin instalaciones.</p>
+            <p class="app-meta">De Pablo G. Guízar</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://escritorio-digital.github.io/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://escritorio-digital.github.io/" data-title="Escritorio Digital" aria-label="Mostrar el código QR de Escritorio Digital">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="12 34 bach" data-own="0" data-search="herramientas en directo votaciones, nubes de palabras, muros interactivos y más, sin servidores y de forma privada. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">📊</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://jjdeharo.github.io/directo/" target="_blank" rel="noopener">Herramientas en directo</a></h3>
+            <p class="app-desc">Votaciones, nubes de palabras, muros interactivos y más, sin servidores y de forma privada.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://jjdeharo.github.io/directo/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://jjdeharo.github.io/directo/" data-title="Herramientas en directo" aria-label="Mostrar el código QR de Herramientas en directo">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="diario docente gestiona horarios de clase, listas de alumnado y anotaciones de planificación. no es un gestor de notas. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">📅</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://jjdeharo.github.io/diario/" target="_blank" rel="noopener">Diario docente</a></h3>
+            <p class="app-desc">Gestiona horarios de clase, listas de alumnado y anotaciones de planificación. No es un gestor de notas.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://jjdeharo.github.io/diario/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://jjdeharo.github.io/diario/" data-title="Diario docente" aria-label="Mostrar el código QR de Diario docente">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="anonimizador de documentos la privacidad es innegociable en tiempos de ia. anonimiza los documentos que aportas a la ia antes de compartirlos. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🔒</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://jjdeharo.github.io/anonim-pdf/" target="_blank" rel="noopener">Anonimizador de documentos</a></h3>
+            <p class="app-desc">La privacidad es innegociable en tiempos de IA. Anonimiza los documentos que aportas a la IA antes de compartirlos.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://jjdeharo.github.io/anonim-pdf/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://jjdeharo.github.io/anonim-pdf/" data-title="Anonimizador de documentos" aria-label="Mostrar el código QR de Anonimizador de documentos">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="compartir recursos digitales genera un enlace web para compartir tu recurso digital educativo, que se abre directamente en cualquier navegador. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🔗</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://gemini.google.com/share/d5eb578cc300" target="_blank" rel="noopener">Compartir recursos digitales</a></h3>
+            <p class="app-desc">Genera un enlace web para compartir tu recurso digital educativo, que se abre directamente en cualquier navegador.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/d5eb578cc300" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/d5eb578cc300" data-title="Compartir recursos digitales" aria-label="Mostrar el código QR de Compartir recursos digitales">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="multiprompt educativo a partir de la idea original de juanjo de haro, para obtener tu mejor prompt educativo. para docentes  jl miralles" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">✍️</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://jlmirallesb.github.io/multiprompt_edu/" target="_blank" rel="noopener">Multiprompt educativo</a></h3>
+            <p class="app-desc">A partir de la idea original de Juanjo de Haro, para obtener tu mejor prompt educativo.</p>
+            <p class="app-meta">De JL Miralles</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://jlmirallesb.github.io/multiprompt_edu/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://jlmirallesb.github.io/multiprompt_edu/" data-title="Multiprompt educativo" aria-label="Mostrar el código QR de Multiprompt educativo">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="constructor de prompts en json genera un prompt en formato json para que la ia lo interprete mejor. recomendación de juanjo de haro. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧱</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://ja.cat/multiprompts" target="_blank" rel="noopener">Constructor de prompts en JSON</a></h3>
+            <p class="app-desc">Genera un prompt en formato JSON para que la IA lo interprete mejor. Recomendación de Juanjo de Haro.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://ja.cat/multiprompts" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://ja.cat/multiprompts" data-title="Constructor de prompts en JSON" aria-label="Mostrar el código QR de Constructor de prompts en JSON">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="fragmentador de prompts notebooklm solo admite 2.000 caracteres en su chat, así que esta app fragmenta tus prompts para poder usarlos allí. para docentes  juanjo de haro" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">✂️</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://jjdeharo.github.io/divisor-prompts/" target="_blank" rel="noopener">Fragmentador de prompts</a></h3>
+            <p class="app-desc">NotebookLM solo admite 2.000 caracteres en su chat, así que esta app fragmenta tus prompts para poder usarlos allí.</p>
+            <p class="app-meta">De Juanjo de Haro</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://jjdeharo.github.io/divisor-prompts/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://jjdeharo.github.io/divisor-prompts/" data-title="Fragmentador de prompts" aria-label="Mostrar el código QR de Fragmentador de prompts">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="app multimedia diseñada para potenciar y simplificar tus ideas multimedia. para docentes  raül torres" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i><b title="Se abre en Gemini: puede pedir iniciar sesión con Google">Gemini</b></span><span class="app-emoji">🎬</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://gemini.google.com/share/951f8119123f" target="_blank" rel="noopener">App multimedia</a></h3>
+            <p class="app-desc">Diseñada para potenciar y simplificar tus ideas multimedia.</p>
+            <p class="app-meta">De Raül Torres</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://gemini.google.com/share/951f8119123f" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://gemini.google.com/share/951f8119123f" data-title="App multimedia" aria-label="Mostrar el código QR de App multimedia">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="12 34 bach" data-own="0" data-search="notion edummind para crear animaciones stop motion. para docentes  luis, del grupo de telegram" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🎞️</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Todos los cursos</span></p>
+            <h3><a href="https://motion.edumind.es/" target="_blank" rel="noopener">Notion EdumMind</a></h3>
+            <p class="app-desc">Para crear animaciones stop motion.</p>
+            <p class="app-meta">De Luis, del grupo de Telegram</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://motion.edumind.es/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://motion.edumind.es/" data-title="Notion EdumMind" aria-label="Mostrar el código QR de Notion EdumMind">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="simulador de git un portal visual y sencillo para aprender los fundamentos de git y el despliegue de aplicaciones web, desmitificando la terminal. para docentes  pablo g. guízar" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🌱</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://pablogguizar.github.io/simulador-git/" target="_blank" rel="noopener">Simulador de Git</a></h3>
+            <p class="app-desc">Un portal visual y sencillo para aprender los fundamentos de Git y el despliegue de aplicaciones web, desmitificando la terminal.</p>
+            <p class="app-meta">De Pablo G. Guízar</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://pablogguizar.github.io/simulador-git/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://pablogguizar.github.io/simulador-git/" data-title="Simulador de Git" aria-label="Mostrar el código QR de Simulador de Git">QR</button>
+            </div>
+          </div>
+        </article>
+        <article class="app-card" data-m="doc" data-c="" data-own="0" data-search="tablero vibe coder un itinerario para convertirte en experto en vibe coding. para docentes  pablo g. guízar" style="--app:var(--app-doc)">
+          <div class="app-screen" aria-hidden="true"><span class="app-bar"><i></i><i></i><i></i></span><span class="app-emoji">🧑‍💻</span><span class="app-ribbon">Otro docente</span></div>
+          <div class="app-body">
+            <p class="app-tags"><span class="app-subject">Para docentes</span><span class="app-level">Docentes</span></p>
+            <h3><a href="https://pablogguizar.github.io/tablero-vibecoder/" target="_blank" rel="noopener">Tablero Vibe Coder</a></h3>
+            <p class="app-desc">Un itinerario para convertirte en experto en Vibe Coding.</p>
+            <p class="app-meta">De Pablo G. Guízar</p>
+            <div class="app-actions">
+              <a class="app-open" href="https://pablogguizar.github.io/tablero-vibecoder/" target="_blank" rel="noopener">Abrir en clase <span aria-hidden="true">↗</span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+              <button class="app-qr" type="button" data-url="https://pablogguizar.github.io/tablero-vibecoder/" data-title="Tablero Vibe Coder" aria-label="Mostrar el código QR de Tablero Vibe Coder">QR</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="apps-empty" id="apps-empty" hidden>
+        <p>No hay ninguna app con esos filtros.</p>
+        <button type="button" class="btn btn--dark" id="apps-reset">Quitar los filtros</button>
+      </div>
+      <p class="apps-note">Las apps de ciencias también están dentro de su tema en las bibliotecas de <a href="recursos-de-fisica-y-quimica.html">Física y Química</a> y de <a href="recursos-de-biologia-y-geologia.html">Biología y Geología</a>, junto a los breakouts, las pruebas y los cómics.</p>
     </div>
-  </nav>
+  </section>
 
-  <!-- APPS GENERALES -->
-  <section class="resource-section">
-    <div class="container">
-      <div class="topic-block" style="max-width:860px;">
-        <ul class="resource-list">
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="mision-celula.html" target="_blank" rel="noopener">Misión Célula</a></div>
-            <p>Juego de memory con 3 niveles de dificultad para emparejar cada orgánulo celular con su función. El alumnado entra con su código de agente y al final descarga un informe en PDF con el tiempo de juego, los aciertos, los fallos y una clave de autenticidad.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="memory-de-la-materia.html" target="_blank" rel="noopener">Memory de la Materia</a></div>
-            <p>Juego de memory con 3 niveles de dificultad para emparejar cada nivel de organización de la materia (de las partículas subatómicas a los ecosistemas) con un ejemplo. Tiene cronómetro, puntos y estrellas, y al final genera un informe con el tiempo, los aciertos y los errores por nivel y una clave de autenticidad.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://websim.com/@eboixader/aventura-de-lectura-interactiva/5" target="_blank" rel="noopener">Aventura lectora en diferentes idiomas</a></div>
-            <p>Crea un cuento con los personajes que elijas y te invita a leerlo en voz alta: graba tu lectura, te da feedback y te hace preguntas para comprobar que lo has entendido.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://gemini.google.com/share/b61767f00f15?hl=es" target="_blank" rel="noopener">Asistente de estudio inteligente</a></div>
-            <p>Creado por Juanjo de Haro: introduce la información que quieres repasar o aprender y este asistente te ayudará a conseguir tu objetivo.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://gemini.google.com/share/98b1c4ec5cc1" target="_blank" rel="noopener">Generador de cuentos</a></div>
-            <p>Elige tus personajes y el tema; te irá proponiendo escenarios para que elijas el más conveniente (genera imágenes) y podrás descargar el cuento en PDF.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://escritorio-digital.github.io/" target="_blank" rel="noopener">Escritorio Digital</a></div>
-            <p>De Pablo G. Guízar: un escritorio virtual personalizable con 25 widgets interactivos (cronómetros, generadores de grupos...) para organizar y dinamizar el aula, sin instalaciones.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://jjdeharo.github.io/diario/" target="_blank" rel="noopener">Diario docente</a></div>
-            <p>De Juanjo de Haro: gestiona horarios de clase, listas de alumnado y anotaciones de planificación. No es un gestor de notas.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://pablogguizar.github.io/simulador-git/" target="_blank" rel="noopener">Simulador de Git</a></div>
-            <p>De Pablo G. Guízar: un portal visual y sencillo para aprender los fundamentos de Git y el despliegue de aplicaciones web, desmitificando la terminal.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://jjdeharo.github.io/directo/" target="_blank" rel="noopener">Herramientas en directo</a></div>
-            <p>De Juanjo de Haro: votaciones, nubes de palabras, muros interactivos y más, sin servidores y de forma privada.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://pablogguizar.github.io/tablero-vibecoder/" target="_blank" rel="noopener">Tablero Vibe Coder</a></div>
-            <p>De Pablo G. Guízar: un itinerario para convertirte en experto en Vibe Coding.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://gemini.google.com/share/951f8119123f" target="_blank" rel="noopener">App multimedia</a></div>
-            <p>De Raül Torres, diseñada para potenciar y simplificar tus ideas multimedia.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://ja.cat/multiprompts" target="_blank" rel="noopener">Constructor de prompts en JSON</a></div>
-            <p>Recomendación de Juanjo de Haro: genera un prompt en formato JSON para una mejor interpretación por parte de la IA.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://eboixader.github.io/webjuegos/" target="_blank" rel="noopener">Sala de juegos</a></div>
-            <p>Para cualquier curso y dificultad, en grupos o individual: sube tus documentos y la IA prepara el ahorcado, el rosco, verdadero o falso y muchos más.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://g.co/gemini/share/c528f9127a85" target="_blank" rel="noopener">Generador de listenings</a></div>
-            <p>De Eduardo Ruiz: crea los listening que quieras, adecuados al curso y nivel de tu alumnado.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Generador de SdA de Física y Química / Biología y Geología</span></div>
-            <p class="unavailable">Ofrece varias narrativas, un diario de sesiones editable y la programación según la legislación de la Comunidad Valenciana. (Enlace no disponible)</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://jjdeharo.github.io/anonim-pdf/" target="_blank" rel="noopener">Anonimizador de documentos</a></div>
-            <p>De Juanjo de Haro: la privacidad es innegociable en tiempos de IA. Anonimiza los documentos que aportas a la IA antes de compartirlos.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://jlmirallesb.github.io/multiprompt_edu/" target="_blank" rel="noopener">Multiprompt educativo</a></div>
-            <p>De JL Miralles, a partir de la idea original de Juanjo de Haro, para obtener tu mejor prompt educativo.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://jjdeharo.github.io/divisor-prompts/" target="_blank" rel="noopener">Fragmentador de prompts</a></div>
-            <p>De Juanjo de Haro: NotebookLM solo admite 2.000 caracteres en su chat, así que esta app fragmenta tus prompts para poder usarlos allí.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://motion.edumind.es/" target="_blank" rel="noopener">Notion EdumMind</a></div>
-            <p>Creación de Luis (del grupo de Telegram) para crear animaciones stop motion.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://gemini.google.com/share/d5eb578cc300" target="_blank" rel="noopener">Compartir recursos digitales</a></div>
-            <p>De Juanjo de Haro: genera un enlace web para compartir tu recurso digital educativo, abrible directamente en cualquier navegador.</p>
-          </li>
-
-        </ul>
+  <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="qr-box">
+      <button class="qr-close" type="button" aria-label="Cerrar">×</button>
+      <p class="eyebrow">Escanea para abrir la app</p>
+      <h2 id="qr-title"></h2>
+      <div class="qr-code" id="qr-code"></div>
+      <p class="qr-url" id="qr-url"></p>
+      <div class="qr-actions">
+        <button type="button" class="btn btn--dark" id="qr-copy">Copiar enlace</button>
+        <a class="btn btn--green" id="qr-open" href="#" target="_blank" rel="noopener">Abrir la app ↗</a>
       </div>
     </div>
-  </section>
+  </dialog>
 
   <!-- STATEMENT -->
   <section class="statement">
@@ -290,5 +1073,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/apps.js?v=1"></script>
 </body>
 </html>
