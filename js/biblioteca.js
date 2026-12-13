@@ -112,7 +112,15 @@
 
   // ---------- Enlaces directos ----------
   // #libro-genetica abre ese libro; las anclas antiguas (#apps, #comics…) activan el filtro
-  const legacy = { breakouts: "breakout", pruebas: "prueba", otras: "actividad", comics: "comic", apps: "app" };
+  const legacy = {
+    breakouts: "breakout",
+    pruebas: "prueba",
+    otras: "actividad",
+    "otras-fisica": "actividad",
+    "otras-quimica": "actividad",
+    comics: "comic",
+    apps: "app",
+  };
   const hash = location.hash.slice(1);
   if (hash.startsWith("libro-")) {
     const book = books.find((b) => `libro-${b.dataset.book}` === hash);

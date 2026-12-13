@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css?v=3" />
+<link rel="stylesheet" href="css/biblioteca.css?v=1" />
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -97,600 +98,543 @@
     </div>
   </section>
 
-  <!-- SUBNAV -->
-  <nav class="subnav" aria-label="Secciones de esta página">
-    <div class="container">
-      <a href="#breakouts">Breakouts digitales</a>
-      <a href="#pruebas">Pruebas escritas</a>
-      <a href="#otras-fisica">Otras actividades de Física</a>
-      <a href="#otras-quimica">Otras actividades de Química</a>
-      <a href="#comics">Cómics</a>
-      <a href="#apps">Apps</a>
-    </div>
-  </nav>
-
-  <!-- BREAKOUTS -->
-  <section class="resource-section" id="breakouts">
+  <!-- BIBLIOTECA -->
+  <section class="library" id="biblioteca">
     <div class="container">
       <div class="resource-section-head">
-        <span class="eyebrow">Breakouts digitales</span>
-        <h2>Propuestas basadas en narrativas desafiantes</h2>
-        <p>Fomentan la aplicación de conceptos y el pensamiento crítico. Si eres profe puedes solicitar las soluciones a <a href="mailto:ernesto@fundacionflors.es" style="color:var(--blue);font-weight:600;">ernesto@fundacionflors.es</a>.</p>
+        <span class="eyebrow">La biblioteca</span>
+        <h2>Elige un libro y ábrelo</h2>
+        <p>Cada libro es un tema y cada capítulo, un recurso: breakouts, pruebas escritas, actividades, cómics y apps. Hay 109 capítulos en 11 libros. Si eres profe, puedes pedir las soluciones de los breakouts a <a href="mailto:ernesto@fundacionflors.es">ernesto@fundacionflors.es</a>.</p>
       </div>
 
-      <div class="topic-block">
-        <ul class="resource-list">
+      <div class="library-tools">
+        <label class="library-search">
+          <span class="visually-hidden">Buscar un recurso</span>
+          <input type="search" id="library-search" placeholder="Buscar: Newton, mol, densidad…" autocomplete="off" />
+        </label>
+        <div class="chips" role="group" aria-label="Filtrar por tipo de recurso">
+        <button type="button" class="chip" data-filter="" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-filter="breakout" aria-pressed="false">Breakouts</button>
+        <button type="button" class="chip" data-filter="prueba" aria-pressed="false">Pruebas escritas</button>
+        <button type="button" class="chip" data-filter="actividad" aria-pressed="false">Actividades</button>
+        <button type="button" class="chip" data-filter="comic" aria-pressed="false">Cómics</button>
+        <button type="button" class="chip" data-filter="app" aria-pressed="false">Apps</button>
+        </div>
+        <p class="library-status" id="library-status" role="status"></p>
+      </div>
 
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5bc623333292ef649ea0cc08" target="_blank" rel="noopener">Elemental Querido Átomo</a>
-              <span class="level-tag">2º–4º ESO</span>
-            </div>
-            <p>Tabla Periódica, propiedades periódicas y enlace químico: el descubrimiento de un nuevo elemento químico puede acabar con la humanidad. Ayuda a descubrir cómo evitarlo.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c84d6474f100145bf6c55ff" target="_blank" rel="noopener">El mol mola un mol — 1ª parte</a>
-              <span class="level-tag">3º–4º ESO</span>
-            </div>
-            <p>Mol, ajuste de reacciones, leyes de los gases: consigues viajar al pasado para encontrar la fórmula de la Coca-Cola y traerla al presente.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5cda92b69d5aca0f71dd3135" target="_blank" rel="noopener">El mol mola un mol — 2ª parte</a>
-              <span class="level-tag">4º ESO–1º Bach.</span>
-            </div>
-            <p>Mol y estequiometría: después de conseguir la fórmula en la primera parte, toca fabricar la Coca-Cola usando el mol para los cálculos estequiométricos.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c84d7344f100145bf6c5aa6" target="_blank" rel="noopener">Recambio Climático</a>
-              <span class="level-tag">3º ESO</span>
-            </div>
-            <p>Química de 3º de ESO casi al completo: os unís a un equipo científico que intenta revertir el Cambio Climático. Se necesitan dos sesiones.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5e03b08c7f38020fa2f340f2" target="_blank" rel="noopener">Grand Prix — Leyes de los Gases</a>
-              <span class="level-tag">3º–4º ESO</span>
-            </div>
-            <p>Team Ferrari hace un casting para su equipo: demuestra que estás capacitado/a aplicando las leyes de los gases.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5f7a03e373991b0cf57329d6" target="_blank" rel="noopener">Grand Prix — Cinemática</a>
-              <span class="level-tag">4º ESO–1º Bach.</span>
-            </div>
-            <p>Te estrenas como analista de carreras del Team Ferrari controlando las 6 primeras carreras del mundial de Fórmula 1.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c66de26a159c77629f44f90" target="_blank" rel="noopener">Salvad la Tierra</a>
-              <span class="level-tag">4º ESO–1º Bach.</span>
-            </div>
-            <p>Dinámica: un meteorito se acerca a la Tierra y la Agencia Espacial Europea necesita ingenieros/as que pongan en órbita un satélite con carga explosiva en su trayectoria.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c0aa6e66a2112473c83a0b5" target="_blank" rel="noopener">El tesoro de Galileo — 1ª parte</a>
-              <span class="level-tag">2º–4º ESO</span>
-            </div>
-            <p>Cinemática (MRU y MRUA): Galileo dejó su tesoro escondido en Toledo antes de ser juzgado por la Inquisición. Sigue sus pistas.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c3623c7633e1c6e51c8a071" target="_blank" rel="noopener">El tesoro de Galileo — 2ª parte</a>
-              <span class="level-tag">4º ESO–1º Bach.</span>
-            </div>
-            <p>Seguimos el rastro del tesoro con pistas más complicadas: MCU, composición de movimientos, tiro horizontal y parabólico.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/5c780bb008403f0261301011" target="_blank" rel="noopener">El misterio del Titanic</a>
-              <span class="level-tag">4º ESO–1º Bach.</span>
-            </div>
-            <p>Hidrodinámica: un marinero del Titanic escondió en el barco unas joyas confiadas por un rico hacendado. Sigue sus pistas para encontrarlas.</p>
-          </li>
-
-          <li class="resource-item">
-            <div class="resource-item-title">
-              <a href="https://view.genial.ly/6288ccb517570400189d4282" target="_blank" rel="noopener">Port Aventura</a>
-              <span class="level-tag">Toda la Física</span>
-            </div>
-            <p>La mejor forma de aprender Física es en un parque de atracciones: cambios de unidades, cinemática, dinámica, energía… jugando. Gracias a Maria Piles por la colaboración.</p>
-          </li>
-
-        </ul>
+      <div class="bookshelf">
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#2f6f8f;--chapters:7" data-book="magnitudes" data-types="actividad app" aria-haspopup="dialog" aria-controls="libro-magnitudes">
+          <span class="book-title">Magnitudes, unidades y laboratorio</span>
+          <span class="book-count">7 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#0c8f38;--chapters:14" data-book="materia" data-types="prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-materia">
+          <span class="book-title">La materia</span>
+          <span class="book-count">14 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#6a3d9a;--chapters:20" data-book="atomo" data-types="breakout prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-atomo">
+          <span class="book-title">El átomo y la tabla periódica</span>
+          <span class="book-count">20 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#b03a6f;--chapters:5" data-book="formulacion" data-types="actividad app" aria-haspopup="dialog" aria-controls="libro-formulacion">
+          <span class="book-title">Formulación inorgánica</span>
+          <span class="book-count">5 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#c0392b;--chapters:13" data-book="mol" data-types="breakout prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-mol">
+          <span class="book-title">El mol y las reacciones químicas</span>
+          <span class="book-count">13 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#1669b3;--chapters:5" data-book="gases" data-types="breakout prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-gases">
+          <span class="book-title">Leyes de los gases</span>
+          <span class="book-count">5 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#d35400;--chapters:19" data-book="cinematica" data-types="breakout prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-cinematica">
+          <span class="book-title">Cinemática</span>
+          <span class="book-count">19 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#4f7d2b;--chapters:17" data-book="dinamica" data-types="breakout prueba actividad comic app" aria-haspopup="dialog" aria-controls="libro-dinamica">
+          <span class="book-title">Dinámica y gravitación</span>
+          <span class="book-count">17 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#16808a;--chapters:3" data-book="fluidos" data-types="breakout prueba" aria-haspopup="dialog" aria-controls="libro-fluidos">
+          <span class="book-title">Fluidos</span>
+          <span class="book-count">3 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#5d6b78;--chapters:2" data-book="electricidad" data-types="comic app" aria-haspopup="dialog" aria-controls="libro-electricidad">
+          <span class="book-title">Electricidad y radiactividad</span>
+          <span class="book-count">2 cap.</span>
+        </button>
+      </div>
+      <div class="book-slot">
+        <button class="book" type="button" style="--book:#b8860b;--chapters:4" data-book="repasos" data-types="breakout actividad app" aria-haspopup="dialog" aria-controls="libro-repasos">
+          <span class="book-title">Repasos de varios temas</span>
+          <span class="book-count">4 cap.</span>
+        </button>
+      </div>
       </div>
     </div>
   </section>
 
-  <!-- PRUEBAS ESCRITAS -->
-  <section class="resource-section section-soft" id="pruebas">
-    <div class="container">
-      <div class="resource-section-head">
-        <span class="eyebrow">Pruebas escritas</span>
-        <h2>Pruebas escritas con narrativa</h2>
-        <p>Narrativa contextualizada, diseñada para evaluar la comprensión profunda de los contenidos científicos.</p>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">4º de ESO</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1EBO92ssoB5Y17OR-_moNJvZy1p_eZQ3R/view" target="_blank" rel="noopener">Viaje a la Alemania Nazi</a><span class="level-tag">20/21</span></div>
-            <p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1SADkV3kwfj8E7958Pnxr8iyZdUitLtTj/view" target="_blank" rel="noopener">Encuentro con Demócrito</a><span class="level-tag">21/22</span></div>
-            <p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1Pbz2pX-cNZkLXRvpFYLpoWx8q1v9vY9GZjuLijMG2dA/edit?usp=sharing" target="_blank" rel="noopener">Exploradores de Xilophya</a><span class="level-tag">23/24</span></div>
-            <p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1qismWwcWaboL8ky-Xw0GZ8QUtsM8g0Dj/view" target="_blank" rel="noopener">Breaking Bad</a><span class="level-tag">20/21</span></div>
-            <p>Leyes básicas de la Química / Leyes de los gases.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/11BKVANFtUO2wBvFeyQkKVa64dIjuoa-i/view" target="_blank" rel="noopener">Descubrimos la Coca-Cola</a><span class="level-tag">20/21</span></div>
-            <p>Reacciones químicas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1en1SAqcUJRkSAFYe8POp7A89HH8t5Z6V/view" target="_blank" rel="noopener">Cleopatra: suicidio o envenenamiento</a><span class="level-tag">21/22</span></div>
-            <p>Reacciones químicas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1fouEHEAiCJaXivOBz3XyO7Jl6-18x-J3/view" target="_blank" rel="noopener">Los primeros coches de carreras</a><span class="level-tag">20/21</span></div>
-            <p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1zvknHqd-NKT96S1kmfI_65racnI6_KlX/view" target="_blank" rel="noopener">La carrera de la Isla de Man</a><span class="level-tag">21/22</span></div>
-            <p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1lZbVQpO3JBiL16OU2m8Os6pK1v-Hu9R_aKwbSsufQ6g/edit?usp=sharing" target="_blank" rel="noopener">I like to move it: Viaje a Palma</a><span class="level-tag">22/23</span></div>
-            <p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1kQoSXBFfovV63u5lwIxnHfulstXKvQMH/view" target="_blank" rel="noopener">Viaje a la Luna</a><span class="level-tag">20/21</span></div>
-            <p>Dinámica: Leyes de Newton, Ley de Hooke, Gravitación Universal.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/15eoUwAyfoeD_hb1lrpWJ747mUZXZorH7/view" target="_blank" rel="noopener">Viaje a Marte</a><span class="level-tag">20/21</span></div>
-            <p>Dinámica: Leyes de Newton, Ley de Hooke, Gravitación Universal.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/19Wqo7l4EnLA4cigvd88eP8sZev6JkM0A/view" target="_blank" rel="noopener">El submarino de Isaac Peral</a><span class="level-tag">21/22</span></div>
-            <p>Hidrodinámica.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1fMyIUBU9cJSkssWcLGSnxqMhVt2EuUEKveCjBRItFIY/edit?usp=sharing" target="_blank" rel="noopener">Monasterio Shaolin</a><span class="level-tag">22/23</span></div>
-            <p>Hidrodinámica.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">3º ESO</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1U2qB9wSEBUVvboL1RP2w_eOJfjmrFcXN/view" target="_blank" rel="noopener">La extraña muerte de Mandonna</a><span class="level-tag">20/21</span></div>
-            <p>Sustancias puras y mezclas, métodos de separación de mezclas, densidad y concentración, leyes de los gases.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1gjtmODTa8RmX6HCRPwDTtNQ-9UIyRB_r/view" target="_blank" rel="noopener">Descubre al Hacker</a><span class="level-tag">20/21</span></div>
-            <p>Tabla Periódica, partículas subatómicas, átomos/iones/isótopos, propiedades periódicas, el mol.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1fM0tlB53hcrus-v1mjBTHvwWb3u691Kl/view" target="_blank" rel="noopener">Investiga un posible asesinato</a><span class="level-tag">20/21</span></div>
-            <p>Cinemática: cambio de unidades, gráficas, conceptos básicos, MRU y MRUA.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1SWWwF0XdHbPHF-QhfZeDGTRZs0czjWrV/view" target="_blank" rel="noopener">¿Asesinato o accidente?</a><span class="level-tag">20/21</span></div>
-            <p>Dinámica: leyes de Hooke, leyes de Newton.</p>
-          </li>
-        </ul>
+  <dialog class="book-dialog" id="libro-magnitudes" style="--book:#2f6f8f" aria-labelledby="libro-magnitudes-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 1 · 7 capítulos</span>
+        <h2 id="libro-magnitudes-titulo">Magnitudes, unidades y laboratorio</h2>
+        <p>Medir, cambiar de unidades, notación científica y material de laboratorio.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte I</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/60bf88f51cb98f0d66ba24a0" rel="noopener" target="_blank">Breaking Lab</a></div><p>Identifica el material de laboratorio analizando una escena de la serie Breaking Bad.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte II</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://eboixader.github.io/magnitunid/" rel="noopener" target="_blank">¿Quieres ser millonario?</a></div><p>Demuestra tus conocimientos sobre las magnitudes y sus unidades.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://eboixader.github.io/notacioncientifica/" rel="noopener" target="_blank">Cronos</a></div><p>Una aventura en la que deberás usar la notación científica para salvar a la Humanidad.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://eboixader.github.io/factoresconv/" rel="noopener" target="_blank">Factores de conversión</a></div><p>Pon a prueba tus factores de conversión con dificultad creciente e identificación de errores.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://eboixader.github.io/probeta/" rel="noopener" target="_blank">CSI Flors: mide con probetas</a></div><p>Mide los volúmenes de diferentes sólidos irregulares utilizando correctamente distintas probetas.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><a href="https://eboixader.github.io/atrapaunidad/" rel="noopener" target="_blank">Atrapa la unidad</a></div><p>Se te propone una magnitud y deberás marcar, entre las que van cayendo, solo las unidades que le corresponden.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><a href="https://websim.com/@goldenpuff52114832/space-units-f-sica/9" rel="noopener" target="_blank">Magnitudes y unidades</a></div><p>Relaciona correctamente cada magnitud con su unidad.</p></li>
+            </ol>
+          </section>
       </div>
     </div>
-  </section>
-
-  <!-- OTRAS ACTIVIDADES DE FÍSICA -->
-  <section class="resource-section" id="otras-fisica">
-    <div class="container">
-      <div class="resource-section-head">
-        <span class="eyebrow">Otras actividades</span>
-        <h2>Otras actividades de Física</h2>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Cinemática</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1RTR2T139d8s2zTZOlcnQDQsQIeLUJZxe?usp=sharing" target="_blank" rel="noopener">PortAventura: trabajando toda la física de 4º de ESO</a><span class="level-tag">4º ESO</span></div>
-            <p>Si utilizas el parque de atracciones para el estudio de la Física, éxito asegurado. Trabajo previo, en el parque y posterior a la visita.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1s2AjCw6dzFWsqQVMEOO3ZBqU266uGboAjpF_Wc_x8w8/edit?usp=sharing" target="_blank" rel="noopener">Velocidad, rapidez y aceleración</a><span class="level-tag">2º–3º ESO</span></div>
-            <p>Los conceptos de rapidez y velocidad se entienden bien, pero la aceleración cuesta más. Este conjunto de actividades ayuda a reflexionar sobre ellos.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1oIENU6zLbz2f-5xArIJWrGdrLjdlVYhe/view?usp=sharing" target="_blank" rel="noopener">¿Cómo quedaríamos en la carrera?</a><span class="level-tag">3º–4º ESO</span></div>
-            <p>Actividad práctica en el patio: el alumnado interioriza velocidad comparando su marca en una pista con los récords mundiales de 100 m y maratón. Muy memorable.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1SIEdCtoovfjjPoRvx3KUAYdBRJDpd6gfWktKWSILNLk/edit?usp=sharing" target="_blank" rel="noopener">Els récords mundials d'atletisme</a></div>
-            <p>Calcular las velocidades medias de los récords mundiales de atletismo (masculino y femenino) hasta 2021.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/10aI7XGMUQ2rPaaRCW1iMkHv7Y_0zlZZJ/view?usp=sharing" target="_blank" rel="noopener">Colección de ejercicios CSI Flors</a><span class="level-tag">3º–4º ESO</span></div>
-            <p>30 problemas de Cinemática organizados por niveles: básico, medio y avanzado. Versión editable disponible bajo petición.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://youtu.be/iv74Nuixsgk" target="_blank" rel="noopener">Preguntas aleatorias en vídeo</a></div>
-            <p>Colección de vídeos para usar con cualquiera de los tableros de juego, resolviendo los mismos problemas con otro escenario. Recomendable en grupos cooperativos.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1W-XsONLULMQNt0UffBgKXJIlCxTPD2rpCXR9NC43kw8/edit?usp=sharing" target="_blank" rel="noopener">Investigando un accidente</a></div>
-            <p>Aprendizaje basado en problemas, adaptado de «El primer día de trabajo» de Nathaniel Lasri: ¿debe la aseguradora pagar la reparación del vehículo accidentado?</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Dinámica</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1gPEeZ-P_FTUIuMr75ViM_xZ0DJVNNPIKJ7rKAZ9ut6I/edit?usp=sharing" target="_blank" rel="noopener">¿Cuánto pesas? Masa y peso</a></div>
-            <p>Trabajo práctico en grupo: construir una balanza gravitacional y una inercial para comparar masas usando céntimos de euro como unidad.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1-xT5hhjLrcr12X_nwgzj7myUc2Q8ZaADS9_EJ-A2384/edit?usp=sharing" target="_blank" rel="noopener">La fuerza de fricción</a></div>
-            <p>El alumnado identifica los factores del rozamiento: depende del peso y el material, no de la superficie de contacto. Incluye plano inclinado.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1ChuFyuPtZfFYu9pmIySEnp1mnGD2i2dX4oHo5-M_p_8/edit?usp=sharing" target="_blank" rel="noopener">¿Estafadores de smoking?</a></div>
-            <p>Aprendizaje basado en problemas: una banda compra y vende oro en distintas ciudades aprovechando que g no es igual en todo el planeta. ¿Es rentable el negocio?</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html" target="_blank" rel="noopener">Ley de Hooke</a></div>
-            <p>Laboratorio virtual de PhET, intuitivo y fácil de usar, para grupos sin laboratorio o con miedo a él.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html" target="_blank" rel="noopener">Las fuerzas y el movimiento</a></div>
-            <p>Otro laboratorio de PhET para trabajar la suma y resta de fuerzas y la Segunda Ley de Newton.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1fQyV5RNxUfvQF7OlLBicvo5oNT8tGPzh3BtI2BDcB_o/edit?usp=sharing" target="_blank" rel="noopener">«Menudo crack Newton»</a></div>
-            <p>El alumnado descubre las tres leyes de Newton a través de desafíos con materiales fáciles de conseguir. Incluye itinerario con distintas propuestas.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1to9wpMeahsGd6lQdBBfwRtswFW4RhIUlFKTD2f6jvXY/edit?usp=sharing" target="_blank" rel="noopener">Las Leyes de Newton jugando</a></div>
-            <p>Tres juegos para introducir las 3 leyes de Newton. Buena alternativa para clases a última hora o cuando quieres sorprender.</p>
-          </li>
-        </ul>
+  </dialog>
+  <dialog class="book-dialog" id="libro-materia" style="--book:#0c8f38" aria-labelledby="libro-materia-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 2 · 14 capítulos</span>
+        <h2 id="libro-materia-titulo">La materia</h2>
+        <p>Sustancias puras y mezclas, disoluciones, densidad y estados de agregación.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte I</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1U2qB9wSEBUVvboL1RP2w_eOJfjmrFcXN/view" rel="noopener" target="_blank">La extraña muerte de Mandonna</a><span class="level-tag">3º ESO · 20/21</span></div><p>Sustancias puras y mezclas, métodos de separación de mezclas, densidad y concentración, leyes de los gases.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte II</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/16Zw1fXgo7d7AR5tsrbn_UXiIjc6EX7cK7nIGKacvWSA/edit?usp=sharing" rel="noopener" target="_blank">Relevo material</a></div><p>Juego de patio en equipos: conseguir mezclas homogéneas, heterogéneas, compuestos y elementos.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><span class="no-link">Separación de mezclas</span></div><p>Aplicar los métodos de separación de mezclas dentro de la gamificación CSI Flors.</p><div class="lang-links"><a href="https://drive.google.com/file/d/1UstzIzAGWBbvud6r7sGRT8vyifgFT5YW/preview" rel="noopener" target="_blank">Versión en valenciano</a><a href="https://drive.google.com/file/d/17psawB1RWrFrbEpETV_RuOCSSME--KYs/preview" rel="noopener" target="_blank">Versión en castellano</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1eUo26Xye9Xiu1Uv6WaJ8ZZEiTb1FaYDRV69QbNzOkYg/edit?usp=sharing" rel="noopener" target="_blank">Itinerario práctico: el concepto de DENSIDAD</a></div><p>El concepto de densidad parece sencillo pero cuesta mucho entenderlo. Itinerario para dejarlo perfectamente claro.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://view.genial.ly/5fcbcd5db311230dad3132d0" rel="noopener" target="_blank">Elementos, compuestos y mezclas</a></div><p>Actividad interactiva: 5 minutos para colocar 16 sustancias en su categoría correcta (elemento, compuesto, mezcla homogénea o heterogénea).</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><span class="no-link">¿Disolución o soluto?</span></div><p>Actividad interactiva para clasificar varias sustancias como disolución o como soluto.</p><div class="lang-links"><a href="https://view.genial.ly/5f0206e19794130db2ff7479" rel="noopener" target="_blank">Ver actividad</a><a href="https://drive.google.com/file/d/1ysdPfbs2RN2lUtNfmCtkpX9NMuNkAbN1/preview" rel="noopener" target="_blank">Versión en valenciano</a><a href="https://drive.google.com/file/d/1i6QVZ_KlbnYjsv4aENBffUAbZNMG8XJ8/preview" rel="noopener" target="_blank">Versión en castellano</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><a href="http://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_es.html" rel="noopener" target="_blank">Los estados de la materia</a></div><p>Actividad de PhET: cómo se comportan las sustancias en estado sólido, líquido y gas, y qué ocurre al variar presión y temperatura.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 8</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1slZUtrUBxUJVi2KhUfTG7Ps13NVCVrygZ8uZ7lpmS-Y/edit?usp=sharing" rel="noopener" target="_blank">Laboratorio CSI</a></div><p>Han llegado 5 muestras de metales al laboratorio: envía un informe para ratificar o rectificar las denuncias, aplicando el cálculo de la densidad.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte III</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 9</span><div class="resource-item-title"><span class="no-link">Densidad vs Concentración: dos conceptos que confunden</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1s9sdQnRasvYoYpDUND3I2bwgoLDA2Lgy/view?usp=sharing" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/1bPcOIJYBLArqxsY9iDrC7m9BqPrG_9gf?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte IV</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 10</span><div class="resource-item-title"><a href="https://gemini.google.com/share/4da5208145c7" rel="noopener" target="_blank">CSI Flors: informe de densidad</a></div><p>Identifica objetos de la escena de un robo aplicando el cálculo de la densidad y envía tu informe al inspector jefe.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 11</span><div class="resource-item-title"><a href="https://eboixader.github.io/quimica-espacial/" rel="noopener" target="_blank">Solutos, disolventes y disoluciones</a></div><p>Identifica cada sustancia; ten en cuenta que el objetivo va cambiando.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 12</span><div class="resource-item-title"><a href="https://eboixader.github.io/sutpurasymezclas/" rel="noopener" target="_blank">Elementos, compuestos y mezclas</a></div><p>Clasifica distintas sustancias en elementos, compuestos, mezclas homogéneas y heterogéneas.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 13</span><div class="resource-item-title"><a href="https://eboixader.github.io/cambiosestado/" rel="noopener" target="_blank">Cambios de estado</a></div><p>Entiende en qué consiste un cambio de estado, en qué se invierte la energía y cómo son las curvas de calentamiento.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 14</span><div class="resource-item-title"><span class="no-link">Mezclas: explota los globos</span></div><p class="unavailable">Explota globos de mezclas homogéneas, heterogéneas, elementos, compuestos, disoluciones… con los dedos. Requiere activar la cámara. (Recurso temporalmente no disponible)</p></li>
+            </ol>
+          </section>
       </div>
     </div>
-  </section>
-
-  <!-- OTRAS ACTIVIDADES DE QUÍMICA -->
-  <section class="resource-section section-soft" id="otras-quimica">
-    <div class="container">
-      <div class="resource-section-head">
-        <span class="eyebrow">Otras actividades</span>
-        <h2>Otras actividades de Química</h2>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">La materia: mezclas y sustancias puras</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/60bf88f51cb98f0d66ba24a0" target="_blank" rel="noopener">Breaking Lab</a></div>
-            <p>Identifica el material de laboratorio analizando una escena de la serie Breaking Bad.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/16Zw1fXgo7d7AR5tsrbn_UXiIjc6EX7cK7nIGKacvWSA/edit?usp=sharing" target="_blank" rel="noopener">Relevo material</a></div>
-            <p>Juego de patio en equipos: conseguir mezclas homogéneas, heterogéneas, compuestos y elementos.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Separación de mezclas</span></div>
-            <p>Aplicar los métodos de separación de mezclas dentro de la gamificación CSI Flors.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1UstzIzAGWBbvud6r7sGRT8vyifgFT5YW/preview" target="_blank" rel="noopener">Versión en valenciano</a>
-              <a href="https://drive.google.com/file/d/17psawB1RWrFrbEpETV_RuOCSSME--KYs/preview" target="_blank" rel="noopener">Versión en castellano</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1eUo26Xye9Xiu1Uv6WaJ8ZZEiTb1FaYDRV69QbNzOkYg/edit?usp=sharing" target="_blank" rel="noopener">Itinerario práctico: el concepto de DENSIDAD</a></div>
-            <p>El concepto de densidad parece sencillo pero cuesta mucho entenderlo. Itinerario para dejarlo perfectamente claro.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/5fcbcd5db311230dad3132d0" target="_blank" rel="noopener">Elementos, compuestos y mezclas</a></div>
-            <p>Actividad interactiva: 5 minutos para colocar 16 sustancias en su categoría correcta (elemento, compuesto, mezcla homogénea o heterogénea).</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">¿Disolución o soluto?</span></div>
-            <p>Actividad interactiva para clasificar varias sustancias como disolución o como soluto.</p>
-            <div class="lang-links">
-              <a href="https://view.genial.ly/5f0206e19794130db2ff7479" target="_blank" rel="noopener">Ver actividad</a>
-              <a href="https://drive.google.com/file/d/1ysdPfbs2RN2lUtNfmCtkpX9NMuNkAbN1/preview" target="_blank" rel="noopener">Versión en valenciano</a>
-              <a href="https://drive.google.com/file/d/1i6QVZ_KlbnYjsv4aENBffUAbZNMG8XJ8/preview" target="_blank" rel="noopener">Versión en castellano</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="http://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_es.html" target="_blank" rel="noopener">Los estados de la materia</a></div>
-            <p>Actividad de PhET: cómo se comportan las sustancias en estado sólido, líquido y gas, y qué ocurre al variar presión y temperatura.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1slZUtrUBxUJVi2KhUfTG7Ps13NVCVrygZ8uZ7lpmS-Y/edit?usp=sharing" target="_blank" rel="noopener">Laboratorio CSI</a></div>
-            <p>Han llegado 5 muestras de metales al laboratorio: envía un informe para ratificar o rectificar las denuncias, aplicando el cálculo de la densidad.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Tabla periódica</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/5ef86845407e130d7e640ac9" target="_blank" rel="noopener">Los modelos atómicos</a></div>
-            <p>Actividad interactiva para identificar los principales modelos atómicos que han existido.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Cazadores de elementos</span></div>
-            <p>Grupos cooperativos: primero consiguen cartas de elementos acertando adivinanzas o símbolos; después construyen nombres de objetos, animales o ciudades con ellos.</p>
-            <div class="lang-links">
-              <a href="https://docs.google.com/document/d/1cpQDBizz45wkPoyv0jcjI4mLMoHRlc4V59mCF3pd6fA/edit?usp=sharing" target="_blank" rel="noopener">Ver actividad</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Viajando al origen</span></div>
-            <p>A partir de pistas, el alumnado descubre un elemento de la Tabla Periódica y su configuración electrónica. Pensado para folio giratorio en grupos cooperativos.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1Xw_Zp-Aok498eCxMnqtpVE_3AZo0lMho/preview" target="_blank" rel="noopener">Versión en valenciano</a>
-              <a href="https://drive.google.com/file/d/14MAKp9UH9e5SBhDL1QPTrOCdcaz33Gkx/preview" target="_blank" rel="noopener">Versión en castellano</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/5f3d499aabd6130d18ee96fe" target="_blank" rel="noopener">Adivina qué elemento soy</a></div>
-            <p>Juego en grupo para conocer los símbolos de los elementos; también sirve para practicar los estados de oxidación.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/6570544bb1f337001443a238" target="_blank" rel="noopener">Los modelos atómicos: entrevista a sus creadores</a></div>
-            <p>En grupos cooperativos, el alumnado usa IA para entrevistar a los científicos creadores de los modelos atómicos, contrastando la información recibida (que no siempre es correcta) y presentando lo aprendido.</p>
-            <div class="lang-links">
-              <a href="https://docs.google.com/document/d/1ORq-Fw1FmRa29zhOibsiVGP7_lNLQuPYh32JLyAgxzI/edit?usp=sharing" target="_blank" rel="noopener">Resumen de la actividad</a>
-              <a href="https://docs.google.com/document/d/1V1bLeQ1isnLGq9RfRYHCD8eMewuFtlv1/edit?usp=sharing" target="_blank" rel="noopener">Rúbrica de evaluación</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://view.genial.ly/5bd444d99d19c20516e12e88" target="_blank" rel="noopener">Sube la escalera</a></div>
-            <p>Llegar al final de la escalera respondiendo preguntas sobre elementos, configuración electrónica, propiedades periódicas y enlace químico. Estresante pero divertido.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html" target="_blank" rel="noopener">Construye un átomo</a></div>
-            <p>Actividad interactiva de PhET para entender número atómico, número másico, aniones y cationes construyendo átomos. La evaluación final es un juego.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://learningapps.org/watch?v=pcucq0zd221" target="_blank" rel="noopener">Usos de los elementos de la Tabla Periódica</a></div>
-            <p>Juego del ahorcado usando como pistas los principales usos de cada elemento.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Formulación inorgánica</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://docs.google.com/document/d/1Ut6pttfK3aQrbLBYB6ThMHS94I6VYtS75URZBZBXvZY/edit?usp=sharing" target="_blank" rel="noopener">Juego de mesa de Formulación Inorgánica</a></div>
-            <p>La formulación y nomenclatura son un rollo, ¿a que sí? Pues no: convertida en juego cambia la cosa. También adecuada para 3º ESO.</p>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Juegos de Formulación</span></div>
-            <p>La formulación suele ser un hueso para el alumnado. Dos juegos que dan buenos resultados según el número de participantes.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/16CQDitKVwF9stafIy_EdOVkLJbBkqyJn/view?usp=sharing" target="_blank" rel="noopener">Juego de los Hexágonos</a>
-              <a href="https://view.genial.ly/5f81974f4977856eccca221a" target="_blank" rel="noopener">Juego de Dados</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/file/d/1FqTs2OPCMERnpEb4Bi26qr1QuyXd7g1l/view?usp=sharing" target="_blank" rel="noopener">Ejercicios de Formulación Inorgánica</a><span class="level-tag">3º ESO</span></div>
-            <p>Colección de ejercicios para formular compuestos binarios y oxoácidos.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">El mol</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">El extraño caso del vuelo 1023</span></div>
-            <p>Adaptación del excepcional recurso de Miguel Quiroga sobre composición centesimal, con narrativa modificada y versión digital.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/drive/folders/18Vcv7P7dTzZpBXIjB6f3lhrHIDub4D1A?usp=sharing" target="_blank" rel="noopener">Material</a>
-              <a href="https://view.genial.ly/61d97d1a8502620dee9f4287" target="_blank" rel="noopener">Versión digital</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">La sustancia infiltrada</span></div>
-            <p>Al laboratorio de CSI Flors han llegado varias sustancias con su masa molar calculada. El inspector jefe ha infiltrado una o más sustancias: ¿serás capaz de identificarlas?</p>
-            <div class="lang-links">
-              <a href="https://docs.google.com/document/d/1hFYPfs77mQa6tblWp52TpyXXZc60pCdz8NBX7KRtwSI/edit?usp=sharing" target="_blank" rel="noopener">Cálculo de la masa molar</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Leyes de los gases</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Leyes de los gases</span></div>
-            <p>Infiltrado en un equipo de Fórmula 1, deberás descubrir quién o quiénes pretenden asesinar a su piloto principal. Se puede reforzar con problemas de nivel básico y comisario.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1LqRQVvIfeLowFJkyixIpQ1wqH4bYY3yk/preview" target="_blank" rel="noopener">Versión en valenciano</a>
-              <a href="https://drive.google.com/file/d/1yAvCpzxgtGUd_gbIK3htT1Y-uqZUB08c/preview" target="_blank" rel="noopener">Versión en castellano</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Reacciones químicas</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Leyes básicas</span></div>
-            <p>Investigación final de ampliación (tras básico, medio y avanzado): tu equipo investiga una explosión en Gotham aplicando leyes básicas de la química, composición centesimal y reactivo limitante.</p>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1oTInbu5VPflY_-2NNFJwXNXDknbEtPJy/preview" target="_blank" rel="noopener">Versión en valenciano</a>
-            </div>
-          </li>
-        </ul>
+  </dialog>
+  <dialog class="book-dialog" id="libro-atomo" style="--book:#6a3d9a" aria-labelledby="libro-atomo-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 3 · 20 capítulos</span>
+        <h2 id="libro-atomo-titulo">El átomo y la tabla periódica</h2>
+        <p>Modelos atómicos, configuración electrónica, propiedades periódicas y enlace.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5bc623333292ef649ea0cc08" rel="noopener" target="_blank">Elemental Querido Átomo</a><span class="level-tag">2º–4º ESO</span></div><p>Tabla Periódica, propiedades periódicas y enlace químico: el descubrimiento de un nuevo elemento químico puede acabar con la humanidad. Ayuda a descubrir cómo evitarlo.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1EBO92ssoB5Y17OR-_moNJvZy1p_eZQ3R/view" rel="noopener" target="_blank">Viaje a la Alemania Nazi</a><span class="level-tag">4º ESO · 20/21</span></div><p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1SADkV3kwfj8E7958Pnxr8iyZdUitLtTj/view" rel="noopener" target="_blank">Encuentro con Demócrito</a><span class="level-tag">4º ESO · 21/22</span></div><p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1Pbz2pX-cNZkLXRvpFYLpoWx8q1v9vY9GZjuLijMG2dA/edit?usp=sharing" rel="noopener" target="_blank">Exploradores de Xilophya</a><span class="level-tag">4º ESO · 23/24</span></div><p>Teorías atómicas, configuración electrónica, enlace químico y propiedades periódicas.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1gjtmODTa8RmX6HCRPwDTtNQ-9UIyRB_r/view" rel="noopener" target="_blank">Descubre al Hacker</a><span class="level-tag">3º ESO · 20/21</span></div><p>Tabla Periódica, partículas subatómicas, átomos/iones/isótopos, propiedades periódicas, el mol.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte III</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><a href="https://view.genial.ly/5ef86845407e130d7e640ac9" rel="noopener" target="_blank">Los modelos atómicos</a></div><p>Actividad interactiva para identificar los principales modelos atómicos que han existido.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><span class="no-link">Cazadores de elementos</span></div><p>Grupos cooperativos: primero consiguen cartas de elementos acertando adivinanzas o símbolos; después construyen nombres de objetos, animales o ciudades con ellos.</p><div class="lang-links"><a href="https://docs.google.com/document/d/1cpQDBizz45wkPoyv0jcjI4mLMoHRlc4V59mCF3pd6fA/edit?usp=sharing" rel="noopener" target="_blank">Ver actividad</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 8</span><div class="resource-item-title"><span class="no-link">Viajando al origen</span></div><p>A partir de pistas, el alumnado descubre un elemento de la Tabla Periódica y su configuración electrónica. Pensado para folio giratorio en grupos cooperativos.</p><div class="lang-links"><a href="https://drive.google.com/file/d/1Xw_Zp-Aok498eCxMnqtpVE_3AZo0lMho/preview" rel="noopener" target="_blank">Versión en valenciano</a><a href="https://drive.google.com/file/d/14MAKp9UH9e5SBhDL1QPTrOCdcaz33Gkx/preview" rel="noopener" target="_blank">Versión en castellano</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 9</span><div class="resource-item-title"><a href="https://view.genial.ly/5f3d499aabd6130d18ee96fe" rel="noopener" target="_blank">Adivina qué elemento soy</a></div><p>Juego en grupo para conocer los símbolos de los elementos; también sirve para practicar los estados de oxidación.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 10</span><div class="resource-item-title"><a href="https://view.genial.ly/6570544bb1f337001443a238" rel="noopener" target="_blank">Los modelos atómicos: entrevista a sus creadores</a></div><p>En grupos cooperativos, el alumnado usa IA para entrevistar a los científicos creadores de los modelos atómicos, contrastando la información recibida (que no siempre es correcta) y presentando lo aprendido.</p><div class="lang-links"><a href="https://docs.google.com/document/d/1ORq-Fw1FmRa29zhOibsiVGP7_lNLQuPYh32JLyAgxzI/edit?usp=sharing" rel="noopener" target="_blank">Resumen de la actividad</a><a href="https://docs.google.com/document/d/1V1bLeQ1isnLGq9RfRYHCD8eMewuFtlv1/edit?usp=sharing" rel="noopener" target="_blank">Rúbrica de evaluación</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 11</span><div class="resource-item-title"><a href="https://view.genial.ly/5bd444d99d19c20516e12e88" rel="noopener" target="_blank">Sube la escalera</a></div><p>Llegar al final de la escalera respondiendo preguntas sobre elementos, configuración electrónica, propiedades periódicas y enlace químico. Estresante pero divertido.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 12</span><div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_es.html" rel="noopener" target="_blank">Construye un átomo</a></div><p>Actividad interactiva de PhET para entender número atómico, número másico, aniones y cationes construyendo átomos. La evaluación final es un juego.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 13</span><div class="resource-item-title"><a href="https://learningapps.org/watch?v=pcucq0zd221" rel="noopener" target="_blank">Usos de los elementos de la Tabla Periódica</a></div><p>Juego del ahorcado usando como pistas los principales usos de cada elemento.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte IV</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 14</span><div class="resource-item-title"><span class="no-link">Historia de los modelos atómicos</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1uqeUts7bXKsxNX5tE_eX2xfGGOBJaoyx/view?usp=sharing" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/1X8txXjSKQ0gPPhM3X-ZZKLcZp7lnHVgS?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte V</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 15</span><div class="resource-item-title"><a href="https://eboixader.github.io/tabla-periodica/" rel="noopener" target="_blank">Aprende la Tabla Periódica</a></div><p>Distintos niveles de dificultad para aprender los elementos de la Tabla Periódica.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 16</span><div class="resource-item-title"><a href="https://eboixader.github.io/modatom/" rel="noopener" target="_blank">Modelos atómicos por equipos</a></div><p>Juego gamificado por equipos con preguntas sobre los modelos atómicos, con dificultad al azar.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 17</span><div class="resource-item-title"><a href="https://eboixader.github.io/configelect/" rel="noopener" target="_blank">Configuración electrónica</a></div><p>Escribe el nombre del elemento y obtén directamente su configuración electrónica.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 18</span><div class="resource-item-title"><a href="https://gemini.google.com/share/7cf60fa7b109" rel="noopener" target="_blank">Configuración electrónica en la Tabla Periódica</a></div><p>Sitúa cada elemento en su lugar según su configuración electrónica (idea original de Montserrat Cubias). Puedes elegir idioma y enviar tu informe.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 19</span><div class="resource-item-title"><a href="https://gemini.google.com/share/8c0e9f8b2dd8" rel="noopener" target="_blank">Rayos catódicos</a></div><p>Laboratorio experimental para descubrir la verdadera naturaleza de los electrones (idea original de Miquel Flexas).</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 20</span><div class="resource-item-title"><a href="https://eboixader.github.io/rayoscat/" rel="noopener" target="_blank">Rayos catódicos — laboratorio</a></div><p>Laboratorio experimental para descubrir la verdadera naturaleza de los electrones.</p></li>
+            </ol>
+          </section>
       </div>
     </div>
-  </section>
-
-  <!-- CÓMICS -->
-  <section class="resource-section" id="comics">
-    <div class="container">
-      <div class="resource-section-head">
-        <span class="eyebrow">Cómics</span>
-        <h2>Historias curiosas de la Ciencia</h2>
-        <p>Cómics para acercar la historia y las anécdotas de la ciencia al alumnado.</p>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Historia de la ciencia</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Historia de los modelos atómicos</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1uqeUts7bXKsxNX5tE_eX2xfGGOBJaoyx/view?usp=sharing" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/1X8txXjSKQ0gPPhM3X-ZZKLcZp7lnHVgS?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Isaac Newton</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1Lu6-o1uOaYJJ8fNVWGG6iTTXiQO8RBK-/view?usp=sharing" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/1tH_2ky16u1CTYsoH9HkmkKqszgAWeWwt?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Las Leyes de los Gases</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1fCN-Fkrp6_g3KRD3pNSVh6slHNR5GzaU/view?usp=drive_link" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/19NUa8TNOahw6WVkWmHsb_JJsgnXz6uXv?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Densidad vs Concentración: dos conceptos que confunden</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1s9sdQnRasvYoYpDUND3I2bwgoLDA2Lgy/view?usp=sharing" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/1bPcOIJYBLArqxsY9iDrC7m9BqPrG_9gf?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">Galileo Galilei</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1XzOEdfNuBCmWGzGugfVcdY7I640D38g8/view?usp=drive_link" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/11G9BbucJv_S5h1O9GJKtqp5iix1U6IPZ?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><span class="no-link">El concepto de MOL</span></div>
-            <div class="lang-links">
-              <a href="https://drive.google.com/file/d/1Tg8aBYQDoHsVSz2B001Cx612wQ2LMgzy/view?usp=sharing" target="_blank" rel="noopener">Ver cómic</a>
-              <a href="https://drive.google.com/drive/folders/1OiYPwSwGXCIHC6JaMU-jzKJDNJ2EMMrx?usp=sharing" target="_blank" rel="noopener">Carpeta</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Historias curiosas de la ciencia</h3>
-        <ul class="resource-list">
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1HuVYFuUoxbI6oYYDjaLGyvWDUmZg67XF?usp=sharing" target="_blank" rel="noopener">Fritz Haber</a></div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1pBpa8ggidH1nTjiPFCWc8wMtRhP9qe5T?usp=sharing" target="_blank" rel="noopener">Harry Daghlian y Louis Slotin</a></div>
-          </li>
-          <li class="resource-item">
-            <div class="resource-item-title"><a href="https://drive.google.com/drive/folders/14avup86rVSWEby6Wm9SBdTUVTTGo5YTO?usp=sharing" target="_blank" rel="noopener">Komarov: mi fiel amigo</a></div>
-            <p>Cuando el brillo se convierte en pesadilla.</p>
-          </li>
-        </ul>
+  </dialog>
+  <dialog class="book-dialog" id="libro-formulacion" style="--book:#b03a6f" aria-labelledby="libro-formulacion-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 4 · 5 capítulos</span>
+        <h2 id="libro-formulacion-titulo">Formulación inorgánica</h2>
+        <p>Nomenclatura y formulación de compuestos binarios y oxoácidos.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte I</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1Ut6pttfK3aQrbLBYB6ThMHS94I6VYtS75URZBZBXvZY/edit?usp=sharing" rel="noopener" target="_blank">Juego de mesa de Formulación Inorgánica</a></div><p>La formulación y nomenclatura son un rollo, ¿a que sí? Pues no: convertida en juego cambia la cosa. También adecuada para 3º ESO.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><span class="no-link">Juegos de Formulación</span></div><p>La formulación suele ser un hueso para el alumnado. Dos juegos que dan buenos resultados según el número de participantes.</p><div class="lang-links"><a href="https://drive.google.com/file/d/16CQDitKVwF9stafIy_EdOVkLJbBkqyJn/view?usp=sharing" rel="noopener" target="_blank">Juego de los Hexágonos</a><a href="https://view.genial.ly/5f81974f4977856eccca221a" rel="noopener" target="_blank">Juego de Dados</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1FqTs2OPCMERnpEb4Bi26qr1QuyXd7g1l/view?usp=sharing" rel="noopener" target="_blank">Ejercicios de Formulación Inorgánica</a><span class="level-tag">3º ESO</span></div><p>Colección de ejercicios para formular compuestos binarios y oxoácidos.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte II</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://eboixader.github.io/frobinaria2/" rel="noopener" target="_blank">Formulación inorgánica: sube a la cima</a></div><p>Practica la formulación de compuestos binarios subiendo a la cima.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://eboixader.github.io/frobinaria2/" rel="noopener" target="_blank">Formulación inorgánica: el juego de los topos</a></div><p>Otra forma de practicar la formulación de compuestos binarios.</p></li>
+            </ol>
+          </section>
       </div>
     </div>
-  </section>
-
-  <!-- APPS -->
-  <section class="resource-section section-soft" id="apps">
-    <div class="container">
-      <div class="resource-section-head">
-        <span class="eyebrow">Apps</span>
-        <h2>Apps para practicar jugando</h2>
-        <p>Aplicaciones propias, creadas para practicar de forma autónoma los conceptos trabajados en clase.</p>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Física</h3>
-        <ul class="resource-list">
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/hooke/" target="_blank" rel="noopener">Ley de Hooke en el Sistema Solar</a></div><p>Aplica la Ley de Hooke en diferentes astros del Sistema Solar.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/tihor/" target="_blank" rel="noopener">Hunde al barco</a></div><p>Pon a prueba tus conocimientos sobre el tiro horizontal.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/mrua/" target="_blank" rel="noopener">Resuelve el caso — MRUA</a></div><p>Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/newton/" target="_blank" rel="noopener">Resuelve el caso — Leyes de Newton</a></div><p>Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><span class="no-link">15 casos de la Segunda Ley de Newton</span></div><p class="unavailable">Resuelve 15 casos aplicando la Segunda Ley de Newton. (Recurso temporalmente no disponible)</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/magnitunid/" target="_blank" rel="noopener">¿Quieres ser millonario?</a></div><p>Demuestra tus conocimientos sobre las magnitudes y sus unidades.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/notacioncientifica/" target="_blank" rel="noopener">Cronos</a></div><p>Una aventura en la que deberás usar la notación científica para salvar a la Humanidad.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/factoresconv/" target="_blank" rel="noopener">Factores de conversión</a></div><p>Pon a prueba tus factores de conversión con dificultad creciente e identificación de errores.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/mapaMRU/" target="_blank" rel="noopener">CSI Flors: casos de MRU</a></div><p>Resuelve varios casos aplicando el MRU y descarga tu informe en PDF.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/probeta/" target="_blank" rel="noopener">CSI Flors: mide con probetas</a></div><p>Mide los volúmenes de diferentes sólidos irregulares utilizando correctamente distintas probetas.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/atrapaunidad/" target="_blank" rel="noopener">Atrapa la unidad</a></div><p>Se te propone una magnitud y deberás marcar, entre las que van cayendo, solo las unidades que le corresponden.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/leyohm/" target="_blank" rel="noopener">CSI Flors: Ley de Ohm</a></div><p>Aplica la ley de Ohm para superar la prueba y envía tu informe al inspector jefe.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/planoinclinado/" target="_blank" rel="noopener">Identifica las fuerzas</a></div><p>Laboratorio para investigar e identificar las fuerzas que actúan en distintas situaciones.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://websim.com/@goldenpuff52114832/space-units-f-sica/9" target="_blank" rel="noopener">Magnitudes y unidades</a></div><p>Relaciona correctamente cada magnitud con su unidad.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/tiroparabolico/" target="_blank" rel="noopener">Desafío del tiro parabólico</a></div><p>Ayuda al Vila-real Club de Basket a elegir el mejor ángulo y velocidad de lanzamiento. Envía tu informe tras cada entrenamiento.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://gemini.google.com/share/4da5208145c7" target="_blank" rel="noopener">CSI Flors: informe de densidad</a></div><p>Identifica objetos de la escena de un robo aplicando el cálculo de la densidad y envía tu informe al inspector jefe.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://gemini.google.com/share/b592ad0fef54" target="_blank" rel="noopener">CSI Flors: informe del robo en Vila-real</a></div><p>Recopila pruebas sobre los autores de un robo y envía tu informe en PDF para identificar a los ladrones.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://g.co/gemini/share/fbdf9e839091" target="_blank" rel="noopener">CSI Flors: accidentes de tráfico (MRUA)</a></div><p>Investiga velocidades, aceleraciones y frenadas en distintos posibles accidentes de tráfico.</p></li>
-        </ul>
-      </div>
-
-      <div class="topic-block">
-        <h3 class="topic-title">Química</h3>
-        <ul class="resource-list">
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/tabla-periodica/" target="_blank" rel="noopener">Aprende la Tabla Periódica</a></div><p>Distintos niveles de dificultad para aprender los elementos de la Tabla Periódica.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/quimica-espacial/" target="_blank" rel="noopener">Solutos, disolventes y disoluciones</a></div><p>Identifica cada sustancia; ten en cuenta que el objetivo va cambiando.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/modatom/" target="_blank" rel="noopener">Modelos atómicos por equipos</a></div><p>Juego gamificado por equipos con preguntas sobre los modelos atómicos, con dificultad al azar.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/configelect/" target="_blank" rel="noopener">Configuración electrónica</a></div><p>Escribe el nombre del elemento y obtén directamente su configuración electrónica.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/ajustreasheet/" target="_blank" rel="noopener">Ajuste de reacciones químicas</a></div><p>Practica el ajuste de reacciones con dificultad creciente.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/sutpurasymezclas/" target="_blank" rel="noopener">Elementos, compuestos y mezclas</a></div><p>Clasifica distintas sustancias en elementos, compuestos, mezclas homogéneas y heterogéneas.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Formulación inorgánica: sube a la cima</a></div><p>Practica la formulación de compuestos binarios subiendo a la cima.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/frobinaria2/" target="_blank" rel="noopener">Formulación inorgánica: el juego de los topos</a></div><p>Otra forma de practicar la formulación de compuestos binarios.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/reactlim/" target="_blank" rel="noopener">CSI Flors: reactivo limitante</a></div><p>Entiende las reacciones químicas y el concepto de reactivo limitante superando distintos retos.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/cambiosestado/" target="_blank" rel="noopener">Cambios de estado</a></div><p>Entiende en qué consiste un cambio de estado, en qué se invierte la energía y cómo son las curvas de calentamiento.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/elmol/" target="_blank" rel="noopener">El concepto de mol</a></div><p>Practica pasar de mol a gramos, átomos, moléculas o litros de gas.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/visualizadormol/" target="_blank" rel="noopener">Visualizador del mol</a></div><p>Visualiza el concepto de mol fijándote en las unidades de masa de átomos y moléculas.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/leyesgases/" target="_blank" rel="noopener">Deduce las leyes de los gases</a></div><p>Deduce las leyes de Boyle, Charles, Gay-Lussac y Avogadro. No es tarea fácil, pero tampoco imposible.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://gemini.google.com/share/7cf60fa7b109" target="_blank" rel="noopener">Configuración electrónica en la Tabla Periódica</a></div><p>Sitúa cada elemento en su lugar según su configuración electrónica (idea original de Montserrat Cubias). Puedes elegir idioma y enviar tu informe.</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://gemini.google.com/share/8c0e9f8b2dd8" target="_blank" rel="noopener">Rayos catódicos</a></div><p>Laboratorio experimental para descubrir la verdadera naturaleza de los electrones (idea original de Miquel Flexas).</p></li>
-          <li class="resource-item"><div class="resource-item-title"><span class="no-link">Mezclas: explota los globos</span></div><p class="unavailable">Explota globos de mezclas homogéneas, heterogéneas, elementos, compuestos, disoluciones… con los dedos. Requiere activar la cámara. (Recurso temporalmente no disponible)</p></li>
-          <li class="resource-item"><div class="resource-item-title"><a href="https://eboixader.github.io/rayoscat/" target="_blank" rel="noopener">Rayos catódicos — laboratorio</a></div><p>Laboratorio experimental para descubrir la verdadera naturaleza de los electrones.</p></li>
-        </ul>
+  </dialog>
+  <dialog class="book-dialog" id="libro-mol" style="--book:#c0392b" aria-labelledby="libro-mol-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 5 · 13 capítulos</span>
+        <h2 id="libro-mol-titulo">El mol y las reacciones químicas</h2>
+        <p>Mol, composición centesimal, ajuste de reacciones y estequiometría.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5c84d6474f100145bf6c55ff" rel="noopener" target="_blank">El mol mola un mol — 1ª parte</a><span class="level-tag">3º–4º ESO</span></div><p>Mol, ajuste de reacciones, leyes de los gases: consigues viajar al pasado para encontrar la fórmula de la Coca-Cola y traerla al presente.</p></li>
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://view.genial.ly/5cda92b69d5aca0f71dd3135" rel="noopener" target="_blank">El mol mola un mol — 2ª parte</a><span class="level-tag">4º ESO–1º Bach.</span></div><p>Mol y estequiometría: después de conseguir la fórmula en la primera parte, toca fabricar la Coca-Cola usando el mol para los cálculos estequiométricos.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/11BKVANFtUO2wBvFeyQkKVa64dIjuoa-i/view" rel="noopener" target="_blank">Descubrimos la Coca-Cola</a><span class="level-tag">4º ESO · 20/21</span></div><p>Reacciones químicas.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1en1SAqcUJRkSAFYe8POp7A89HH8t5Z6V/view" rel="noopener" target="_blank">Cleopatra: suicidio o envenenamiento</a><span class="level-tag">4º ESO · 21/22</span></div><p>Reacciones químicas.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte III</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><span class="no-link">El extraño caso del vuelo 1023</span></div><p>Adaptación del excepcional recurso de Miguel Quiroga sobre composición centesimal, con narrativa modificada y versión digital.</p><div class="lang-links"><a href="https://drive.google.com/drive/folders/18Vcv7P7dTzZpBXIjB6f3lhrHIDub4D1A?usp=sharing" rel="noopener" target="_blank">Material</a><a href="https://view.genial.ly/61d97d1a8502620dee9f4287" rel="noopener" target="_blank">Versión digital</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><span class="no-link">La sustancia infiltrada</span></div><p>Al laboratorio de CSI Flors han llegado varias sustancias con su masa molar calculada. El inspector jefe ha infiltrado una o más sustancias: ¿serás capaz de identificarlas?</p><div class="lang-links"><a href="https://docs.google.com/document/d/1hFYPfs77mQa6tblWp52TpyXXZc60pCdz8NBX7KRtwSI/edit?usp=sharing" rel="noopener" target="_blank">Cálculo de la masa molar</a></div></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><span class="no-link">Leyes básicas</span></div><p>Investigación final de ampliación (tras básico, medio y avanzado): tu equipo investiga una explosión en Gotham aplicando leyes básicas de la química, composición centesimal y reactivo limitante.</p><div class="lang-links"><a href="https://drive.google.com/file/d/1oTInbu5VPflY_-2NNFJwXNXDknbEtPJy/preview" rel="noopener" target="_blank">Versión en valenciano</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte IV</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 8</span><div class="resource-item-title"><span class="no-link">El concepto de MOL</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1Tg8aBYQDoHsVSz2B001Cx612wQ2LMgzy/view?usp=sharing" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/1OiYPwSwGXCIHC6JaMU-jzKJDNJ2EMMrx?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 9</span><div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1HuVYFuUoxbI6oYYDjaLGyvWDUmZg67XF?usp=sharing" rel="noopener" target="_blank">Fritz Haber</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte V</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 10</span><div class="resource-item-title"><a href="https://eboixader.github.io/ajustreasheet/" rel="noopener" target="_blank">Ajuste de reacciones químicas</a></div><p>Practica el ajuste de reacciones con dificultad creciente.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 11</span><div class="resource-item-title"><a href="https://eboixader.github.io/reactlim/" rel="noopener" target="_blank">CSI Flors: reactivo limitante</a></div><p>Entiende las reacciones químicas y el concepto de reactivo limitante superando distintos retos.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 12</span><div class="resource-item-title"><a href="https://eboixader.github.io/elmol/" rel="noopener" target="_blank">El concepto de mol</a></div><p>Practica pasar de mol a gramos, átomos, moléculas o litros de gas.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 13</span><div class="resource-item-title"><a href="https://eboixader.github.io/visualizadormol/" rel="noopener" target="_blank">Visualizador del mol</a></div><p>Visualiza el concepto de mol fijándote en las unidades de masa de átomos y moléculas.</p></li>
+            </ol>
+          </section>
       </div>
     </div>
-  </section>
+  </dialog>
+  <dialog class="book-dialog" id="libro-gases" style="--book:#1669b3" aria-labelledby="libro-gases-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 6 · 5 capítulos</span>
+        <h2 id="libro-gases-titulo">Leyes de los gases</h2>
+        <p>Boyle, Charles, Gay-Lussac y Avogadro, del laboratorio a la Fórmula 1.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5e03b08c7f38020fa2f340f2" rel="noopener" target="_blank">Grand Prix — Leyes de los Gases</a><span class="level-tag">3º–4º ESO</span></div><p>Team Ferrari hace un casting para su equipo: demuestra que estás capacitado/a aplicando las leyes de los gases.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1qismWwcWaboL8ky-Xw0GZ8QUtsM8g0Dj/view" rel="noopener" target="_blank">Breaking Bad</a><span class="level-tag">4º ESO · 20/21</span></div><p>Leyes básicas de la Química / Leyes de los gases.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte III</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><span class="no-link">Leyes de los gases</span></div><p>Infiltrado en un equipo de Fórmula 1, deberás descubrir quién o quiénes pretenden asesinar a su piloto principal. Se puede reforzar con problemas de nivel básico y comisario.</p><div class="lang-links"><a href="https://drive.google.com/file/d/1LqRQVvIfeLowFJkyixIpQ1wqH4bYY3yk/preview" rel="noopener" target="_blank">Versión en valenciano</a><a href="https://drive.google.com/file/d/1yAvCpzxgtGUd_gbIK3htT1Y-uqZUB08c/preview" rel="noopener" target="_blank">Versión en castellano</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte IV</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><span class="no-link">Las Leyes de los Gases</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1fCN-Fkrp6_g3KRD3pNSVh6slHNR5GzaU/view?usp=drive_link" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/19NUa8TNOahw6WVkWmHsb_JJsgnXz6uXv?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte V</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://eboixader.github.io/leyesgases/" rel="noopener" target="_blank">Deduce las leyes de los gases</a></div><p>Deduce las leyes de Boyle, Charles, Gay-Lussac y Avogadro. No es tarea fácil, pero tampoco imposible.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="book-dialog" id="libro-cinematica" style="--book:#d35400" aria-labelledby="libro-cinematica-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 7 · 19 capítulos</span>
+        <h2 id="libro-cinematica-titulo">Cinemática</h2>
+        <p>MRU, MRUA, caída libre, MCU, tiro horizontal y parabólico.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5f7a03e373991b0cf57329d6" rel="noopener" target="_blank">Grand Prix — Cinemática</a><span class="level-tag">4º ESO–1º Bach.</span></div><p>Te estrenas como analista de carreras del Team Ferrari controlando las 6 primeras carreras del mundial de Fórmula 1.</p></li>
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://view.genial.ly/5c0aa6e66a2112473c83a0b5" rel="noopener" target="_blank">El tesoro de Galileo — 1ª parte</a><span class="level-tag">2º–4º ESO</span></div><p>Cinemática (MRU y MRUA): Galileo dejó su tesoro escondido en Toledo antes de ser juzgado por la Inquisición. Sigue sus pistas.</p></li>
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://view.genial.ly/5c3623c7633e1c6e51c8a071" rel="noopener" target="_blank">El tesoro de Galileo — 2ª parte</a><span class="level-tag">4º ESO–1º Bach.</span></div><p>Seguimos el rastro del tesoro con pistas más complicadas: MCU, composición de movimientos, tiro horizontal y parabólico.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1fouEHEAiCJaXivOBz3XyO7Jl6-18x-J3/view" rel="noopener" target="_blank">Los primeros coches de carreras</a><span class="level-tag">4º ESO · 20/21</span></div><p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1zvknHqd-NKT96S1kmfI_65racnI6_KlX/view" rel="noopener" target="_blank">La carrera de la Isla de Man</a><span class="level-tag">4º ESO · 21/22</span></div><p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1lZbVQpO3JBiL16OU2m8Os6pK1v-Hu9R_aKwbSsufQ6g/edit?usp=sharing" rel="noopener" target="_blank">I like to move it: Viaje a Palma</a><span class="level-tag">4º ESO · 22/23</span></div><p>Cinemática: MRU, MRUA, caída libre, movimiento en dos dimensiones y MCU.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1fM0tlB53hcrus-v1mjBTHvwWb3u691Kl/view" rel="noopener" target="_blank">Investiga un posible asesinato</a><span class="level-tag">3º ESO · 20/21</span></div><p>Cinemática: cambio de unidades, gráficas, conceptos básicos, MRU y MRUA.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte III</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 8</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1s2AjCw6dzFWsqQVMEOO3ZBqU266uGboAjpF_Wc_x8w8/edit?usp=sharing" rel="noopener" target="_blank">Velocidad, rapidez y aceleración</a><span class="level-tag">2º–3º ESO</span></div><p>Los conceptos de rapidez y velocidad se entienden bien, pero la aceleración cuesta más. Este conjunto de actividades ayuda a reflexionar sobre ellos.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 9</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1oIENU6zLbz2f-5xArIJWrGdrLjdlVYhe/view?usp=sharing" rel="noopener" target="_blank">¿Cómo quedaríamos en la carrera?</a><span class="level-tag">3º–4º ESO</span></div><p>Actividad práctica en el patio: el alumnado interioriza velocidad comparando su marca en una pista con los récords mundiales de 100 m y maratón. Muy memorable.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 10</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1SIEdCtoovfjjPoRvx3KUAYdBRJDpd6gfWktKWSILNLk/edit?usp=sharing" rel="noopener" target="_blank">Els récords mundials d'atletisme</a></div><p>Calcular las velocidades medias de los récords mundiales de atletismo (masculino y femenino) hasta 2021.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 11</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/10aI7XGMUQ2rPaaRCW1iMkHv7Y_0zlZZJ/view?usp=sharing" rel="noopener" target="_blank">Colección de ejercicios CSI Flors</a><span class="level-tag">3º–4º ESO</span></div><p>30 problemas de Cinemática organizados por niveles: básico, medio y avanzado. Versión editable disponible bajo petición.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 12</span><div class="resource-item-title"><a href="https://youtu.be/iv74Nuixsgk" rel="noopener" target="_blank">Preguntas aleatorias en vídeo</a></div><p>Colección de vídeos para usar con cualquiera de los tableros de juego, resolviendo los mismos problemas con otro escenario. Recomendable en grupos cooperativos.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 13</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1W-XsONLULMQNt0UffBgKXJIlCxTPD2rpCXR9NC43kw8/edit?usp=sharing" rel="noopener" target="_blank">Investigando un accidente</a></div><p>Aprendizaje basado en problemas, adaptado de «El primer día de trabajo» de Nathaniel Lasri: ¿debe la aseguradora pagar la reparación del vehículo accidentado?</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte IV</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 14</span><div class="resource-item-title"><span class="no-link">Galileo Galilei</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1XzOEdfNuBCmWGzGugfVcdY7I640D38g8/view?usp=drive_link" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/11G9BbucJv_S5h1O9GJKtqp5iix1U6IPZ?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte V</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 15</span><div class="resource-item-title"><a href="https://eboixader.github.io/tihor/" rel="noopener" target="_blank">Hunde al barco</a></div><p>Pon a prueba tus conocimientos sobre el tiro horizontal.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 16</span><div class="resource-item-title"><a href="https://eboixader.github.io/mrua/" rel="noopener" target="_blank">Resuelve el caso — MRUA</a></div><p>Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 17</span><div class="resource-item-title"><a href="https://eboixader.github.io/mapaMRU/" rel="noopener" target="_blank">CSI Flors: casos de MRU</a></div><p>Resuelve varios casos aplicando el MRU y descarga tu informe en PDF.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 18</span><div class="resource-item-title"><a href="https://eboixader.github.io/tiroparabolico/" rel="noopener" target="_blank">Desafío del tiro parabólico</a></div><p>Ayuda al Vila-real Club de Basket a elegir el mejor ángulo y velocidad de lanzamiento. Envía tu informe tras cada entrenamiento.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 19</span><div class="resource-item-title"><a href="https://g.co/gemini/share/fbdf9e839091" rel="noopener" target="_blank">CSI Flors: accidentes de tráfico (MRUA)</a></div><p>Investiga velocidades, aceleraciones y frenadas en distintos posibles accidentes de tráfico.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="book-dialog" id="libro-dinamica" style="--book:#4f7d2b" aria-labelledby="libro-dinamica-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 8 · 17 capítulos</span>
+        <h2 id="libro-dinamica-titulo">Dinámica y gravitación</h2>
+        <p>Fuerzas, leyes de Newton, ley de Hooke, rozamiento y gravitación.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5c66de26a159c77629f44f90" rel="noopener" target="_blank">Salvad la Tierra</a><span class="level-tag">4º ESO–1º Bach.</span></div><p>Dinámica: un meteorito se acerca a la Tierra y la Agencia Espacial Europea necesita ingenieros/as que pongan en órbita un satélite con carga explosiva en su trayectoria.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1kQoSXBFfovV63u5lwIxnHfulstXKvQMH/view" rel="noopener" target="_blank">Viaje a la Luna</a><span class="level-tag">4º ESO · 20/21</span></div><p>Dinámica: Leyes de Newton, Ley de Hooke, Gravitación Universal.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/15eoUwAyfoeD_hb1lrpWJ747mUZXZorH7/view" rel="noopener" target="_blank">Viaje a Marte</a><span class="level-tag">4º ESO · 20/21</span></div><p>Dinámica: Leyes de Newton, Ley de Hooke, Gravitación Universal.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/1SWWwF0XdHbPHF-QhfZeDGTRZs0czjWrV/view" rel="noopener" target="_blank">¿Asesinato o accidente?</a><span class="level-tag">3º ESO · 20/21</span></div><p>Dinámica: leyes de Hooke, leyes de Newton.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte III</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 5</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1gPEeZ-P_FTUIuMr75ViM_xZ0DJVNNPIKJ7rKAZ9ut6I/edit?usp=sharing" rel="noopener" target="_blank">¿Cuánto pesas? Masa y peso</a></div><p>Trabajo práctico en grupo: construir una balanza gravitacional y una inercial para comparar masas usando céntimos de euro como unidad.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 6</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1-xT5hhjLrcr12X_nwgzj7myUc2Q8ZaADS9_EJ-A2384/edit?usp=sharing" rel="noopener" target="_blank">La fuerza de fricción</a></div><p>El alumnado identifica los factores del rozamiento: depende del peso y el material, no de la superficie de contacto. Incluye plano inclinado.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 7</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1ChuFyuPtZfFYu9pmIySEnp1mnGD2i2dX4oHo5-M_p_8/edit?usp=sharing" rel="noopener" target="_blank">¿Estafadores de smoking?</a></div><p>Aprendizaje basado en problemas: una banda compra y vende oro en distintas ciudades aprovechando que g no es igual en todo el planeta. ¿Es rentable el negocio?</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 8</span><div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_es.html" rel="noopener" target="_blank">Ley de Hooke</a></div><p>Laboratorio virtual de PhET, intuitivo y fácil de usar, para grupos sin laboratorio o con miedo a él.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 9</span><div class="resource-item-title"><a href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html" rel="noopener" target="_blank">Las fuerzas y el movimiento</a></div><p>Otro laboratorio de PhET para trabajar la suma y resta de fuerzas y la Segunda Ley de Newton.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 10</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1fQyV5RNxUfvQF7OlLBicvo5oNT8tGPzh3BtI2BDcB_o/edit?usp=sharing" rel="noopener" target="_blank">«Menudo crack Newton»</a></div><p>El alumnado descubre las tres leyes de Newton a través de desafíos con materiales fáciles de conseguir. Incluye itinerario con distintas propuestas.</p></li>
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 11</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1to9wpMeahsGd6lQdBBfwRtswFW4RhIUlFKTD2f6jvXY/edit?usp=sharing" rel="noopener" target="_blank">Las Leyes de Newton jugando</a></div><p>Tres juegos para introducir las 3 leyes de Newton. Buena alternativa para clases a última hora o cuando quieres sorprender.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte IV</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 12</span><div class="resource-item-title"><span class="no-link">Isaac Newton</span></div><div class="lang-links"><a href="https://drive.google.com/file/d/1Lu6-o1uOaYJJ8fNVWGG6iTTXiQO8RBK-/view?usp=sharing" rel="noopener" target="_blank">Ver cómic</a><a href="https://drive.google.com/drive/folders/1tH_2ky16u1CTYsoH9HkmkKqszgAWeWwt?usp=sharing" rel="noopener" target="_blank">Carpeta</a></div></li>
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 13</span><div class="resource-item-title"><a href="https://drive.google.com/drive/folders/14avup86rVSWEby6Wm9SBdTUVTTGo5YTO?usp=sharing" rel="noopener" target="_blank">Komarov: mi fiel amigo</a></div><p>Cuando el brillo se convierte en pesadilla.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte V</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 14</span><div class="resource-item-title"><a href="https://eboixader.github.io/hooke/" rel="noopener" target="_blank">Ley de Hooke en el Sistema Solar</a></div><p>Aplica la Ley de Hooke en diferentes astros del Sistema Solar.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 15</span><div class="resource-item-title"><a href="https://eboixader.github.io/newton/" rel="noopener" target="_blank">Resuelve el caso — Leyes de Newton</a></div><p>Elige tu narrativa preferida (también en audio) e identifica los datos para resolver el caso.</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 16</span><div class="resource-item-title"><span class="no-link">15 casos de la Segunda Ley de Newton</span></div><p class="unavailable">Resuelve 15 casos aplicando la Segunda Ley de Newton. (Recurso temporalmente no disponible)</p></li>
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 17</span><div class="resource-item-title"><a href="https://eboixader.github.io/planoinclinado/" rel="noopener" target="_blank">Identifica las fuerzas</a></div><p>Laboratorio para investigar e identificar las fuerzas que actúan en distintas situaciones.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="book-dialog" id="libro-fluidos" style="--book:#16808a" aria-labelledby="libro-fluidos-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 9 · 3 capítulos</span>
+        <h2 id="libro-fluidos-titulo">Fluidos</h2>
+        <p>Hidrostática e hidrodinámica con narrativa.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5c780bb008403f0261301011" rel="noopener" target="_blank">El misterio del Titanic</a><span class="level-tag">4º ESO–1º Bach.</span></div><p>Hidrodinámica: un marinero del Titanic escondió en el barco unas joyas confiadas por un rico hacendado. Sigue sus pistas para encontrarlas.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="prueba">
+            <h3 class="book-part-title"><span>Parte II</span> Pruebas escritas con narrativa</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://drive.google.com/file/d/19Wqo7l4EnLA4cigvd88eP8sZev6JkM0A/view" rel="noopener" target="_blank">El submarino de Isaac Peral</a><span class="level-tag">4º ESO · 21/22</span></div><p>Hidrodinámica.</p></li>
+              <li class="resource-item chapter" data-type="prueba"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://docs.google.com/document/d/1fMyIUBU9cJSkssWcLGSnxqMhVt2EuUEKveCjBRItFIY/edit?usp=sharing" rel="noopener" target="_blank">Monasterio Shaolin</a><span class="level-tag">4º ESO · 22/23</span></div><p>Hidrodinámica.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="book-dialog" id="libro-electricidad" style="--book:#5d6b78" aria-labelledby="libro-electricidad-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 10 · 2 capítulos</span>
+        <h2 id="libro-electricidad-titulo">Electricidad y radiactividad</h2>
+        <p>Ley de Ohm y la cara peligrosa de la física nuclear.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="comic">
+            <h3 class="book-part-title"><span>Parte I</span> Cómics</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="comic"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1pBpa8ggidH1nTjiPFCWc8wMtRhP9qe5T?usp=sharing" rel="noopener" target="_blank">Harry Daghlian y Louis Slotin</a></div></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte II</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://eboixader.github.io/leyohm/" rel="noopener" target="_blank">CSI Flors: Ley de Ohm</a></div><p>Aplica la ley de Ohm para superar la prueba y envía tu informe al inspector jefe.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="book-dialog" id="libro-repasos" style="--book:#b8860b" aria-labelledby="libro-repasos-titulo">
+    <div class="book-open">
+      <header class="book-cover">
+        <span class="eyebrow">Libro 11 · 4 capítulos</span>
+        <h2 id="libro-repasos-titulo">Repasos de varios temas</h2>
+        <p>Recursos que recorren toda la Física o toda la Química de un curso.</p>
+        <button class="book-close" type="button" aria-label="Cerrar el libro">×</button>
+      </header>
+      <div class="book-pages">
+          <section class="book-part" data-type="breakout">
+            <h3 class="book-part-title"><span>Parte I</span> Breakouts digitales</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 1</span><div class="resource-item-title"><a href="https://view.genial.ly/5c84d7344f100145bf6c5aa6" rel="noopener" target="_blank">Recambio Climático</a><span class="level-tag">3º ESO</span></div><p>Química de 3º de ESO casi al completo: os unís a un equipo científico que intenta revertir el Cambio Climático. Se necesitan dos sesiones.</p></li>
+              <li class="resource-item chapter" data-type="breakout"><span class="chapter-num">Cap. 2</span><div class="resource-item-title"><a href="https://view.genial.ly/6288ccb517570400189d4282" rel="noopener" target="_blank">Port Aventura</a><span class="level-tag">Toda la Física</span></div><p>La mejor forma de aprender Física es en un parque de atracciones: cambios de unidades, cinemática, dinámica, energía… jugando. Gracias a Maria Piles por la colaboración.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="actividad">
+            <h3 class="book-part-title"><span>Parte II</span> Actividades de aula</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="actividad"><span class="chapter-num">Cap. 3</span><div class="resource-item-title"><a href="https://drive.google.com/drive/folders/1RTR2T139d8s2zTZOlcnQDQsQIeLUJZxe?usp=sharing" rel="noopener" target="_blank">PortAventura: trabajando toda la física de 4º de ESO</a><span class="level-tag">4º ESO</span></div><p>Si utilizas el parque de atracciones para el estudio de la Física, éxito asegurado. Trabajo previo, en el parque y posterior a la visita.</p></li>
+            </ol>
+          </section>
+          <section class="book-part" data-type="app">
+            <h3 class="book-part-title"><span>Parte III</span> Apps para practicar</h3>
+            <ol class="resource-list chapter-list">
+              <li class="resource-item chapter" data-type="app"><span class="chapter-num">Cap. 4</span><div class="resource-item-title"><a href="https://gemini.google.com/share/b592ad0fef54" rel="noopener" target="_blank">CSI Flors: informe del robo en Vila-real</a></div><p>Recopila pruebas sobre los autores de un robo y envía tu informe en PDF para identificar a los ladrones.</p></li>
+            </ol>
+          </section>
+      </div>
+    </div>
+  </dialog>
 
   <!-- STATEMENT -->
   <section class="statement">
@@ -764,5 +708,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/biblioteca.js?v=2"></script>
 </body>
 </html>
