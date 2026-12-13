@@ -65,6 +65,7 @@
   if (p.get("materia")) state.m = p.get("materia");
   if (p.get("curso")) state.c = p.get("curso");
   if (p.get("autoria")) state.own = p.get("autoria") === "otros" ? "0" : "1";
+  if (p.get("q")) search.value = state.q = p.get("q");
   apply(false);
 
   // ---------- QR para proyectar en clase ----------
