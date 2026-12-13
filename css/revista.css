@@ -1,0 +1,594 @@
+/* =============================================
+   Reflexiones docentes con aspecto de revista
+   (portada, filtros por tema, series y «Sigue leyendo»)
+   Las tarjetas las genera _sync/reflexiones.py
+   ============================================= */
+
+:root {
+  --tema-ia: #1669b3;
+  --tema-evaluacion: #b03a2e;
+  --tema-sistema: #6a3d9a;
+  --tema-aula: #0a7a30;
+  --tema-formacion: #8a5a2b;
+}
+
+/* ---------- Etiquetas (kicker) ---------- */
+.revista-kickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.revista-kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--tema-color, var(--ink-soft));
+  background: color-mix(in srgb, var(--tema-color, var(--ink-soft)) 11%, #fff);
+}
+
+.revista-kicker--ia { --tema-color: var(--tema-ia); }
+.revista-kicker--evaluacion { --tema-color: var(--tema-evaluacion); }
+.revista-kicker--sistema { --tema-color: var(--tema-sistema); }
+.revista-kicker--aula { --tema-color: var(--tema-aula); }
+.revista-kicker--formacion { --tema-color: var(--tema-formacion); }
+.revista-kicker--serie { color: #fff; background: var(--dark); }
+.revista-kicker--nuevo { color: #fff; background: var(--green-dark); }
+
+/* ---------- Filtros ---------- */
+.revista {
+  padding: 56px 0 88px;
+  background: var(--bg-soft);
+}
+
+.revista-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 30px;
+  padding: 18px 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.revista-filtros[hidden] {
+  display: none;
+}
+
+.revista-filtros__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.revista-filtros .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.revista-filtros .chip {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.revista-filtros .chip small {
+  margin-left: 2px;
+  font-size: 0.78em;
+  opacity: 0.75;
+}
+
+.revista-filtros .chip:hover {
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+.revista-filtros .chip[aria-pressed="true"] {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+
+.revista-filtros .chip:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.revista-filtros .library-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.revista-vacio {
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- Rejilla de tarjetas ---------- */
+.revista-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.revista-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.revista-card[hidden] {
+  display: none;
+}
+
+.revista-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.revista-card__img {
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.revista-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.revista-card:hover .revista-card__img img {
+  transform: scale(1.04);
+}
+
+.revista-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 22px 24px 24px;
+}
+
+.revista-card h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.revista-card h3 a {
+  color: var(--ink);
+}
+
+.revista-card h3 a:hover {
+  color: var(--blue);
+}
+
+.revista-card p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+/* Portada: la tarjeta más reciente ocupa toda la fila */
+.revista-card--destacada {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.revista-card--destacada .revista-card__img {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 340px;
+}
+
+.revista-card--destacada .revista-card__body {
+  padding: 36px 38px;
+  justify-content: center;
+}
+
+.revista-card--destacada h3 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.revista-card--destacada p {
+  font-size: 16.5px;
+  flex-grow: 0;
+}
+
+.revista-grid.is-filtrada .revista-card--destacada {
+  grid-column: auto;
+  display: flex;
+}
+
+.revista-grid.is-filtrada .revista-card--destacada .revista-card__img {
+  aspect-ratio: 8 / 5;
+  height: auto;
+  min-height: 0;
+}
+
+.revista-grid.is-filtrada .revista-card--destacada .revista-card__body {
+  padding: 22px 24px 24px;
+}
+
+.revista-grid.is-filtrada .revista-card--destacada h3 {
+  font-size: 19px;
+}
+
+.revista-grid.is-filtrada .revista-card--destacada p {
+  font-size: 15px;
+}
+
+.revista-grid.is-filtrada .revista-kicker--nuevo {
+  display: none;
+}
+
+/* Si la última fila queda con una sola tarjeta, se muestra apaisada a lo ancho */
+@media (min-width: 1001px) {
+  .revista-grid:not(.is-filtrada) .revista-card--destacada ~ .revista-card:nth-child(3n + 2):last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .revista-grid:not(.is-filtrada) .revista-card--destacada ~ .revista-card:nth-child(3n + 2):last-child .revista-card__img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 230px;
+  }
+
+  .revista-grid:not(.is-filtrada) .revista-card--destacada ~ .revista-card:nth-child(3n + 2):last-child .revista-card__body {
+    justify-content: center;
+    padding: 30px 34px;
+  }
+
+  .revista-grid:not(.is-filtrada) .revista-card--destacada ~ .revista-card:nth-child(3n + 2):last-child h3 {
+    font-size: 23px;
+  }
+
+  .revista-grid:not(.is-filtrada) .revista-card--destacada ~ .revista-card:nth-child(3n + 2):last-child p {
+    flex-grow: 0;
+  }
+}
+
+/* ---------- Lista de partes de una serie ---------- */
+.revista-partes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.revista-partes li {
+  border-bottom: 1px solid var(--border);
+}
+
+.revista-partes a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  padding: 11px 4px;
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+.revista-partes a:hover {
+  background: var(--bg-soft);
+}
+
+.revista-partes a:hover .revista-partes__tit {
+  color: var(--blue);
+}
+
+.revista-partes__num {
+  grid-row: span 2;
+  align-self: center;
+  min-width: 64px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+}
+
+.revista-partes__tit {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.revista-partes__meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- «Sigue leyendo» al final de cada artículo ---------- */
+.sigue-leyendo {
+  padding: 64px 0 80px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.sigue-leyendo h2 {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+.serie-nav {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  padding: 22px 24px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.serie-nav__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.serie-nav .revista-partes {
+  border-top: 0;
+}
+
+.serie-nav .revista-partes li:last-child {
+  border-bottom: 0;
+}
+
+.serie-nav a[aria-current="page"] {
+  background: var(--bg-soft);
+  cursor: default;
+}
+
+.serie-nav a[aria-current="page"] .revista-partes__num {
+  color: var(--ink-soft);
+}
+
+.sigue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sigue-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sigue-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.sigue-card__img {
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.sigue-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sigue-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-grow: 1;
+  padding: 18px 20px 20px;
+}
+
+.sigue-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 10px 0 14px;
+  flex-grow: 1;
+}
+
+.sigue-card h3 a {
+  color: var(--ink);
+}
+
+.sigue-card h3 a:hover {
+  color: var(--blue);
+}
+
+.sigue-card .blog-meta {
+  align-self: stretch;
+}
+
+.sigue-mas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 28px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.sigue-mas a {
+  color: var(--blue);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .revista-grid,
+  .sigue-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sigue-grid .sigue-card:nth-child(3) {
+    display: none;
+  }
+
+  .revista-card--destacada {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .revista-card--destacada h3 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 680px) {
+  .revista {
+    padding: 36px 0 64px;
+  }
+
+  .revista-grid,
+  .sigue-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sigue-grid {
+    gap: 14px;
+  }
+
+  /* en móvil, «Sigue leyendo» en formato lista: miniatura a la izquierda */
+  .sigue-grid .sigue-card,
+  .sigue-grid .sigue-card:nth-child(3) {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+  }
+
+  .sigue-card__img {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 112px;
+  }
+
+  .sigue-card__body {
+    padding: 12px 14px;
+  }
+
+  .sigue-card h3 {
+    font-size: 15.5px;
+    margin: 8px 0 8px;
+  }
+
+  .sigue-card .blog-meta {
+    padding-top: 8px;
+    font-size: 12px;
+  }
+
+  .sigue-card .revista-kicker {
+    font-size: 10.5px;
+  }
+
+  .revista-card--destacada {
+    display: flex;
+  }
+
+  .revista-card--destacada .revista-card__img {
+    aspect-ratio: 8 / 5;
+    height: auto;
+    min-height: 0;
+  }
+
+  .revista-card--destacada .revista-card__body {
+    padding: 22px 22px 24px;
+  }
+
+  .revista-card--destacada h3 {
+    font-size: 23px;
+  }
+
+  .revista-filtros {
+    padding: 16px;
+  }
+
+  /* chips en una sola fila deslizable */
+  .revista-filtros .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+
+  .revista-filtros .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .revista-filtros .chip {
+    flex: none;
+  }
+
+  .sigue-leyendo {
+    padding: 48px 0 56px;
+  }
+
+  .sigue-leyendo h2 {
+    font-size: 23px;
+  }
+
+  .serie-nav {
+    margin-bottom: 40px;
+    padding: 18px 16px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revista-card,
+  .revista-card__img img,
+  .sigue-card {
+    transition: none;
+  }
+
+  .revista-card:hover,
+  .sigue-card:hover {
+    transform: none;
+  }
+
+  .revista-card:hover .revista-card__img img {
+    transform: none;
+  }
+}

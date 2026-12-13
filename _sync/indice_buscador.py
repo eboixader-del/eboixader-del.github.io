@@ -68,6 +68,7 @@ def texto_principal(s, n=900):
     cuerpo = m.group(0) if m else s
     cuerpo = re.sub(r"<(script|style|svg|form|dialog)[^>]*>.*?</\1>", " ", cuerpo, flags=re.S)
     cuerpo = re.sub(r'<section id="contacto".*?</section>', " ", cuerpo, flags=re.S)
+    cuerpo = re.sub(r"<!-- SIGUE-LEYENDO:INICIO.*?<!-- SIGUE-LEYENDO:FIN -->", " ", cuerpo, flags=re.S)
     return limpio(cuerpo)[:n]
 
 
@@ -140,23 +141,21 @@ for li in re.finditer(r'<li class="resource-item">(.*?)</li>', s, re.S):
         tipo = "GPT" if "chatgpt.com" in a.group(1) else "Gem"
         nueva("gpt", nombre, html.unescape(a.group(1)), f"{tipo} · Asistente de IA", desc)
 
-# 5. Artículos (en el orden del blog)
-s = leer("reflexiones-docentes.html")
+# 5. Artículos (en el orden del blog; la lista vive en _sync/reflexiones.json)
+with open(os.path.join(RAIZ, "_sync", "reflexiones.json"), encoding="utf-8") as f:
+    blog = json.load(f)
+temas_blog = {t["id"]: t["nombre"] for t in blog["temas"]}
 articulos = set()
-for art in re.finditer(r'<article class="blog-card">(.*?)</article>', s, re.S):
-    c = art.group(1)
-    a = re.search(r'<h3><a href="([^"]+)">(.*?)</a>', c, re.S)
-    p = re.search(r"<p>(.*?)</p>", c, re.S)
-    fecha = re.findall(r"<span>(\d{2}/\d{2}/\d{4})</span>", c)
-    url = a.group(1)
+for a in blog["articulos"]:
+    url = a["url"]
     articulos.add(url)
     cuerpo = texto_principal(leer(url)) if os.path.exists(os.path.join(RAIZ, url)) else ""
     nueva(
         "articulo",
-        limpio(a.group(2)),
+        a["titulo"],
         url,
-        "Artículo" + (f" · {fecha[0]}" if fecha else ""),
-        limpio(p.group(1)) if p else "",
+        f"Artículo · {a['fecha']} · {temas_blog[a['temas'][0]]}",
+        a["resumen"],
         cuerpo,
     )
 
