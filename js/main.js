@@ -29,24 +29,98 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-// Formulario de contacto: como el sitio es estático, se abre el cliente de correo
-// con los datos ya rellenados en lugar de enviarlos a un servidor.
+// Formulario de contacto: envía el mensaje con Web3Forms (servicio gratuito para
+// webs estáticas) y lo entrega en el correo con el que se creó la clave, sin salir de la página.
+// Si falta la clave o el envío falla, ofrece abrir el programa de correo (mailto).
+const WEB3FORMS_KEY = "fe6b3fd6-5812-476f-9e88-1a942300bd90"; // «Access Key» de Web3Forms (es pública por diseño)
+const CONTACT_EMAIL = "ernesto@fundacionflors.es";
 const contactForm = document.getElementById("contact-form");
 if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
+  const status = document.getElementById("form-status");
+  const button = contactForm.querySelector('button[type="submit"]');
+  const buttonText = button ? button.textContent : "";
+
+  // Trampa antispam (honeypot): una casilla invisible que solo marcan los robots.
+  const trap = document.createElement("div");
+  trap.className = "field-trap";
+  trap.setAttribute("aria-hidden", "true");
+  trap.innerHTML =
+    '<label>No marcar <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>';
+  contactForm.appendChild(trap);
+
+  const setStatus = (html, kind) => {
+    if (!status) return;
+    status.innerHTML = html;
+    status.className = "form-status" + (kind ? " form-status--" + kind : "");
+  };
+
+  const mailtoHref = (name, email, message) => {
+    const subject = encodeURIComponent(`Contacto desde la web — ${name || "Sin nombre"}`);
+    const body = encodeURIComponent(`${message}\n\n—\n${name}\n${email}`);
+    return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = contactForm.name.value.trim();
     const email = contactForm.email.value.trim();
     const message = contactForm.message.value.trim();
-    const status = document.getElementById("form-status");
+    const mailto = mailtoHref(name, email, message);
 
-    const subject = encodeURIComponent(`Contacto desde la web — ${name || "Sin nombre"}`);
-    const body = encodeURIComponent(`${message}\n\n—\n${name}\n${email}`);
+    // Sin clave todavía: se mantiene el comportamiento anterior (abrir el correo).
+    if (!WEB3FORMS_KEY) {
+      window.location.href = mailto;
+      setStatus("Abriendo tu programa de correo…");
+      return;
+    }
 
-    window.location.href = `mailto:ernesto@fundacionflors.es?subject=${subject}&body=${body}`;
+    // Un robot ha marcado la trampa: se finge éxito y no se envía nada.
+    if (contactForm.botcheck && contactForm.botcheck.checked) {
+      contactForm.reset();
+      setStatus("¡Gracias! Tu mensaje se ha enviado.", "ok");
+      return;
+    }
 
-    if (status) {
-      status.textContent = "Abriendo tu programa de correo…";
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Enviando…";
+    }
+    setStatus("");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Contacto desde la web — ${name || "Sin nombre"}`,
+          from_name: "Web Eboixader",
+          name: name || "(sin nombre)",
+          email,
+          replyto: email,
+          message,
+          pagina: location.href,
+          botcheck: false,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || res.status);
+      contactForm.reset();
+      setStatus(
+        "¡Gracias! Tu mensaje se ha enviado. Te contestaré lo antes posible.",
+        "ok"
+      );
+    } catch (err) {
+      setStatus(
+        `No se ha podido enviar el mensaje. <a href="${mailto}">Envíalo desde tu correo</a> ` +
+          `(se abrirá ya rellenado) o escribe a ${CONTACT_EMAIL}.`,
+        "error"
+      );
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = buttonText;
+      }
     }
   });
 }
