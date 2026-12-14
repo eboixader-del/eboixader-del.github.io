@@ -1,5 +1,6 @@
 {
   "excluir_anthropic": [
+    "android-widget-builder",
     "artifact-emulator",
     "built-in-browser",
     "chrome-browser",
@@ -11,6 +12,7 @@
     "frontend-design",
     "google-workspace",
     "import-memory",
+    "iphone-widget-builder",
     "morning",
     "pdf",
     "pdf-reading",
