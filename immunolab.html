@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmunoLab · Immunitat humoral</title>
+<meta name="description" content="Laboratori interactiu en valencià sobre la immunitat humoral: les tres línies de defensa, l'activació dels limfòcits B, la resposta secundària i les vacunes, l'al·lèrgia i una prova a classe amb informe.">
+<link rel="canonical" href="https://eboixader-del.github.io/immunolab.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ca_ES" />
+<meta property="og:site_name" content="Eboixader" />
+<meta property="og:title" content="ImmunoLab · Immunitat humoral" />
+<meta property="og:description" content="Laboratori interactiu en valencià sobre la immunitat humoral: les tres línies de defensa, l'activació dels limfòcits B, la resposta secundària i les vacunes, l'al·lèrgia i una prova a classe amb informe." />
+<meta property="og:url" content="https://eboixader-del.github.io/immunolab.html" />
+<meta property="og:image" content="https://eboixader-del.github.io/images/og-eboixader.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ImmunoLab · Immunitat humoral" />
+<meta name="twitter:description" content="Laboratori interactiu en valencià sobre la immunitat humoral: les tres línies de defensa, l'activació dels limfòcits B, la resposta secundària i les vacunes, l'al·lèrgia i una prova a classe amb informe." />
+<meta name="twitter:image" content="https://eboixader-del.github.io/images/og-eboixader.jpg" />
+<meta name="author" content="Ernesto Boixader">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e99'/%3E%3Cpath d='M16 6v11M16 6l-6-5M16 6l6-5' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='22' r='5' fill='white'/%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f2f6f9;--card:#fff;--ink:#1d2a36;--muted:#5b6b7b;--line:#d9e2ea;
+  --pri:#0b6e99;--pri-d:#084e6f;--pri-l:#e3f1f8;
+  --acc:#e4572e;--ok:#1e8e5a;--ok-l:#e4f5ec;--warn:#b86e00;--warn-l:#fff4e0;--bad:#c0392b;--bad-l:#fbe9e7;
+  --b:#2c7fb8;--t:#e8873a;--ab:#6a4c93;--ph:#3aa17e;--apc:#8e5ea2;
+  --r:14px;--sh:0 2px 12px rgba(16,36,56,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0b6e99 0%,#0a4f73 100%);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1140px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand svg{flex:none}
+header h1{margin:0;font-size:1.75rem;line-height:1.2}
+header .sub{margin:2px 0 0;opacity:.92;font-size:.98rem}
+.progress{margin:12px 0 10px;font-size:.88rem;opacity:.9}
+.progress .bar{height:6px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;margin-top:4px}
+.progress .bar i{display:block;height:100%;background:#8fe3c0;width:0;transition:width .5s}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.13);color:#fff;border:0;border-radius:10px 10px 0 0;padding:10px 14px;font:inherit;font-size:.92rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+nav button:hover{background:rgba(255,255,255,.22)}
+nav button:focus-visible{outline:3px solid #ffd166;outline-offset:-3px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--pri-d);font-weight:650}
+nav button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-size:.78rem;font-weight:700}
+nav button[aria-selected=true] .n{background:var(--pri);color:#fff}
+nav button.done .n{background:#1e8e5a;color:#fff}
+main{padding:22px 16px 50px}
+section.ch{display:none}
+section.ch.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.intro{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 24px;margin-bottom:18px}
+.intro h2{margin:0 0 8px;color:var(--pri-d);font-size:1.45rem}
+.intro p{margin:8px 0}
+.intro ul{margin:6px 0 6px 20px;padding:0}
+.intro li{margin:3px 0}
+.task{background:var(--pri-l);border-left:4px solid var(--pri);padding:10px 14px;border-radius:8px;margin-top:12px}
+.task b{color:var(--pri-d)}
+.lab{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.panel h3{margin:0 0 10px;font-size:1.05rem;color:var(--pri-d)}
+.scene{background:#fbfdff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+svg.scene{display:block;width:100%;height:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:.95rem;cursor:pointer;background:#e7edf3;color:var(--ink);transition:background .15s,transform .05s}
+.btn:hover{background:#d9e3ec}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-d)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.acc:hover{background:#c4451f}
+.btn.t{background:var(--t);color:#fff}
+.btn.t:hover{background:#cf6f22}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:6px 10px;font-size:.86rem}
+.opt{display:flex;flex-direction:column;gap:8px}
+.opt label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.opt label:hover{background:#f6f9fb}
+.opt input{accent-color:var(--pri);width:18px;height:18px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.sw input{appearance:none;width:42px;height:24px;border-radius:12px;background:#c9d4de;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{left:21px}
+.sw input:focus-visible{outline:3px solid #ffb703}
+.sw.danger input:checked{background:var(--bad)}
+.msg{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f4f7fa;border:1px solid var(--line);min-height:52px;font-size:.95rem}
+.msg.ok{background:var(--ok-l);border-color:#9fd7b8}
+.msg.warn{background:var(--warn-l);border-color:#f0cf8a}
+.msg.bad{background:var(--bad-l);border-color:#efa89f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#f4f7fa;border-radius:10px;padding:8px 10px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--pri-d)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.84rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.stepbox{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--pri-l);min-height:96px}
+.stepbox .k{font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;color:var(--pri-d);font-weight:700}
+.alert{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bad-l);border:1px solid #efa89f;display:none}
+.alert.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--pri-d)}
+.card p{margin:6px 0;font-size:.95rem}
+.sym{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sym li{background:#fde8e4;color:#8a2d1b;border-radius:999px;padding:3px 10px;font-size:.85rem;opacity:.35;transition:opacity .4s}
+.sym li.on{opacity:1}
+.meter{height:12px;background:#e7edf3;border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b26b,#e4572e);transition:width .8s}
+/* test */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+.field label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;font:inherit;padding:9px 11px;border:1px solid #c6d2dc;border-radius:10px;background:#fff}
+.field input:focus,.field textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.q{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;margin-top:14px}
+.q legend,.q .qt{font-weight:650;padding:0;margin-bottom:8px}
+.q fieldset{border:0;padding:0;margin:0}
+.q .exp{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.92rem}
+.q.right .exp{display:block;background:var(--ok-l)}
+.q.wrong .exp{display:block;background:var(--bad-l)}
+.q.right .opt label.is-ok{border-color:var(--ok);background:var(--ok-l)}
+.q.wrong .opt label.is-ok{border-color:var(--ok);background:var(--ok-l)}
+.q.wrong .opt label.is-bad{border-color:var(--bad);background:var(--bad-l)}
+.result{display:none;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 24px;margin-top:16px;text-align:center}
+.result.on{display:block}
+.result .score{font-size:3rem;font-weight:800;color:var(--pri-d);line-height:1}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;background:#f4f7fa;border:1px dashed #9fb3c4;border-radius:10px;padding:8px 14px;display:inline-block;margin:10px 0}
+details{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:12px 18px;margin-top:16px}
+summary{cursor:pointer;font-weight:650;color:var(--pri-d)}
+footer{text-align:center;color:var(--muted);font-size:.86rem;padding:20px 16px 40px}
+footer a{color:var(--pri)}
+.sr{position:absolute;left:-9999px}
+/* actors capítol 2 */
+.actor{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s;opacity:0}
+.actor.show{opacity:1}
+.actor.eaten{opacity:.35}
+.glow circle.body,.glow ellipse.body{filter:drop-shadow(0 0 6px rgba(255,183,3,.9))}
+.lbl{font-size:13px;font-weight:700;fill:#084e6f}
+.lbl.sig{fill:#b5121b}
+@media (prefers-reduced-motion:reduce){.actor{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff" opacity=".15"/><path d="M16 6v11M16 6l-6-5M16 6l6-5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="#fff"/></svg>
+      <div>
+        <h1>ImmunoLab · Immunitat humoral</h1>
+        <p class="sub">Laboratori interactiu de Biologia · 3r d'ESO i 1r de Batxillerat · Fundació Flors</p>
+      </div>
+    </div>
+    <div class="progress"><span id="progTxt">Progrés: 0 de 5 capítols visitats</span><div class="bar"><i id="progBar"></i></div></div>
+    <nav role="tablist" aria-label="Capítols">
+      <button role="tab" data-ch="c1" aria-selected="true"><span class="n">1</span>Tres línies de defensa</button>
+      <button role="tab" data-ch="c2"><span class="n">2</span>Com funciona</button>
+      <button role="tab" data-ch="c3"><span class="n">3</span>Resposta secundària i vacunes</button>
+      <button role="tab" data-ch="c4"><span class="n">4</span>Al·lèrgia i altres trastorns</button>
+      <button role="tab" data-ch="c5"><span class="n">5</span>Prova a classe</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== CAPÍTOL 1 ===================== -->
+<section class="ch on" id="c1" role="tabpanel">
+  <div class="intro">
+    <h2>1 · Les tres línies de defensa del cos</h2>
+    <p>Perquè un patogen (un bacteri, un virus, un fong…) cause una malaltia, primer ha de travessar <b>tres línies de defensa</b>.</p>
+    <ul>
+      <li><b>Primera línia:</b> la pell i les mucoses, amb les seues secrecions (suor, moc, llàgrimes, àcid de l'estómac).</li>
+      <li><b>Segona línia:</b> substàncies bactericides dels líquids corporals, com el <b>lisozim</b>, i els <b>fagòcits</b>, cèl·lules que engolixen els microbis.</li>
+    </ul>
+    <p>Amb estes dues línies naixem i actuen contra qualsevol patogen, sense distingir-lo: per això formen la <b>immunitat inespecífica</b> (o innata).</p>
+    <ul>
+      <li><b>Tercera línia:</b> els òrgans immunitaris (ganglis limfàtics, melsa, timus…) i les cèl·lules immunitàries, sobretot els <b>limfòcits</b>. Actua només contra un patogen concret, per això s'anomena <b>immunitat específica</b> (o adaptativa), i tarda uns dies a posar-se en marxa.</li>
+    </ul>
+    <div class="task"><b>Què has de fer:</b> tria una via d'entrada del patogen, desactiva alguna línia de defensa i observa què fa el patogen durant 14 dies. Després torna a activar-la i compara.</div>
+  </div>
+  <div class="lab">
+    <div class="panel">
+      <div class="scene"><canvas id="c1canvas" width="640" height="400" aria-label="Simulació de l'entrada d'un patogen a través de les tres línies de defensa"></canvas></div>
+      <div class="legend"><span><i style="background:#e4572e"></i>Patogen</span><span><i style="background:#3aa17e"></i>Fagòcit (2a línia)</span><span><i style="background:#6a4c93"></i>Anticossos i limfòcits (3a línia)</span></div>
+      <div class="controls">
+        <button class="btn pri" id="c1start">▶ Iniciar la simulació</button>
+        <button class="btn" id="c1reset">↺ Reiniciar</button>
+      </div>
+      <div class="msg" id="c1msg">Prem «Iniciar la simulació».</div>
+      <div class="stats">
+        <div class="stat"><b id="s1">0</b><span>aturats per la 1a línia</span></div>
+        <div class="stat"><b id="s2">0</b><span>eliminats per la 2a línia</span></div>
+        <div class="stat"><b id="s3">0</b><span>eliminats per la 3a línia</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Via d'entrada</h3>
+      <div class="opt" id="c1route">
+        <label><input type="radio" name="route" value="pell"> Pell intacta (contacte)</label>
+        <label><input type="radio" name="route" value="ferida" checked> Ferida a la pell</label>
+        <label><input type="radio" name="route" value="resp"> Vies respiratòries (aire)</label>
+        <label><input type="radio" name="route" value="dig"> Tub digestiu (aliments)</label>
+      </div>
+      <h3 style="margin-top:16px">Línies de defensa actives</h3>
+      <label class="sw"><span>1a línia · pell i mucoses</span><input type="checkbox" id="l1" checked></label>
+      <label class="sw"><span>2a línia · lisozim i fagòcits</span><input type="checkbox" id="l2" checked></label>
+      <label class="sw"><span>3a línia · limfòcits (específica)</span><input type="checkbox" id="l3" checked></label>
+      <p style="font-size:.88rem;color:var(--muted);margin:8px 0 0">Pista: la tercera línia tarda uns 4 dies a actuar. Fixa't en què passa mentrestant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAPÍTOL 2 ===================== -->
+<section class="ch" id="c2" role="tabpanel">
+  <div class="intro">
+    <h2>2 · Com funciona la immunitat humoral</h2>
+    <p>Quan un patogen arriba als líquids corporals (sang, limfa), un <b>limfòcit B</b> necessita <b>dos senyals</b> per a activar-se: primer, el patogen contacta directament amb ell; segon, un <b>limfòcit T col·laborador</b> (ja activat per una <b>cèl·lula presentadora d'antígens</b>: cèl·lula dendrítica, macròfag o limfòcit B) s'hi unix.</p>
+    <p>Amb l'ajuda de les <b>citocines</b>, el limfòcit B es dividix i es diferencia: la majoria es convertixen en <b>cèl·lules plasmàtiques</b>, que fabriquen i secreten <b>anticossos</b>; unes poques es convertixen en <b>cèl·lules B de memòria</b>. Els anticossos s'unixen al patogen i li impedixen multiplicar-se i adherir-se a les cèl·lules del cos; els complexos antigen-anticòs precipiten i altres cèl·lules immunitàries els engolixen i digerixen.</p>
+    <div class="task"><b>Què has de fer:</b> avança pas a pas amb els botons o prem «Reproducció automàtica». Després activa «Sense limfòcits T col·laboradors» o «Sense citocines» i mira en quin pas es trenca el procés.</div>
+  </div>
+  <div class="lab">
+    <div class="panel">
+      <svg class="scene" id="c2svg" viewBox="0 0 640 400" role="img" aria-labelledby="c2title"><title id="c2title">Esquema animat de l'activació d'un limfòcit B dins d'un gangli limfàtic</title>
+        <defs>
+          <symbol id="pat" viewBox="-14 -14 28 28"><circle r="12" fill="none" stroke="#e4572e" stroke-width="2" stroke-dasharray="2 4"/><circle r="8" fill="#e4572e"/><circle cx="-3" cy="-2" r="2" fill="#fff" opacity=".7"/></symbol>
+          <symbol id="ab" viewBox="-8 -8 16 16"><path d="M0 7V0M0 0l-5-6M0 0l5-6" stroke="#6a4c93" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+        </defs>
+        <ellipse cx="330" cy="210" rx="300" ry="170" fill="#eef5fb" stroke="#bcd3e5" stroke-width="2" stroke-dasharray="6 6"/>
+        <text x="60" y="52" class="lbl" fill="#7a8da0" style="fill:#7a8da0;font-weight:600">Gangli limfàtic</text>
+        <!-- macròfag -->
+        <g id="a-mac" class="actor" style="transform:translate(-80px,330px)"><path class="body" d="M-34 -4c-6-18 14-32 30-26 16-8 38 4 32 22 10 12 0 30-16 28-10 12-32 10-38-4-10-2-12-14-8-20z" fill="#cdeedd" stroke="#3aa17e" stroke-width="2"/><circle cx="-4" cy="-2" r="9" fill="#3aa17e" opacity=".7"/><text x="-32" y="38" class="lbl">Fagòcit</text></g>
+        <!-- complex precipitat -->
+        <g id="a-cpx" class="actor" style="transform:translate(140px,320px)"><circle r="26" fill="#e9dff3" stroke="#6a4c93" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+        <!-- patògens -->
+        <g id="a-pat1" class="actor" style="transform:translate(70px,190px)"><use href="#pat" width="28" height="28" x="-14" y="-14"/></g>
+        <g id="a-pat2" class="actor" style="transform:translate(70px,240px)"><use href="#pat" width="28" height="28" x="-14" y="-14"/></g>
+        <g id="a-pat3" class="actor" style="transform:translate(150px,335px)"><use href="#pat" width="28" height="28" x="-14" y="-14"/></g>
+        <!-- APC -->
+        <g id="a-apc" class="actor" style="transform:translate(220px,110px)"><path d="M-30 -30l-14-14M-36 0l-18 4M-26 28l-12 14M30 -30l14-12M34 6l18 2M26 30l10 14" stroke="#8e5ea2" stroke-width="3" stroke-linecap="round"/><circle class="body" r="32" fill="#e9dbf0" stroke="#8e5ea2" stroke-width="2.5"/><circle r="12" fill="#8e5ea2" opacity=".75"/><g id="a-frag" style="opacity:0;transition:opacity .6s"><rect x="24" y="-6" width="12" height="12" rx="3" fill="#e4572e"/></g><text x="-58" y="54" class="lbl">Cèl·lula presentadora</text></g>
+        <!-- T col·laborador -->
+        <g id="a-th" class="actor" style="transform:translate(430px,110px)"><circle class="body" r="26" fill="#fde6d2" stroke="#e8873a" stroke-width="2.5"/><circle r="12" fill="#e8873a" opacity=".8"/><text x="-18" y="6" font-size="12" font-weight="800" fill="#fff">Th</text><text x="-54" y="48" class="lbl">Limfòcit T col·laborador</text></g>
+        <!-- B -->
+        <g id="a-b" class="actor" style="transform:translate(430px,290px)"><circle class="body" r="28" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><circle r="13" fill="#2c7fb8" opacity=".8"/><text x="-6" y="6" font-size="13" font-weight="800" fill="#fff">B</text><text x="-34" y="50" class="lbl">Limfòcit B</text></g>
+        <!-- citocines -->
+        <g id="a-cyto" class="actor" style="transform:translate(430px,205px)"><g fill="#f2b705"><circle cx="-22" cy="20" r="4"/><circle cx="-6" cy="34" r="4"/><circle cx="14" cy="28" r="4"/><circle cx="24" cy="42" r="4"/><circle cx="-14" cy="46" r="4"/><circle cx="6" cy="50" r="4"/></g><text x="-30" y="12" class="lbl" style="fill:#9a6b00">Citocines</text></g>
+        <!-- plasmàtiques -->
+        <g id="a-pl1" class="actor" style="transform:translate(555px,250px)"><ellipse class="body" rx="26" ry="19" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><path d="M-18 -8h10M-18 0h8M-18 8h10M8 -8h10M10 0h8M8 8h10" stroke="#2c7fb8" stroke-width="1.5"/><circle r="8" fill="#2c7fb8" opacity=".8"/></g>
+        <g id="a-pl2" class="actor" style="transform:translate(585px,320px)"><ellipse class="body" rx="26" ry="19" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><path d="M-18 -8h10M-18 0h8M-18 8h10M8 -8h10M10 0h8M8 8h10" stroke="#2c7fb8" stroke-width="1.5"/><circle r="8" fill="#2c7fb8" opacity=".8"/><text x="-56" y="40" class="lbl">Cèl·lules plasmàtiques</text></g>
+        <g id="a-pl3" class="actor" style="transform:translate(515px,355px)"><ellipse class="body" rx="26" ry="19" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><path d="M-18 -8h10M-18 0h8M-18 8h10M8 -8h10M10 0h8M8 8h10" stroke="#2c7fb8" stroke-width="1.5"/><circle r="8" fill="#2c7fb8" opacity=".8"/></g>
+        <!-- memòria -->
+        <g id="a-mem" class="actor" style="transform:translate(575px,170px)"><circle class="body" r="22" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><circle r="11" fill="#2c7fb8" opacity=".8"/><text x="-6" y="5" font-size="12" font-weight="800" fill="#fff">M</text><text x="-36" y="-30" class="lbl">B de memòria</text></g>
+        <!-- anticossos -->
+        <g id="a-abs" class="actor" style="transform:translate(560px,300px)">
+          <use href="#ab" width="18" height="18" x="-40" y="-30"/><use href="#ab" width="18" height="18" x="-20" y="-50"/><use href="#ab" width="18" height="18" x="-10" y="-20"/><use href="#ab" width="18" height="18" x="10" y="-40"/><use href="#ab" width="18" height="18" x="-30" y="0"/><use href="#ab" width="18" height="18" x="5" y="5"/><use href="#ab" width="18" height="18" x="-45" y="20"/>
+        </g>
+        <!-- etiquetes -->
+        <text id="l-pres" class="actor lbl" x="255" y="58">Presentació de l'antigen</text>
+        <text id="l-s1" class="actor lbl sig" x="330" y="340">Senyal 1: contacte amb l'antigen</text>
+        <text id="l-s2" class="actor lbl sig" x="290" y="364">Senyal 2: unió amb el T col·laborador</text>
+        <text id="l-prol" class="actor lbl" x="470" y="130">Proliferació i diferenciació</text>
+        <text id="l-abs" class="actor lbl" style="fill:#6a4c93" x="470" y="395">Anticossos</text>
+        <text id="l-cpx" class="actor lbl" x="40" y="385">Precipitació i fagocitosi</text>
+      </svg>
+      <div class="controls">
+        <button class="btn" id="c2prev">◀ Anterior</button>
+        <button class="btn pri" id="c2next">Següent ▶</button>
+        <button class="btn t" id="c2auto">▶▶ Reproducció automàtica</button>
+        <button class="btn" id="c2reset">↺ Reiniciar</button>
+      </div>
+      <div class="stepbox"><div class="k" id="c2k">Pas 1 de 8</div><div id="c2txt"></div></div>
+      <div class="alert" id="c2alert"></div>
+    </div>
+    <div class="panel">
+      <h3>Experimenta</h3>
+      <label class="sw danger"><span>Sense limfòcits T col·laboradors</span><input type="checkbox" id="noTh"></label>
+      <label class="sw danger"><span>Sense citocines</span><input type="checkbox" id="noCyto"></label>
+      <p style="font-size:.9rem;color:var(--muted)">Activa una opció i torna a reproduir el procés des del principi.</p>
+      <h3 style="margin-top:14px">Vocabulari</h3>
+      <p style="font-size:.9rem;margin:4px 0"><b>Antigen:</b> molècula (normalment una proteïna) que el cos reconeix com a estranya i que provoca una resposta immunitària.</p>
+      <p style="font-size:.9rem;margin:4px 0"><b>Anticòs:</b> proteïna en forma de Y fabricada per les cèl·lules plasmàtiques que s'unix de manera específica a un antigen.</p>
+      <p style="font-size:.9rem;margin:4px 0"><b>Citocines:</b> molècules missatgeres que les cèl·lules immunitàries usen per a comunicar-se i estimular-se.</p>
+      <p style="font-size:.9rem;margin:4px 0"><b>Humoral:</b> ve d'<i>humor</i>, líquid corporal. Els anticossos circulen dissolts en la sang i la limfa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAPÍTOL 3 ===================== -->
+<section class="ch" id="c3" role="tabpanel">
+  <div class="intro">
+    <h2>3 · Resposta secundària i vacunes</h2>
+    <p>Les <b>cèl·lules B de memòria</b> poden viure anys o fins i tot dècades. Quan el mateix antigen torna a entrar, les cèl·lules de memòria proliferen i es diferencien ràpidament, i produïxen una gran quantitat de cèl·lules plasmàtiques i d'anticossos. La <b>resposta secundària</b> és més ràpida i més intensa que la primària, i sovint el patogen és eliminat abans que puga multiplicar-se i causar símptomes.</p>
+    <p>Una <b>vacuna</b> sol contindre el patogen inactivat o atenuat (o només una part d'ell). No causa la malaltia, però fa que el cos produïsca anticossos i cèl·lules de memòria. Algunes vacunes necessiten dos o tres dosis: aprofiten la resposta secundària per a reforçar la memòria.</p>
+    <div class="task"><b>Reptes:</b> (1) Infecta sense vacunar i observa la corba. (2) Reinicia, vacuna el dia 0, espera uns 40 dies i infecta: compara. (3) Posa dos dosis de vacuna separades 30 dies i després infecta. (4) Vacuna contra l'antigen A i infecta amb la variant A′: què passa i per què?</div>
+  </div>
+  <div class="lab">
+    <div class="panel">
+      <div class="scene"><canvas id="c3canvas" width="760" height="400" aria-label="Gràfica de la concentració d'anticossos i de la càrrega de patogen al llarg del temps"></canvas></div>
+      <div class="controls">
+        <button class="btn pri" id="c3play">▶ Iniciar el temps</button>
+        <button class="btn ok" id="c3vac">💉 Vacunar (antigen A)</button>
+        <button class="btn acc" id="c3inf">🦠 Infectar amb el patogen A</button>
+        <button class="btn t" id="c3var">🧬 Infectar amb la variant A′</button>
+        <select id="c3speed" class="btn" aria-label="Velocitat"><option value="1">Velocitat ×1</option><option value="2">Velocitat ×2</option><option value="4">Velocitat ×4</option></select>
+        <button class="btn" id="c3skip">⏩ Avançar 30 dies</button>
+        <button class="btn" id="c3reset">↺ Reiniciar</button>
+      </div>
+      <div class="msg" id="c3msg">Prem «Iniciar el temps» i després vacuna o infecta quan vulgues.</div>
+    </div>
+    <div class="panel">
+      <h3>Estat del pacient</h3>
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="stat"><b id="c3day">0</b><span>dies</span></div>
+        <div class="stat"><b id="c3mem">0</b><span>exposicions amb memòria (A)</span></div>
+        <div class="stat"><b id="c3abA">0,0</b><span>anticossos anti-A</span></div>
+        <div class="stat"><b id="c3abV">0,0</b><span>anticossos anti-A′</span></div>
+      </div>
+      <div class="msg" id="c3status" style="margin-top:10px">Sense infecció.</div>
+      <h3 style="margin-top:14px">Registre d'esdeveniments</h3>
+      <ul id="c3log" style="margin:0;padding-left:18px;font-size:.9rem;max-height:220px;overflow:auto"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAPÍTOL 4 ===================== -->
+<section class="ch" id="c4" role="tabpanel">
+  <div class="intro">
+    <h2>4 · Trastorns del sistema immunitari: l'al·lèrgia</h2>
+    <p>Un sistema immunitari que reacciona massa o massa poc també pot causar malalties. Una <b>reacció al·lèrgica</b> és una resposta exagerada davant d'una substància normalment inofensiva, l'<b>al·lergen</b> (pol·len, àcars, pèl d'animals, alguns aliments o medicaments…).</p>
+    <p>La primera vegada que l'al·lergen entra, el cos fabrica uns anticossos especials (IgE) que es fixen a la superfície dels <b>mastòcits</b>: és la <b>sensibilització</b>, i no dona símptomes. Quan l'al·lergen torna a entrar, s'unix a eixos anticossos i els mastòcits alliberen <b>histamina</b>, que dilata els capil·lars i els fa més permeables: apareixen la inflamació, la picor, els esternuts, el llagrimeig… En els casos més greus, el xoc anafilàctic.</p>
+    <div class="task"><b>Què has de fer:</b> simula el primer contacte amb l'al·lergen, després el segon, i prova què passa si la persona ha pres un antihistamínic.</div>
+  </div>
+  <div class="lab">
+    <div class="panel">
+      <svg class="scene" id="c4svg" viewBox="0 0 640 360" role="img" aria-label="Esquema d'un mastòcit, els anticossos IgE, l'al·lergen i un capil·lar">
+        <defs><symbol id="pol" viewBox="-10 -10 20 20"><circle r="6" fill="#f2b705"/><g stroke="#c98f00" stroke-width="1.6"><path d="M0-9v3M0 6v3M-9 0h3M6 0h3M-6-6l2 2M4 4l2 2M6-6l-2 2M-4 4l-2 2"/></g></symbol></defs>
+        <text x="20" y="30" class="lbl" style="fill:#7a8da0;font-weight:600">Teixit (p. ex. mucosa nasal)</text>
+        <!-- mastòcit -->
+        <g transform="translate(200,150)">
+          <circle r="70" fill="#fbe3cf" stroke="#b5651d" stroke-width="3"/>
+          <circle r="22" cx="-14" cy="-6" fill="#b5651d" opacity=".55"/>
+          <g id="c4gran" fill="#d8782b"><circle cx="30" cy="-30" r="6"/><circle cx="42" cy="-6" r="6"/><circle cx="36" cy="22" r="6"/><circle cx="12" cy="40" r="6"/><circle cx="-18" cy="42" r="6"/><circle cx="-42" cy="22" r="6"/><circle cx="-46" cy="-14" r="6"/><circle cx="-30" cy="-42" r="6"/><circle cx="2" cy="-48" r="6"/><circle cx="20" cy="10" r="6"/></g>
+          <text x="-30" y="98" class="lbl">Mastòcit</text>
+          <!-- IgE fixades -->
+          <g id="c4ige" style="opacity:0;transition:opacity .8s">
+            <use href="#ab" width="26" height="26" x="55" y="-72" transform="rotate(-60)"/>
+            <use href="#ab" width="26" height="26" x="60" y="-30" transform="rotate(-20)"/>
+            <use href="#ab" width="26" height="26" x="62" y="10" transform="rotate(20)"/>
+            <use href="#ab" width="26" height="26" x="50" y="48" transform="rotate(55)"/>
+            <use href="#ab" width="26" height="26" x="-20" y="-90" transform="rotate(-100)"/>
+          </g>
+          <!-- al·lèrgens units -->
+          <g id="c4bound" style="opacity:0;transition:opacity .8s">
+            <use href="#pol" width="22" height="22" x="78" y="-56" /><use href="#pol" width="22" height="22" x="84" y="-10"/><use href="#pol" width="22" height="22" x="72" y="36"/>
+          </g>
+          <!-- histamina -->
+          <g id="c4hist" style="opacity:0;transition:opacity .8s" fill="#c0392b"><circle cx="90" cy="60" r="4"/><circle cx="110" cy="80" r="4"/><circle cx="130" cy="70" r="4"/><circle cx="120" cy="105" r="4"/><circle cx="150" cy="95" r="4"/><circle cx="100" cy="120" r="4"/><circle cx="170" cy="120" r="4"/><circle cx="145" cy="130" r="4"/><text x="95" y="48" class="lbl" style="fill:#c0392b">Histamina</text></g>
+        </g>
+        <!-- al·lèrgens lliures (entrada) -->
+        <g id="c4free" style="opacity:0;transition:opacity .8s"><use href="#pol" width="22" height="22" x="60" y="60"/><use href="#pol" width="22" height="22" x="90" y="100"/><use href="#pol" width="22" height="22" x="50" y="140"/><text x="40" y="52" class="lbl" style="fill:#9a6b00">Al·lergen (pol·len)</text></g>
+        <!-- limfòcit B produint IgE (1r contacte) -->
+        <g id="c4bcell" style="opacity:0;transition:opacity .8s" transform="translate(470,90)"><circle r="26" fill="#d4e7f7" stroke="#2c7fb8" stroke-width="2.5"/><circle r="12" fill="#2c7fb8" opacity=".8"/><text x="-6" y="5" font-size="12" font-weight="800" fill="#fff">B</text><text x="-60" y="-36" class="lbl">Es fabriquen anticossos IgE</text><g><use href="#ab" width="20" height="20" x="-70" y="-10"/><use href="#ab" width="20" height="20" x="-95" y="5"/><use href="#ab" width="20" height="20" x="-120" y="-15"/></g></g>
+        <!-- capil·lar -->
+        <g transform="translate(360,250)">
+          <text x="0" y="-22" class="lbl">Capil·lar sanguini</text>
+          <rect id="c4cap" x="0" y="0" width="260" height="34" rx="17" fill="#f4b9b9" stroke="#c0392b" stroke-width="2" style="transition:all .9s"/>
+          <g id="c4leak" style="opacity:0;transition:opacity .8s" fill="#f08a8a"><circle cx="60" cy="56" r="5"/><circle cx="120" cy="62" r="5"/><circle cx="190" cy="56" r="5"/><circle cx="90" cy="-10" r="5"/><circle cx="170" cy="-12" r="5"/><text x="60" y="84" class="lbl" style="fill:#c0392b">Ix líquid: inflamació</text></g>
+        </g>
+      </svg>
+      <div class="controls">
+        <button class="btn pri" id="c4s1">1r contacte amb l'al·lergen</button>
+        <button class="btn acc" id="c4s2" disabled>2n contacte amb l'al·lergen</button>
+        <button class="btn" id="c4reset">↺ Reiniciar</button>
+      </div>
+      <div class="msg" id="c4msg">La persona encara no ha estat en contacte amb l'al·lergen.</div>
+    </div>
+    <div class="panel">
+      <h3>Tractament</h3>
+      <label class="sw"><span>Ha pres un antihistamínic</span><input type="checkbox" id="c4anti"></label>
+      <h3 style="margin-top:14px">Símptomes</h3>
+      <div class="meter" aria-hidden="true"><i id="c4meter"></i></div>
+      <ul class="sym" id="c4sym"><li>esternuts</li><li>picor</li><li>llagrimeig</li><li>mocs</li><li>inflamació</li><li>dificultat per a respirar</li></ul>
+      <p style="font-size:.88rem;color:var(--muted);margin-top:10px">Els antihistamínics bloquegen els receptors de la histamina: la histamina s'allibera igualment, però no fa efecte. L'adrenalina s'usa en el xoc anafilàctic.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Malalties autoimmunitàries</h3><p>El sistema immunitari ataca components del propi cos com si foren estranys. Exemples: l'<b>artritis reumatoide</b> (articulacions), el <b>lupus eritematós sistèmic</b> (pell, ronyons, articulacions…), la <b>diabetis de tipus 1</b> (cèl·lules del pàncrees) o la <b>febre reumàtica</b>, que pot afectar el cor.</p></div>
+    <div class="card"><h3>Immunodeficiències</h3><p>El sistema immunitari no funciona prou. Poden ser <b>congènites</b> (de naixement) o <b>adquirides</b>. La més coneguda és la <b>sida</b>, causada pel <b>VIH</b>, un virus que destruïx els limfòcits T col·laboradors. Sense ells, els limfòcits B no reben el segon senyal: torna al capítol 2 i activa «Sense limfòcits T col·laboradors» per a comprovar-ho.</p></div>
+    <div class="card"><h3>Rebuig de trasplantaments</h3><p>Les cèl·lules d'un òrgan trasplantat tenen antígens diferents dels del receptor, i el sistema immunitari les ataca. Per això es busquen donants compatibles i s'administren <b>immunosupressors</b>, que frenen la resposta immunitària… i augmenten el risc d'infeccions.</p></div>
+  </div>
+</section>
+
+<!-- ===================== CAPÍTOL 5 ===================== -->
+<section class="ch" id="c5" role="tabpanel">
+  <div class="intro">
+    <h2>5 · Prova a classe</h2>
+    <p>Deu preguntes sobre el que has treballat als quatre capítols. Quan acabes, corregix la prova, escriu una reflexió breu i descarrega l'<b>informe en PDF</b> amb el teu codi de verificació per a adjuntar-lo a la tasca.</p>
+    <div class="task"><b>Com funciona:</b> escriu el teu nom i grup, respon totes les preguntes, completa la reflexió i prem «Corregir». Veuràs la nota i les explicacions de cada pregunta. L'informe arreplega la nota, les respostes i la reflexió.</div>
+  </div>
+  <div class="panel">
+    <div class="form">
+      <div class="field"><label for="nom">Nom i cognoms</label><input id="nom" autocomplete="name" placeholder="Nom Cognom Cognom"></div>
+      <div class="field"><label for="grup">Grup</label><input id="grup" list="grups" placeholder="p. ex. 3r ESO A"><datalist id="grups"><option value="3r ESO A"><option value="3r ESO B"><option value="3r ESO C"><option value="1r Batx A"><option value="1r Batx B"></datalist></div>
+    </div>
+  </div>
+  <div id="qs"></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Reflexió personal</h3>
+    <div class="form">
+      <div class="field"><label for="apres">Què has aprés amb este laboratori? (mínim 20 caràcters)</label><textarea id="apres" rows="3"></textarea></div>
+      <div class="field"><label for="costat">Què t'ha costat més d'entendre o què et queda per aclarir?</label><textarea id="costat" rows="3"></textarea></div>
+    </div>
+    <div class="controls">
+      <button class="btn pri" id="corregir">✔ Corregir i veure la nota</button>
+      <button class="btn ok" id="pdf" disabled>⬇ Descarregar l'informe en PDF</button>
+      <button class="btn" id="nova">Nova prova</button>
+    </div>
+    <div class="msg" id="c5msg" style="display:none"></div>
+  </div>
+  <div class="result" id="result">
+    <div style="color:var(--muted);font-size:.9rem">La teua nota</div>
+    <div class="score"><span id="nota">0</span><span style="font-size:1.4rem;color:var(--muted)"> / 10</span></div>
+    <div id="valor" style="margin-top:6px"></div>
+    <div style="margin-top:10px;font-size:.9rem;color:var(--muted)">Codi de verificació</div>
+    <div class="code" id="codi">—</div>
+    <div style="font-size:.86rem;color:var(--muted)">Este codi es calcula a partir del nom, el grup, la data, la nota i les respostes. Apareix en l'informe PDF.</div>
+  </div>
+  <details>
+    <summary>Per al professorat: verificar un codi</summary>
+    <p style="font-size:.92rem">Introduïx les dades tal com apareixen en l'informe de l'alumne o alumna. Si el codi calculat coincidix amb el de l'informe, les dades no s'han modificat.</p>
+    <div class="form">
+      <div class="field"><label for="vnom">Nom i cognoms</label><input id="vnom"></div>
+      <div class="field"><label for="vgrup">Grup</label><input id="vgrup"></div>
+      <div class="field"><label for="vdata">Data i hora (dd/mm/aaaa hh:mm)</label><input id="vdata" placeholder="17/12/2026 10:35"></div>
+      <div class="field"><label for="vnota">Nota (0-10)</label><input id="vnota" type="number" min="0" max="10"></div>
+      <div class="field"><label for="vresp">Respostes (10 lletres, p. ex. cabbcbbbcb)</label><input id="vresp" maxlength="10"></div>
+      <div class="field"><label for="vint">Intent núm.</label><input id="vint" type="number" min="1" value="1"></div>
+    </div>
+    <div class="controls"><button class="btn pri" id="verif">Calcular el codi</button><span id="vout" class="code" style="font-size:1.05rem">—</span></div>
+  </details>
+</section>
+
+</main>
+<footer>
+  ImmunoLab · Elaborat per Ernesto Boixader · Fundació Flors (Vila-real) · Continguts i codi originals ·
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener">Llicència CC BY-NC-SA 4.0</a><br>
+  El progrés i les respostes es guarden només en este navegador. L'informe PDF no s'envia enlloc: descarrega'l i adjunta'l a la tasca.
+</footer>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='immunolab-v1';
+const fmt1=n=>n.toFixed(1).replace('.',',');
+let S=load()||{chapter:'c1',visited:{},test:{nom:'',grup:'',answers:{},apres:'',costat:''},attempts:0,last:null};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- Navegació ---------- */
+function go(ch){
+  $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ch===ch));
+  $$('section.ch').forEach(s=>s.classList.toggle('on',s.id===ch));
+  S.chapter=ch; S.visited[ch]=true; save(); progress();
+  if(ch==='c3') C3.draw();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function progress(){
+  const n=Object.keys(S.visited).length;
+  $('#progTxt').textContent=`Progrés: ${n} de 5 capítols visitats`;
+  $('#progBar').style.width=(n/5*100)+'%';
+  $$('nav button').forEach(b=>b.classList.toggle('done',!!S.visited[b.dataset.ch]));
+}
+$$('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.ch)));
+
+/* ================= CAPÍTOL 1 ================= */
+const C1=(()=>{
+  const cv=$('#c1canvas'),ctx=cv.getContext('2d');
+  const W=640,H=400,BY=110,BH=26,SPEED=1.4;
+  const ROUTES={pell:{n:30,block:.97,nom:'la pell intacta'},ferida:{n:30,block:.15,nom:'una ferida a la pell'},resp:{n:30,block:.70,nom:'les vies respiratòries'},dig:{n:30,block:.85,nom:'el tub digestiu'}};
+  let route='ferida',L={l1:true,l2:true,l3:true};
+  let P=[],t=0,running=false,last=0,killed={l1:0,l2:0,l3:0},maxLoad=0,cleared=null,spawned=0,raf=0;
+  const rnd=Math.random;
+  const msg=(h,c='')=>{const m=$('#c1msg');m.innerHTML=h;m.className='msg '+c;};
+  function reset(){cancelAnimationFrame(raf);P=[];t=0;killed={l1:0,l2:0,l3:0};maxLoad=0;cleared=null;spawned=0;running=false;stats();draw(0);msg('Prem «Iniciar la simulació».');$('#c1start').disabled=false;}
+  function start(){reset();running=true;last=performance.now();$('#c1start').disabled=true;raf=requestAnimationFrame(loop);}
+  function spawn(){P.push({x:60+rnd()*520,y:14+rnd()*40,vy:45+rnd()*30,vx:(rnd()-.5)*20,s:'ext',a:1});spawned++;}
+  function stats(){$('#s1').textContent=killed.l1;$('#s2').textContent=killed.l2;$('#s3').textContent=killed.l3;}
+  function loop(now){
+    if(!running)return;
+    let rest=Math.min(2,(now-last)/1000)*SPEED; last=now;
+    let load=0;
+    while(rest>0&&running){const dt=Math.min(.05,rest);rest-=dt;load=step(dt);if(t>=14||(cleared!==null&&t>cleared+1)){running=false;}}
+    stats(); draw(load);
+    if(!running){finish(load);return;}
+    raf=requestAnimationFrame(loop);
+  }
+  function step(dt){
+    t+=dt;
+    const R=ROUTES[route];
+    const want=Math.min(R.n,Math.floor(t/1.5*R.n)+1);
+    while(spawned<want)spawn();
+    let load=P.filter(p=>p.s==='in').length; maxLoad=Math.max(maxLoad,load);
+    const born=[];
+    for(const p of P){
+      if(p.s==='dead'){p.a-=dt*2.5;continue;}
+      p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.x<20||p.x>W-20)p.vx*=-1;
+      if(p.s==='ext'&&p.y>=BY){
+        if(L.l1&&rnd()<R.block){p.s='dead';p.y=BY-4;killed.l1++;}
+        else{p.s='in';p.y=BY+BH+6;p.vy=20+rnd()*25;p.vx=(rnd()-.5)*50;}
+      }
+      if(p.s==='in'){
+        if(p.y>H-16)p.vy=-Math.abs(p.vy); if(p.y<BY+BH+6)p.vy=Math.abs(p.vy);
+        if(load+born.length<350&&rnd()<1-Math.exp(-.45*dt))born.push({x:p.x+(rnd()-.5)*14,y:p.y+(rnd()-.5)*14,vx:(rnd()-.5)*50,vy:(rnd()-.5)*50,s:'in',a:1});
+        if(L.l2&&rnd()<1-Math.exp(-.55*dt)){p.s='dead';killed.l2++;continue;}
+        if(L.l3&&t>4){const r=Math.min(1,(t-4)/4)*1.7;if(rnd()<1-Math.exp(-r*dt)){p.s='dead';killed.l3++;continue;}}
+      }
+    }
+    P=P.concat(born).filter(p=>p.a>0);
+    load=P.filter(p=>p.s==='in').length; maxLoad=Math.max(maxLoad,load);
+    if(cleared===null&&spawned>=R.n&&t>2&&load===0&&!P.some(p=>p.s==='ext'))cleared=t;
+    return load;
+  }
+  function finish(load){
+    const R=ROUTES[route]; $('#c1start').disabled=false;
+    const off=['l1','l2','l3'].filter(k=>!L[k]).map(k=>({l1:'1a',l2:'2a',l3:'3a'})[k]);
+    const offTxt=off.length?` (línia ${off.join(' i ')} desactivada)`:'';
+    if(load>0){
+      let why=!L.l3?'Sense la tercera línia, el cos no pot eliminar de manera específica el patogen: és el que passa en una immunodeficiència greu.':!L.l2?'Sense la segona línia, el patogen s\'ha multiplicat tant abans del dia 4 que la resposta específica no ha pogut amb ell.':'El patogen ha entrat en massa quantitat i s\'ha multiplicat més ràpid del que el cos l\'eliminava.';
+      msg(`<b>Infecció no controlada${offTxt}.</b> El dia 14 encara queden ${load} patògens multiplicant-se. ${why}`,'bad');
+    }else if(maxLoad<=10){
+      msg(`<b>Infecció aturada quasi sense símptomes${offTxt}.</b> El patogen ha entrat per ${R.nom} i ha sigut eliminat cap al dia ${fmt1(cleared||t)}. Màxim de patògens dins del cos: ${maxLoad}.`,'ok');
+    }else{
+      msg(`<b>Infecció amb símptomes${offTxt}.</b> El patogen s'ha arribat a multiplicar fins a ${maxLoad} unitats, i ha sigut eliminat cap al dia ${fmt1(cleared||t)}, quan la resposta específica ja estava en marxa. Els símptomes (febre, inflamació…) apareixen mentre el cos lluita.`,'warn');
+    }
+  }
+  function draw(load){
+    ctx.clearRect(0,0,W,H);
+    // exterior
+    ctx.fillStyle='#eef3f7';ctx.fillRect(0,0,W,BY);
+    ctx.fillStyle='#6b7c8d';ctx.font='600 13px system-ui';ctx.fillText('EXTERIOR',14,24);
+    // barrera
+    ctx.fillStyle=L.l1?'#f3c9a6':'#f7e3d3';ctx.fillRect(0,BY,W,BH);
+    if(!L.l1){ctx.strokeStyle='#c77d00';ctx.setLineDash([8,8]);ctx.lineWidth=2;ctx.strokeRect(1,BY+1,W-2,BH-2);ctx.setLineDash([]);}
+    ctx.fillStyle='#7a4a1c';ctx.font='700 12px system-ui';ctx.fillText('1a LÍNIA · pell i mucoses'+(L.l1?'':' (desactivada)'),14,BY+17);
+    // interior
+    ctx.fillStyle='#fff6f6';ctx.fillRect(0,BY+BH,W,H-BY-BH);
+    ctx.fillStyle='#8a5a5a';ctx.font='600 12px system-ui';ctx.fillText('INTERIOR DEL COS · sang, limfa i teixits',14,BY+BH+18);
+    // fagòcits
+    if(L.l2){ctx.globalAlpha=.85;for(let i=0;i<7;i++){const x=70+i*85+Math.sin(t*2+i)*8,y=250+Math.cos(t*1.6+i*1.3)*40;blob(x,y,'#cdeedd','#3aa17e');}ctx.globalAlpha=1;}
+    // 3a línia
+    if(L.l3){const a=Math.max(0,Math.min(1,(t-4)/3));if(a>0){ctx.globalAlpha=a;for(let i=0;i<22;i++){const x=40+(i*73)%600+Math.sin(t*3+i)*6,y=BY+BH+40+((i*131)%200)+Math.cos(t*2.3+i)*6;yAb(x,y);}ctx.fillStyle='#6a4c93';ctx.font='700 12px system-ui';ctx.fillText('3a LÍNIA · resposta específica activa',W-250,H-14);ctx.globalAlpha=1;}}
+    // patògens
+    for(const p of P){ctx.globalAlpha=Math.max(0,p.a);ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fillStyle=p.s==='dead'?'#9aa5b1':'#e4572e';ctx.fill();if(p.s!=='dead'){ctx.strokeStyle='#e4572e';ctx.setLineDash([1.5,2.5]);ctx.beginPath();ctx.arc(p.x,p.y,8,0,7);ctx.stroke();ctx.setLineDash([]);}}
+    ctx.globalAlpha=1;
+    // HUD
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(W-170,8,160,56);ctx.strokeStyle='#d9e2ea';ctx.strokeRect(W-170,8,160,56);
+    ctx.fillStyle='#084e6f';ctx.font='700 15px system-ui';ctx.fillText('Dia '+Math.min(14,t).toFixed(1).replace('.',','),W-158,30);
+    ctx.font='600 13px system-ui';ctx.fillStyle=load>40?'#c0392b':'#1d2a36';ctx.fillText('Patògens dins: '+load,W-158,52);
+  }
+  function blob(x,y,f,s){ctx.beginPath();ctx.ellipse(x,y,16,13,0,0,7);ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=s;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x-3,y-1,5,0,7);ctx.fillStyle=s;ctx.fill();}
+  function yAb(x,y){ctx.strokeStyle='#6a4c93';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y+6);ctx.lineTo(x,y);ctx.lineTo(x-4,y-5);ctx.moveTo(x,y);ctx.lineTo(x+4,y-5);ctx.stroke();}
+  $('#c1start').onclick=start;$('#c1reset').onclick=reset;
+  $$('#c1route input').forEach(r=>r.onchange=()=>{route=r.value;if(!running)reset();});
+  ['l1','l2','l3'].forEach(k=>$('#'+k).onchange=e=>{L[k]=e.target.checked;if(!running)draw(0);});
+  draw(0);
+  return{reset};
+})();
+
+/* ================= CAPÍTOL 2 ================= */
+const C2=(()=>{
+  const HOME={pat1:[70,190],pat2:[70,240],pat3:[150,335],apc:[220,110],th:[430,110],b:[430,290],cyto:[430,205],pl1:[555,250],pl2:[585,320],pl3:[515,355],mem:[575,170],abs:[560,300],mac:[-80,330],cpx:[140,320]};
+  const STEPS=[
+    {txt:"Un patogen entra en els líquids corporals (sang o limfa) i arriba a un gangli limfàtic. A la seua superfície porta molècules que el cos reconeix com a estranyes: els <b>antígens</b>.",show:['pat1','pat2','apc','th','b']},
+    {txt:"Una <b>cèl·lula presentadora d'antígens</b> (una cèl·lula dendrítica, un macròfag o un limfòcit B) engolix el patogen, el trosseja i mostra els seus antígens a la superfície.",show:['pat1','pat2','apc','th','b'],pos:{pat1:[214,104]},eaten:['pat1'],frag:true},
+    {txt:"La cèl·lula presentadora <b>presenta l'antigen</b> a un <b>limfòcit T col·laborador</b> que té receptors complementaris. El limfòcit T s'activa.",show:['pat1','pat2','apc','th','b','l-pres'],pos:{pat1:[214,104],th:[300,110]},eaten:['pat1'],frag:true,glow:['th'],stopIf:'noTh'},
+    {txt:"<b>Senyal 1:</b> un altre exemplar del patogen contacta directament amb un <b>limfòcit B</b> que té receptors complementaris al seu antigen.",show:['pat1','pat2','apc','th','b','l-s1'],pos:{pat1:[214,104],th:[300,110],pat2:[388,292]},eaten:['pat1'],frag:true,glow:['th']},
+    {txt:"<b>Senyal 2:</b> el limfòcit T col·laborador activat s'unix al limfòcit B. Amb els dos senyals, el limfòcit B queda <b>activat</b>.",show:['pat1','pat2','apc','th','b','l-s2'],pos:{pat1:[214,104],th:[430,218],pat2:[388,292]},eaten:['pat1'],frag:true,glow:['th','b']},
+    {txt:"El limfòcit T col·laborador allibera <b>citocines</b>, unes molècules missatgeres que estimulen el limfòcit B a dividir-se moltes vegades (<b>proliferació</b>) i a canviar de forma i funció (<b>diferenciació</b>).",show:['pat1','pat2','apc','th','b','cyto'],pos:{pat1:[214,104],th:[430,218],pat2:[388,292]},eaten:['pat1'],frag:true,glow:['th','b'],stopIf:'noCyto'},
+    {txt:"La majoria de les cèl·lules filles es convertixen en <b>cèl·lules plasmàtiques</b>, que fabriquen i secreten grans quantitats d'<b>anticossos</b>. Unes poques es convertixen en <b>cèl·lules B de memòria</b>, que viuran molt de temps.",show:['pat1','pat2','apc','th','b','cyto','pl1','pl2','pl3','mem','abs','l-prol','l-abs'],pos:{pat1:[214,104],th:[430,218],pat2:[388,292]},eaten:['pat1'],frag:true,glow:['b']},
+    {txt:"Els anticossos s'unixen als patògens: els <b>impedixen multiplicar-se</b> i adherir-se a les cèl·lules del cos. Els complexos antigen-anticòs <b>precipiten</b> i un <b>fagòcit</b> els engolix i els digerix. Infecció resolta.",show:['pat1','pat2','pat3','apc','th','b','pl1','pl2','pl3','mem','abs','cpx','mac','l-cpx'],pos:{pat1:[214,104],th:[430,218],pat2:[132,310],abs:[140,318],mac:[150,330]},eaten:['pat1','pat2','pat3'],frag:true}
+  ];
+  let i=0,timer=null,halted=false;
+  const el=k=>document.getElementById(k.startsWith('l-')?k:'a-'+k);
+  function render(){
+    const st=STEPS[i];
+    Object.keys(HOME).forEach(k=>{const e=el(k);const p=(st.pos&&st.pos[k])||HOME[k];e.style.transform=`translate(${p[0]}px,${p[1]}px)`;e.classList.toggle('show',st.show.includes(k));e.classList.toggle('eaten',!!(st.eaten&&st.eaten.includes(k)));e.classList.toggle('glow',!!(st.glow&&st.glow.includes(k)));});
+    ['l-pres','l-s1','l-s2','l-prol','l-abs','l-cpx'].forEach(k=>el(k).classList.toggle('show',st.show.includes(k)));
+    $('#a-frag').style.opacity=st.frag?1:0;
+    $('#c2k').textContent=`Pas ${i+1} de ${STEPS.length}`;
+    $('#c2txt').innerHTML=st.txt;
+    // bloquejos
+    const al=$('#c2alert'); halted=false;
+    if(st.stopIf==='noTh'&&$('#noTh').checked){halted=true;al.innerHTML="<b>El procés s'atura ací.</b> No hi ha limfòcits T col·laboradors (és el que passa en la sida, perquè el VIH els destruïx). El limfòcit B podrà rebre el senyal 1, però mai el senyal 2: no s'activarà i no es produiran anticossos. Desactiva l'opció o reinicia.";}
+    else if(st.stopIf==='noCyto'&&$('#noCyto').checked){halted=true;al.innerHTML="<b>El procés quasi s'atura ací.</b> Sense citocines, el limfòcit B activat a penes prolifera i es diferencia: es formen poquíssimes cèl·lules plasmàtiques i la quantitat d'anticossos és insuficient per a controlar la infecció. Desactiva l'opció o reinicia.";}
+    al.classList.toggle('on',halted);
+    $('#c2prev').disabled=i===0; $('#c2next').disabled=i===STEPS.length-1||halted;
+    if(halted)stopAuto();
+  }
+  function next(){if(i<STEPS.length-1&&!halted){i++;render();}}
+  function prev(){if(i>0){i--;render();}}
+  function reset(){i=0;stopAuto();render();}
+  function stopAuto(){if(timer){clearInterval(timer);timer=null;$('#c2auto').textContent='▶▶ Reproducció automàtica';}}
+  function auto(){if(timer){stopAuto();return;}if(i===STEPS.length-1||halted)i=0;render();$('#c2auto').textContent='⏸ Aturar';timer=setInterval(()=>{if(i>=STEPS.length-1||halted){stopAuto();return;}next();},3600);}
+  $('#c2next').onclick=next;$('#c2prev').onclick=prev;$('#c2reset').onclick=reset;$('#c2auto').onclick=auto;
+  $('#noTh').onchange=$('#noCyto').onchange=render;
+  render();
+  return{reset};
+})();
+
+/* ================= CAPÍTOL 3 ================= */
+const C3=(()=>{
+  const cv=$('#c3canvas'),ctx=cv.getContext('2d');const W=760,H=400,ML=52,MR=16,MT=34,MB=58;
+  let t=0,running=false,speed=1,E=[],hist=[],inf=null,last=0,raf=0,maxAb=1.5,sickShown=false;
+  const AG={A:{nom:'antigen A',col:'#2c7fb8'},V:{nom:'variant A′',col:'#e8873a'}};
+  const msg=(h,c='')=>{const m=$('#c3msg');m.innerHTML=h;m.className='msg '+c;};
+  const status=(h,c='')=>{const m=$('#c3status');m.innerHTML=h;m.className='msg '+c;};
+  function memCount(ag,now){return E.filter(e=>e.ag===ag&&e.t<=now-10).length;}
+  function ab(ag,now){let s=0;for(const e of E){if(e.ag!==ag)continue;const d=now-e.t;if(d<=e.k.lag)continue;const u=d-e.k.lag;s+=u<e.k.rise?e.k.peak*Math.pow(u/e.k.rise,2):e.k.peak*Math.exp(-(u-e.k.rise)/e.k.tau);}return s;}
+  function expose(ag,type){
+    const n=memCount(ag,t);
+    const k=n===0?{lag:5,rise:9,peak:1,tau:25}:{lag:1.5,rise:4.5,peak:5+2*Math.min(n-1,3),tau:70};
+    E.push({ag,t,type,k,n});
+    const li=document.createElement('li');
+    const what=type==='vac'?'💉 Vacuna (antigen A)':ag==='A'?'🦠 Infecció amb el patogen A':'🧬 Infecció amb la variant A′';
+    li.innerHTML=`<b>Dia ${Math.round(t)}:</b> ${what} → ${n===0?'<b>resposta primària</b> (no hi ha memòria)':'<b>resposta secundària</b> (ja hi havia memòria)'}`;
+    $('#c3log').prepend(li);
+    return n;
+  }
+  function vac(){if(!running)play();const n=expose('A','vac');msg(n===0?"Primera dosi: el cos tardarà uns dies a produir anticossos i cèl·lules de memòria. No hi ha malaltia perquè el patogen de la vacuna està inactivat o atenuat.":"Dosi de record: les cèl·lules de memòria responen de seguida i el nivell d'anticossos puja molt més que la primera vegada.",'ok');}
+  function infect(ag){
+    if(!running)play();
+    if(inf){msg("Ja hi ha una infecció en curs. Espera que es resolga.",'warn');return;}
+    const n=expose(ag,'inf');inf={ag,load:1,t0:t,max:1};sickShown=false;
+    msg(n===0?`Infecció amb ${AG[ag].nom} sense memòria prèvia: el patogen començarà a multiplicar-se abans que arriben els anticossos.`:`Infecció amb ${AG[ag].nom} amb memòria prèvia: observa si els anticossos arriben abans que el patogen es multiplique.`,n===0?'warn':'ok');
+  }
+  function play(){if(running){running=false;$('#c3play').textContent='▶ Continuar';cancelAnimationFrame(raf);return;}running=true;$('#c3play').textContent='⏸ Pausa';last=performance.now();raf=requestAnimationFrame(loop);}
+  function reset(){cancelAnimationFrame(raf);running=false;t=0;E=[];hist=[];inf=null;maxAb=1.5;$('#c3log').innerHTML='';$('#c3play').textContent='▶ Iniciar el temps';msg('Prem «Iniciar el temps» i després vacuna o infecta quan vulgues.');status('Sense infecció.');hud();draw();}
+  function loop(now){
+    if(!running)return;
+    const dt=Math.min(.5,(now-last)/1000)*4*speed; last=now;
+    advance(dt);
+    raf=requestAnimationFrame(loop);
+  }
+  function skip(){advance(30);msg(`Has avançat 30 dies: ara és el dia ${Math.floor(t)}.`);}
+  function advance(dt){
+    const steps=Math.ceil(dt/.1);const h=dt/steps;
+    for(let s=0;s<steps;s++){
+      t+=h;
+      if(inf){
+        const eff=ab(inf.ag,t)+0.15*ab(inf.ag==='A'?'V':'A',t);
+        const r=0.5-2.2*eff; inf.load*=Math.exp(r*h); inf.load=Math.min(inf.load,200); inf.max=Math.max(inf.max,inf.load);
+        if(inf.load>=20&&!sickShown){sickShown=true;status(`<b>Malaltia amb símptomes.</b> La càrrega de ${AG[inf.ag].nom} ha superat el llindar: el patogen s'ha multiplicat abans que els anticossos el controlaren.`,'bad');}
+        else if(!sickShown)status(`Infecció en curs amb ${AG[inf.ag].nom}. Càrrega: ${inf.load.toFixed(1).replace('.',',')}`,'warn');
+        if(inf.load<0.3){const dur=Math.round(t-inf.t0);status(inf.max>=20?`<b>Infecció resolta el dia ${Math.round(t)}</b> després de ${dur} dies amb malaltia. Ara hi ha memòria contra ${AG[inf.ag].nom}.`:`<b>Infecció eliminada el dia ${Math.round(t)}</b> en ${dur} dies, sense símptomes apreciables: la resposta ha sigut prou ràpida.`,inf.max>=20?'warn':'ok');inf=null;}
+      }
+      if(hist.length===0||t-hist[hist.length-1].t>=.25){const a=ab('A',t),v=ab('V',t);maxAb=Math.max(maxAb,a,v);hist.push({t,a,v,p:inf?inf.load:0});}
+    }
+    hud();draw();
+  }
+  function hud(){$('#c3day').textContent=Math.floor(t);$('#c3mem').textContent=memCount('A',t);$('#c3abA').textContent=fmt1(ab('A',t));$('#c3abV').textContent=fmt1(ab('V',t));}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const xmax=Math.max(120,t+10),ymax=maxAb*1.15;
+    const X=d=>ML+(d/xmax)*(W-ML-MR),Y=v=>H-MB-(v/ymax)*(H-MT-MB),YP=v=>H-MB-(v/200)*(H-MT-MB)*.9;
+    // graella
+    ctx.strokeStyle='#e4ebf1';ctx.lineWidth=1;
+    for(let d=0;d<=xmax;d+=xmax>240?60:xmax>120?30:20){ctx.beginPath();ctx.moveTo(X(d),MT);ctx.lineTo(X(d),H-MB);ctx.stroke();ctx.fillStyle='#6b7c8d';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(d,X(d),H-MB+16);}
+    ctx.textAlign='right';for(let v=0;v<=ymax;v+=ymax>8?2:1){ctx.beginPath();ctx.moveTo(ML,Y(v));ctx.lineTo(W-MR,Y(v));ctx.stroke();ctx.fillText(v,ML-6,Y(v)+4);}
+    ctx.textAlign='left';ctx.fillStyle='#084e6f';ctx.font='700 12px system-ui';ctx.fillText('Concentració d\'anticossos (unitats relatives)',ML,MT-14);
+    ctx.textAlign='center';ctx.fillStyle='#6b7c8d';ctx.font='600 12px system-ui';ctx.fillText('Temps (dies)',W/2,H-MB+31);ctx.textAlign='left';
+    // càrrega patogen (àrea)
+    ctx.beginPath();let started=false;
+    for(const h of hist){if(h.p>0){if(!started){ctx.moveTo(X(h.t),H-MB);started=true;}ctx.lineTo(X(h.t),YP(h.p));}else if(started){ctx.lineTo(X(h.t),H-MB);started=false;}}
+    if(started)ctx.lineTo(X(hist[hist.length-1].t),H-MB);
+    ctx.fillStyle='rgba(228,87,46,.22)';ctx.fill();
+    // llindar de símptomes
+    ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(192,57,43,.6)';ctx.beginPath();ctx.moveTo(ML,YP(20));ctx.lineTo(W-MR,YP(20));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#c0392b';ctx.font='11px system-ui';ctx.fillText('llindar de símptomes (patogen)',W-MR-170,YP(20)-4);
+    // corbes
+    const line=(key,col)=>{ctx.beginPath();hist.forEach((h,i)=>{i?ctx.lineTo(X(h.t),Y(h[key])):ctx.moveTo(X(h.t),Y(h[key]));});ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();};
+    line('a',AG.A.col);line('v',AG.V.col);
+    // esdeveniments
+    for(const e of E){const x=X(e.t);ctx.setLineDash([3,3]);ctx.strokeStyle='#9aa8b6';ctx.beginPath();ctx.moveTo(x,MT);ctx.lineTo(x,H-MB);ctx.stroke();ctx.setLineDash([]);ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText(e.type==='vac'?'💉':e.ag==='A'?'🦠':'🧬',x,MT+14);ctx.textAlign='left';}
+    // llegenda
+    ctx.font='600 12px system-ui';const lg=[[AG.A.col,'anticossos anti-A'],[AG.V.col,'anticossos anti-A′'],['rgba(228,87,46,.5)','càrrega de patogen']];let lx=ML+8;
+    lg.forEach(([c,n])=>{ctx.fillStyle=c;ctx.fillRect(lx,H-14,14,6);ctx.fillStyle='#1d2a36';ctx.fillText(n,lx+18,H-8);lx+=ctx.measureText(n).width+40;});
+    // cursor temps
+    ctx.strokeStyle='#084e6f';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(t),MT);ctx.lineTo(X(t),H-MB);ctx.stroke();
+  }
+  $('#c3play').onclick=play;$('#c3vac').onclick=vac;$('#c3inf').onclick=()=>infect('A');$('#c3var').onclick=()=>infect('V');$('#c3reset').onclick=reset;
+  $('#c3speed').onchange=e=>speed=+e.target.value;$('#c3skip').onclick=skip;
+  draw();
+  return{draw,reset,advance};
+})();
+
+/* ================= CAPÍTOL 4 ================= */
+const C4=(()=>{
+  let stage=0;
+  const SYM=['esternuts','picor','llagrimeig','mocs','inflamació','dificultat per a respirar'];
+  const msg=(h,c='')=>{const m=$('#c4msg');m.innerHTML=h;m.className='msg '+c;};
+  const op=(id,v)=>$('#'+id).style.opacity=v;
+  function render(){
+    const anti=$('#c4anti').checked;
+    op('c4free',stage>=1?1:0);op('c4bcell',stage===1?1:0);op('c4ige',stage>=1?1:0);op('c4bound',stage===2?1:0);op('c4hist',stage===2?1:0);op('c4leak',stage===2&&!anti?1:0);
+    const cap=$('#c4cap');const big=stage===2&&!anti;cap.setAttribute('y',big?-10:0);cap.setAttribute('height',big?54:34);cap.setAttribute('rx',big?27:17);cap.setAttribute('fill',big?'#ee8f8f':'#f4b9b9');
+    $('#c4gran').style.opacity=stage===2?.25:1;
+    const level=stage===2?(anti?2:6):0;
+    $$('#c4sym li').forEach((li,i)=>li.classList.toggle('on',i<level));
+    $('#c4meter').style.width=(level/6*100)+'%';
+    $('#c4s1').disabled=stage>=1;$('#c4s2').disabled=stage!==1;
+    if(stage===0)msg('La persona encara no ha estat en contacte amb l\'al·lergen.');
+    else if(stage===1)msg('<b>Sensibilització.</b> L\'al·lergen ha entrat per primera vegada. Els limfòcits B d\'esta persona han fabricat anticossos IgE, que s\'han fixat a la superfície dels mastòcits. <b>No hi ha símptomes</b>, però el cos ja està «preparat» per a reaccionar.','ok');
+    else msg(anti?'<b>Segon contacte amb antihistamínic.</b> L\'al·lergen s\'unix a les IgE, els mastòcits alliberen histamina… però el medicament bloqueja els seus receptors: els capil·lars quasi no es dilaten i els símptomes són lleus.':'<b>Reacció al·lèrgica.</b> L\'al·lergen s\'unix a les IgE fixades als mastòcits, que alliberen <b>histamina</b>. La histamina dilata els capil·lars i els fa més permeables: ix líquid als teixits i apareixen la inflamació, la picor, els esternuts i el llagrimeig.',anti?'warn':'bad');
+  }
+  $('#c4s1').onclick=()=>{stage=1;render();};$('#c4s2').onclick=()=>{stage=2;render();};$('#c4reset').onclick=()=>{stage=0;render();};$('#c4anti').onchange=render;
+  render();
+  return{};
+})();
+
+/* ================= CAPÍTOL 5 ================= */
+const Q=[
+ {q:"Quina d'estes defenses NO forma part de la immunitat inespecífica?",o:["La pell","El lisozim","Els limfòcits B","Els fagòcits"],ok:2,e:"Els limfòcits B formen part de la tercera línia, la immunitat específica. La pell, el lisozim i els fagòcits actuen contra qualsevol patogen."},
+ {q:"Per què diem que la tercera línia de defensa és «específica»?",o:["Perquè és la més ràpida","Perquè actua només contra un patogen concret","Perquè només actua a la pell","Perquè la tenim des que naixem"],ok:1,e:"Cada limfòcit reconeix un antigen concret. Per això la resposta és específica i tarda uns dies a posar-se en marxa."},
+ {q:"Quins dos senyals necessita un limfòcit B per a activar-se?",o:["Contacte amb un anticòs i una vacuna","Histamina i lisozim","Contacte directe amb el patogen i unió amb un limfòcit T col·laborador","Fagocitosi i precipitació"],ok:2,e:"Senyal 1: el patogen contacta amb el limfòcit B. Senyal 2: un limfòcit T col·laborador activat s'hi unix."},
+ {q:"Quina cèl·lula fabrica i secreta els anticossos?",o:["El limfòcit T col·laborador","El macròfag","El mastòcit","La cèl·lula plasmàtica"],ok:3,e:"Les cèl·lules plasmàtiques són limfòcits B diferenciats, especialitzats a produir anticossos en grans quantitats."},
+ {q:"Les citocines…",o:["són un tipus d'anticossos","estimulen la proliferació i la diferenciació dels limfòcits B","destruïxen directament el patogen","són els antígens del patogen"],ok:1,e:"Les citocines són molècules missatgeres. Les que allibera el limfòcit T col·laborador fan que el limfòcit B es dividisca i es diferencie."},
+ {q:"En comparació amb la resposta primària, la resposta secundària és…",o:["més ràpida i més intensa","més lenta i més dèbil","igual","més ràpida però més dèbil"],ok:0,e:"Gràcies a les cèl·lules de memòria, la segona vegada els anticossos apareixen abans i en molta més quantitat."},
+ {q:"Una vacuna conté normalment…",o:["anticossos contra el patogen","antibiòtics","el patogen inactivat o atenuat, o una part d'ell","histamina"],ok:2,e:"La vacuna no cura: prepara el cos. Conté el patogen (o part d'ell) sense capacitat de causar la malaltia, perquè es formen anticossos i memòria."},
+ {q:"Per què algunes vacunes necessiten dos o tres dosis?",o:["Perquè la primera dosi no té cap efecte","Perquè aprofiten la resposta secundària per a reforçar la memòria","Perquè el patogen muta cada setmana","Perquè els anticossos es gasten"],ok:1,e:"Cada dosi nova provoca una resposta secundària, més intensa, i augmenta la quantitat de cèl·lules de memòria."},
+ {q:"En una reacció al·lèrgica, quina substància alliberen els mastòcits?",o:["Lisozim","Insulina","Citocines","Histamina"],ok:3,e:"La histamina dilata els capil·lars i els fa més permeables: d'ací vénen la inflamació, la picor i els esternuts."},
+ {q:"El VIH destruïx els limfòcits T col·laboradors. Quina conseqüència té per a la immunitat humoral?",o:["Cap, perquè els limfòcits B treballen sols","Es produïxen massa anticossos","Els limfòcits B no reben el segon senyal i quasi no es produïxen anticossos","Només afecta la pell i les mucoses"],ok:2,e:"Sense limfòcits T col·laboradors falta el senyal 2 i les citocines: els limfòcits B no s'activen bé. Per això la sida deixa la persona indefensa."}
+];
+const LET='abcd';
+function buildQ(){
+  $('#qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><fieldset><legend>${i+1}. ${q.q}</legend><div class="opt">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" ${S.test.answers[i]==j?'checked':''}> ${LET[j]}) ${o}</label>`).join('')}</div></fieldset><div class="exp">${q.e}</div></div>`).join('');
+  $$('#qs input').forEach(r=>r.onchange=()=>{S.test.answers[r.name.slice(1)]=+r.value;save();});
+}
+buildQ();
+$('#nom').value=S.test.nom;$('#grup').value=S.test.grup;$('#apres').value=S.test.apres;$('#costat').value=S.test.costat;
+['nom','grup','apres','costat'].forEach(k=>$('#'+k).oninput=e=>{S.test[k]=e.target.value;save();});
+
+function fnv(str,seed){let h=seed>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+function norm(s){return (s||'').trim().replace(/\s+/g,' ').toLowerCase();}
+function makeCode(nom,grup,data,nota,resp,intent){
+  const base=[norm(nom),norm(grup),data.trim(),String(nota),resp.toLowerCase().trim(),String(intent)].join('|');
+  const a=fnv(base,0x811c9dc5).toString(16).padStart(8,'0').slice(0,4),b=fnv(base+'#flors',0x01000193).toString(16).padStart(8,'0').slice(0,4);
+  return ('IMM-'+a+'-'+b).toUpperCase();
+}
+function dataStr(d){const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+let last=null;
+$('#corregir').onclick=()=>{
+  const m=$('#c5msg');m.style.display='block';
+  const nom=$('#nom').value.trim(),grup=$('#grup').value.trim();
+  const missing=Q.map((_,i)=>i).filter(i=>S.test.answers[i]===undefined);
+  if(nom.length<3||grup.length<1){m.className='msg bad';m.textContent='Escriu el teu nom i el teu grup abans de corregir.';return;}
+  if(missing.length){m.className='msg bad';m.textContent='Et falten per respondre les preguntes: '+missing.map(i=>i+1).join(', ')+'.';document.getElementById('q'+missing[0]).scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if($('#apres').value.trim().length<20){m.className='msg bad';m.textContent='Completa la reflexió «Què has aprés» (mínim 20 caràcters).';return;}
+  let nota=0;const resp=Q.map((q,i)=>{const a=S.test.answers[i];const ok=a===q.ok;if(ok)nota++;const box=document.getElementById('q'+i);box.classList.remove('right','wrong');box.classList.add(ok?'right':'wrong');box.querySelectorAll('.opt label').forEach((l,j)=>{l.classList.toggle('is-ok',j===q.ok);l.classList.toggle('is-bad',!ok&&j===a);});return LET[a];}).join('');
+  S.attempts=(S.attempts||0)+1;
+  const d=new Date();const data=dataStr(d);const codi=makeCode(nom,grup,data,nota,resp,S.attempts);
+  last={nom,grup,data,nota,resp,codi,intent:S.attempts,apres:$('#apres').value.trim(),costat:$('#costat').value.trim(),detall:Q.map((q,i)=>({n:i+1,ok:S.test.answers[i]===q.ok,resp:LET[S.test.answers[i]],bona:LET[q.ok]}))};
+  S.last=last;save();
+  $('#nota').textContent=nota;$('#codi').textContent=codi;
+  $('#valor').textContent=nota>=9?'Excel·lent! Domines la immunitat humoral.':nota>=7?'Molt bé. Revisa les explicacions de les preguntes fallades.':nota>=5?'Bé, però et convé repassar els capítols de les preguntes fallades.':'Torna a treballar els capítols amb calma i repetix la prova.';
+  $('#result').classList.add('on');$('#pdf').disabled=false;
+  m.className='msg ok';m.innerHTML=`Prova corregida (intent núm. ${S.attempts}). Les respostes correctes estan marcades en verd. Ara pots descarregar l'informe.`;
+  $('#result').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('#nova').onclick=()=>{if(!confirm('Vols començar una prova nova? S\'esborraran les respostes actuals (la nota de l\'intent anterior ja ha quedat registrada en el seu informe).'))return;S.test.answers={};S.test.apres='';S.test.costat='';save();buildQ();$('#apres').value='';$('#costat').value='';$('#result').classList.remove('on');$('#pdf').disabled=true;$('#c5msg').style.display='none';last=null;window.scrollTo({top:$('#c5').offsetTop,behavior:'smooth'});};
+$('#verif').onclick=()=>{$('#vout').textContent=makeCode($('#vnom').value,$('#vgrup').value,$('#vdata').value,$('#vnota').value,$('#vresp').value,$('#vint').value||1);};
+
+$('#pdf').onclick=()=>{
+  const r=last||S.last;if(!r)return;
+  const J=window.jspdf&&window.jspdf.jsPDF;
+  if(!J){alert('No s\'ha pogut carregar el generador de PDF. Comprova la connexió a internet i torna-ho a provar.');return;}
+  const d=new J({unit:'mm',format:'a4'});const M=18,Wd=210-2*M;let y=0;
+  const chk=(h)=>{if(y+h>280){d.addPage();y=20;}};
+  const put=(txt,size=11,bold=false,col=[29,42,54],gap=1.5)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);d.setTextColor(...col);const lines=d.splitTextToSize(txt,Wd);const lh=size*.42;chk(lines.length*lh);d.text(lines,M,y);y+=lines.length*lh+gap;};
+  d.setFillColor(11,110,153);d.rect(0,0,210,30,'F');d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(19);d.text('ImmunoLab · Immunitat humoral',M,13);d.setFontSize(11);d.setFont('helvetica','normal');d.text('Informe de la prova a classe',M,22);
+  y=42;
+  put('Nom i cognoms: '+r.nom,12,true);put('Grup: '+r.grup,11);put('Data i hora: '+r.data+'    ·    Intent núm. '+r.intent,11);
+  y+=2;d.setFillColor(243,246,249);d.roundedRect(M,y,Wd,26,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(26);d.setTextColor(8,78,111);d.text(r.nota+' / 10',M+6,y+17);d.setFontSize(10);d.setFont('helvetica','normal');d.setTextColor(91,107,123);d.text('Codi de verificació',M+70,y+9);d.setFont('courier','bold');d.setFontSize(16);d.setTextColor(29,42,54);d.text(r.codi,M+70,y+19);y+=34;
+  put('Respostes',13,true,[8,78,111]);
+  r.detall.forEach(x=>{put(`${x.n}. ${Q[x.n-1].q}`,10,true,[29,42,54],.5);put(x.ok?`   Resposta ${x.resp}) correcta`:`   Resposta ${x.resp}) incorrecta · la correcta era la ${x.bona})`,10,false,x.ok?[30,142,90]:[192,57,43],2.5);});
+  put('Cadena de respostes: '+r.resp,9,false,[91,107,123],4);
+  put('Reflexió personal',13,true,[8,78,111]);
+  put('Què has aprés?',10,true);put(r.apres||'—',10.5,false,[29,42,54],3);
+  put('Què t\'ha costat més?',10,true);put(r.costat||'—',10.5,false,[29,42,54],4);
+  chk(20);d.setDrawColor(217,226,234);d.line(M,y,210-M,y);y+=6;
+  put('El codi de verificació es calcula a partir del nom, el grup, la data, la nota, la cadena de respostes i el número d\'intent. El professorat pot comprovar-lo en la secció «Per al professorat» del laboratori.',8.5,false,[91,107,123],2);
+  put('ImmunoLab · Elaborat per Ernesto Boixader · Fundació Flors (Vila-real) · Llicència CC BY-NC-SA 4.0',8.5,false,[91,107,123]);
+  const safe=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').replace(/^_|_$/g,'');
+  d.save(`ImmunoLab_${safe(r.nom)}_${safe(r.grup)}.pdf`);
+};
+
+/* ---------- arrancada ---------- */
+if(S.last){last=S.last;$('#pdf').disabled=false;}
+progress();go(S.chapter||'c1');
+</script>
+</body>
+</html>
