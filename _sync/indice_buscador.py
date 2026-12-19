@@ -127,6 +127,11 @@ for d in datos:
         continue
     nueva("skill", d["n"], "mis-skills-de-claude.html?q=" + d["n"], f"Skill · {d['s']}", d["d"])
 
+# 3b. Web de alfabetización en IA (proyecto propio en otro repositorio)
+nueva("pagina", "Alfabetización en IA", "https://eboixader-del.github.io/alfabetizacion/", "Proyecto destacado",
+      "Herramientas, cursos y actividades con IA de Infantil a Bachillerato, con recomendador y rúbricas para valorar si son adecuadas a cada edad.",
+      "alfabetizacion inteligencia artificial infantil primaria eso bachillerato rubricas recomendador recursos de aula", "🎒")
+
 # 4. GPTs y Gems
 s = leer("mis-gpts.html")
 for li in re.finditer(r'<li class="resource-item">(.*?)</li>', s, re.S):
