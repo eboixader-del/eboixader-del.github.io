@@ -1683,3 +1683,41 @@ section {
 .project--wide .project-link {
   margin-top: 8px;
 }
+
+/* ---------- Portada: cabecera compacta ---------- */
+
+.hero--portada {
+  padding: 56px 0 52px;
+}
+
+.hero--portada h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-bottom: 14px;
+}
+
+.hero--portada .hero-lead {
+  font-size: 17px;
+  margin-bottom: 26px;
+}
+
+.hero--portada .hero-stats {
+  margin-top: 36px;
+}
+
+.hero--portada .hero-stats li {
+  padding: 14px 10px;
+}
+
+.hero--portada .hero-stats strong {
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+@media (max-width: 560px) {
+  .hero--portada {
+    padding: 40px 0 44px;
+  }
+
+  .hero--portada .hero-lead {
+    font-size: 16px;
+  }
+}
