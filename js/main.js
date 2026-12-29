@@ -158,3 +158,25 @@ if (contactForm) {
     else js.addEventListener("load", () => window.abrirBuscador());
   });
 })();
+
+// Contador: apunta en GoatCounter cada app de eboixader.github.io que se abre
+// desde la web (esas apps están en otra cuenta y no llevan contador propio)
+(() => {
+  const contar = (e) => {
+    if (e.type === "auxclick" && e.button !== 1) return; // solo clic central
+    const enlace = e.target.closest && e.target.closest('a[href^="https://eboixader.github.io/"]');
+    if (!enlace || !window.goatcounter || !window.goatcounter.count) return;
+    const app = new URL(enlace.href).pathname.split("/")[1];
+    if (!app) return;
+    const ficha = enlace.closest(".app-card");
+    const nombre = (ficha && ficha.querySelector("h3")) || document.getElementById("qr-title");
+    const texto = ficha || enlace.id === "qr-open" ? nombre : enlace.querySelector("strong") || enlace;
+    window.goatcounter.count({
+      event: true,
+      path: "app-" + app,
+      title: "App: " + ((texto && texto.textContent.trim()) || app),
+    });
+  };
+  document.addEventListener("click", contar, true);
+  document.addEventListener("auxclick", contar, true);
+})();
