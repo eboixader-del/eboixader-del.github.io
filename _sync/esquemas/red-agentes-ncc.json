@@ -1,14 +1,14 @@
 {
   "titulo": "Red de agentes NCC",
   "lema": "Convierte el nivel curricular (NCC) de un alumno o alumna en un programa de refuerzo de unas semanas, que lleva el propio docente en el aula. De 1.º de Primaria a 2.º de ESO, en las diez materias de la app Pruebas NCC.",
-  "datos": ["Versión 0.6.0", "Coordinador y 9 agentes", "Normativa de la Comunitat Valenciana"],
+  "datos": ["Versión 0.7.3", "Coordinador y 9 agentes", "Normativa de la Comunitat Valenciana"],
   "docente": {
     "titulo": "Tú, el docente",
-    "texto": "Traes el resultado de la app Pruebas NCC, un examen ya corregido o nada todavía. Siempre con códigos, como 5A-07, nunca con nombres."
+    "texto": "Empiezas de cero con la app Pruebas NCC o traes pruebas ya hechas, como un examen corregido. Siempre con códigos, como 5A-07, nunca con nombres."
   },
   "coordinador": {
     "titulo": "Coordinador",
-    "texto": "Te guía para pasar la prueba si aún no la tiene, lanza a cada agente y se detiene en cada decisión. Te avisa de cuándo conviene contárselo al tutor o la tutora y de cuándo toca Orientación."
+    "texto": "Si es tu primera vez, te acompaña paso a paso desde la app hasta el resultado. Lanza a cada agente y se detiene en cada decisión. Te avisa de cuándo conviene contárselo al tutor o la tutora y de cuándo toca Orientación."
   },
   "fases": [
     {
