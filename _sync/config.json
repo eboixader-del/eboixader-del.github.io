@@ -26,5 +26,9 @@
     "evaluar-tarea2-intef-gem",
     "evaluar-tarea3-intef-sda"
   ],
-  "pendientes_decidir": []
+  "pendientes_decidir": [],
+  "excluir_plugins": [
+    "cowork-plugin-management",
+    "education-agent-skills"
+  ]
 }

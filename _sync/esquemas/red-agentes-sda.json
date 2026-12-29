@@ -1,0 +1,73 @@
+{
+  "titulo": "Red de agentes SdA",
+  "lema": "Diseña una Situación de Aprendizaje LOMLOE de principio a fin, en Infantil, Primaria y ESO. Cada agente se ocupa de una fase y el docente toma las decisiones.",
+  "datos": ["Versión 0.6.1", "Coordinador y 10 agentes", "Currículo valenciano incluido"],
+  "docente": {
+    "titulo": "Tú, el docente",
+    "texto": "Pides la SdA: comunidad autónoma, curso, materia, número de sesiones y, si la tienes, la plantilla de tu centro."
+  },
+  "coordinador": {
+    "titulo": "Coordinador",
+    "texto": "Habla contigo, confirma el decreto de tu comunidad, reparte el trabajo y se detiene en cada decisión. Entre una parada y otra avanza solo y reúne las dudas."
+  },
+  "fases": [
+    {
+      "titulo": "Antes",
+      "sub": "Solo si planificas el curso",
+      "opcional": true,
+      "pasos": [
+        {"agente": "Programación de curso", "texto": "Reparte los criterios de todo el curso entre varias SdA y ajusta las sesiones de cada trimestre.", "decide": "el plan del curso", "opcional": true}
+      ]
+    },
+    {
+      "titulo": "Diseñar",
+      "sub": "Del reto a la evaluación",
+      "pasos": [
+        {"agente": "Reto", "texto": "Propone de 3 a 5 retos, cada uno con su producto y un destinatario real.", "decide": "el reto"},
+        {"agente": "Currículo", "texto": "Construye la matriz curricular con el texto oficial literal y su fuente.", "decide": "la matriz"},
+        {"agente": "Evaluación", "texto": "Diseña los instrumentos y la rúbrica y propone pesos razonados, con una alternativa.", "decide": "la evaluación y sus pesos"}
+      ]
+    },
+    {
+      "titulo": "Desarrollar",
+      "sub": "Las sesiones y lo que necesitan",
+      "pasos": [
+        {"agente": "Secuencia", "texto": "Reparte el trabajo en sesiones con tiempos, evidencias y criterios."},
+        {"agente": "Inclusión", "texto": "Busca las barreras de cada sesión y propone medidas DUA, refuerzo y ampliación."},
+        {"agente": "Materiales", "texto": "Hace la lista de lo que hace falta, con bibliografía y enlaces comprobados."},
+        {"agente": "Plantilla", "texto": "Lee la plantilla del centro y reúne en un solo mensaje lo que falta por saber."}
+      ]
+    },
+    {
+      "titulo": "Revisar y entregar",
+      "sub": "Nada sale en blanco",
+      "pasos": [
+        {"agente": "Auditoría", "texto": "Cruza pesos, criterios, evidencias, sesiones y materiales, sin modificar la SdA.", "decide": "el visto bueno y qué materiales quieres"},
+        {"agente": "Materiales", "texto": "Crea en Word las fichas del alumnado y las guías docentes que hayas elegido."},
+        {"agente": "Maquetación", "texto": "Vuelca la SdA en la plantilla del centro, y Plantilla comprueba que no queda ninguna casilla vacía."}
+      ]
+    }
+  ],
+  "expediente": {
+    "titulo": "Expediente común",
+    "texto": "Todos los agentes leen y escriben en el mismo expediente, que separa lo propuesto de lo que ya has confirmado. Así la red puede retomar la SdA donde la dejasteis."
+  },
+  "salida": {
+    "titulo": "Lo que te llevas",
+    "items": [
+      "La SdA en la plantilla de tu centro o, si no tiene, en un formato estándar",
+      "Los instrumentos y la rúbrica, con los pesos que has decidido",
+      "Las fichas del alumnado y sus guías docentes, en Word",
+      "La revisión de la auditoría, con lo que conviene mejorar"
+    ]
+  },
+  "reglas": {
+    "titulo": "Cuatro reglas de la red",
+    "items": [
+      "Nada se entrega en blanco: lo que falta se pregunta o se propone.",
+      "El currículo se copia del decreto, no se redacta.",
+      "Los pesos son una propuesta razonada; los decides tú.",
+      "La plantilla la aporta tu centro; la red no trae ninguna."
+    ]
+  }
+}

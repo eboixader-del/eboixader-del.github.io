@@ -1,0 +1,71 @@
+{
+  "titulo": "Red de agentes NCC",
+  "lema": "Convierte el nivel curricular (NCC) de un alumno o alumna en un programa de refuerzo de unas semanas, que lleva el propio docente en el aula. De 1.º de Primaria a 2.º de ESO, en las diez materias de la app Pruebas NCC.",
+  "datos": ["Versión 0.6.0", "Coordinador y 9 agentes", "Normativa de la Comunitat Valenciana"],
+  "docente": {
+    "titulo": "Tú, el docente",
+    "texto": "Traes el resultado de la app Pruebas NCC, un examen ya corregido o nada todavía. Siempre con códigos, como 5A-07, nunca con nombres."
+  },
+  "coordinador": {
+    "titulo": "Coordinador",
+    "texto": "Te guía para pasar la prueba si aún no la tiene, lanza a cada agente y se detiene en cada decisión. Te avisa de cuándo conviene contárselo al tutor o la tutora y de cuándo toca Orientación."
+  },
+  "fases": [
+    {
+      "titulo": "Punto de partida",
+      "sub": "Qué falla y qué va bien",
+      "pasos": [
+        {"agente": "Pruebas previas", "texto": "Si la prueba es de fuera de la app, lee el examen, la evaluación inicial o la rúbrica y la prepara como entrada.", "opcional": true},
+        {"agente": "Punto de partida", "texto": "Explica qué falla, qué va bien y qué dato es firme o solo una pista."},
+        {"agente": "Vía", "texto": "Dice si basta tu refuerzo o a quién hay que avisar, con el artículo de la norma que lo apoya.", "decide": "si encaja con lo que ves en clase y si empiezas"}
+      ]
+    },
+    {
+      "titulo": "Metas y programa",
+      "sub": "Pocas metas, bien elegidas",
+      "pasos": [
+        {"agente": "Objetivos", "texto": "Elige las metas que caben en tu horario, con su criterio oficial literal y su señal de logro.", "decide": "las metas y su orden"},
+        {"agente": "Programa", "texto": "Reparte las metas en sesiones con ejercicios, apoyo y comprobación, y añade un banco de actividades."},
+        {"agente": "Revisión", "texto": "Comprueba todo antes de aplicarlo, sin haber participado en el diseño.", "decide": "si se aplica el programa"}
+      ]
+    },
+    {
+      "titulo": "En el aula",
+      "sub": "Unas semanas, dentro de clase",
+      "pasos": [
+        {"agente": "Materiales", "texto": "Crea las fichas del alumno, las tarjetas para recortar y la guía docente con soluciones y errores previsibles."},
+        {"agente": "Seguimiento", "texto": "Lee las sesiones que anotas, compara una prueba con la siguiente y prepara la valoración del trimestre.", "decide": "seguir, ajustar, cambiar o terminar"}
+      ]
+    },
+    {
+      "titulo": "PAP",
+      "sub": "Solo si hay informe sociopsicopedagógico",
+      "opcional": true,
+      "pasos": [
+        {"agente": "PAP", "texto": "Completa el Plan de Actuación Personalizado en el modelo oficial (Documento 7, en PDF) con el programa y las medidas del informe.", "decide": "el resumen, antes de crear el PDF", "opcional": true}
+      ]
+    }
+  ],
+  "expediente": {
+    "titulo": "Expediente del alumno",
+    "texto": "Todos los agentes trabajan sobre el mismo expediente, solo con códigos. Guarda la prueba, las metas, las sesiones anotadas y cada decisión, para seguir el programa durante el trimestre."
+  },
+  "salida": {
+    "titulo": "Lo que te llevas",
+    "items": [
+      "El programa en Word, sesión a sesión",
+      "Las fichas del alumno y la guía docente con las soluciones",
+      "La valoración del trimestre para la sesión de evaluación",
+      "El PAP en el modelo oficial, cuando corresponde"
+    ]
+  },
+  "reglas": {
+    "titulo": "Cuándo avisa la red",
+    "items": [
+      "Lo llevas tú si falla en algo y no se da nada de lo siguiente.",
+      "Cuéntaselo al tutor o la tutora si el desfase es de 2 cursos o más sin confirmar, si repite o si ya tiene informe.",
+      "Orientación, a través del tutor, si el desfase está confirmado, si lo probado no ha bastado o si se piensa en una ACIS o un PAP.",
+      "El refuerzo sigue mientras tanto."
+    ]
+  }
+}
