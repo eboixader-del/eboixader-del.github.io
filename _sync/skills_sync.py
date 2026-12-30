@@ -67,8 +67,13 @@ def origen():
 
 def huella(carpeta):
     h = hashlib.sha256()
-    for raiz, dirs, archivos in sorted(os.walk(carpeta)):
+    # Se poda .in_use durante el recorrido (sorted() sobre os.walk lo consumía entero antes de podar,
+    # y la marca .in_use/<pid>, que cambia en cada sesión, hacía que el plugin pareciera cambiado).
+    entradas = []
+    for raiz, dirs, archivos in os.walk(carpeta):
         dirs[:] = sorted(d for d in dirs if d not in NO_COPIAR)
+        entradas.append((raiz, archivos))
+    for raiz, archivos in sorted(entradas):
         for a in sorted(archivos):
             p = os.path.join(raiz, a)
             rel = os.path.relpath(p, carpeta).replace(os.sep, "/")
