@@ -162,8 +162,8 @@ if (contactForm) {
 // Contador: apunta en GoatCounter cada app de eboixader.github.io que se abre
 // desde la web (esas apps están en otra cuenta y no llevan contador propio)
 (() => {
-  // Estas dos apps ya se publican en esta web, pero se siguen contando igual
-  const APPS = ["eboixader.github.io/", "eboixader-del.github.io/tiroparabolico/", "eboixader-del.github.io/visualizadormol/"]
+  // Estas apps ya se publican en esta web, pero se siguen contando igual
+  const APPS = ["eboixader.github.io/", "eboixader-del.github.io/tiroparabolico/", "eboixader-del.github.io/visualizadormol/", "eboixader-del.github.io/tressegundosantes/"]
     .map((u) => `a[href^="https://${u}"]`).join(",");
   const contar = (e) => {
     if (e.type === "auxclick" && e.button !== 1) return; // solo clic central
